@@ -91,7 +91,7 @@ export class ApplicationsApi {
     await lastValueFrom(
       this.http
         .post(`${applicationsUrl}/${applicationId}/documents`, body, {
-          reportProgress: true,
+          reportUploadProgress: true,
           observe: 'events',
         })
         .pipe(

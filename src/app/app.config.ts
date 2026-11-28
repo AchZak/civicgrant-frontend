@@ -1,4 +1,4 @@
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import {
   ApplicationConfig,
   inject,
@@ -31,8 +31,12 @@ export function appConfig(
       provideBrowserGlobalErrorListeners(),
       provideRouter(routes, withComponentInputBinding()),
       { provide: TitleStrategy, useExisting: TranslatedTitleStrategy },
-      // The token is added to relative /api/ calls first, then they're sent to the API's origin.
-      provideHttpClient(withInterceptors([accessTokenInterceptor, apiBaseUrlInterceptor])),
+      provideHttpClient(
+        // Fetch, Angular's default, can't report upload progress.
+        withXhr(),
+        // The token is added to relative /api/ calls first, then they're sent to the API's origin.
+        withInterceptors([accessTokenInterceptor, apiBaseUrlInterceptor]),
+      ),
       { provide: API_BASE_URL, useValue: config.apiBaseUrl.replace(/\/$/, '') },
       { provide: Session, useValue: session },
       provideTransloco({
