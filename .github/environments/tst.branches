@@ -1,0 +1,5 @@
+# Branches whose workflow runs may deploy to the tst environment, one name or
+# pattern per line. Applied by .github/apply-settings.sh.
+#
+# Pull request runs never deploy: their ref is refs/pull/..., which no line matches.
+develop
