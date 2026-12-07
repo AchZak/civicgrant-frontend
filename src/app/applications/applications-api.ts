@@ -22,16 +22,20 @@ export interface ApplicationsQuery {
   readonly page: number;
   readonly pageSize: number;
   readonly status?: ApplicationStatus;
+  readonly fundingCallId?: string;
 }
 
 const applicationsUrl = '/api/v1/applications';
 
 export function applicationPageResource(query: () => ApplicationsQuery) {
   return httpResource<ApplicationPage>(() => {
-    const { page, pageSize, status } = query();
+    const { page, pageSize, status, fundingCallId } = query();
     const params: Record<string, string | number> = { page, pageSize };
     if (status !== undefined) {
       params['status'] = status;
+    }
+    if (fundingCallId !== undefined) {
+      params['fundingCallId'] = fundingCallId;
     }
     return { url: applicationsUrl, params };
   });

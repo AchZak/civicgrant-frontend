@@ -1,5 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Message } from 'primeng/message';
@@ -18,6 +18,7 @@ import { acceptsApplications } from '../submission-period';
 
 @Component({
   imports: [
+    RouterLink,
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,

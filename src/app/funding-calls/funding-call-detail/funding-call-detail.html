@@ -17,6 +17,11 @@
           <span pButtonLabel>{{ t('fundingCalls.detail.actions.apply') }}</span>
         </button>
       }
+      @if (user.isStaff()) {
+        <a pButton routerLink="/applications" [queryParams]="{ fundingCallId: fundingCall.id }">
+          <span pButtonLabel>{{ t('fundingCalls.detail.actions.applications') }}</span>
+        </a>
+      }
     </app-page-header>
 
     @if (!acceptsApplications()) {

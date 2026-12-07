@@ -98,7 +98,8 @@
       "title": "Funding call",
       "notOpen": "This funding call doesn't accept applications right now.",
       "actions": {
-        "apply": "Apply"
+        "apply": "Apply",
+        "applications": "Applications to this call"
       }
     },
     "new": {
@@ -209,8 +210,10 @@
         "empty": "There are no submitted applications yet."
       },
       "filter": {
-        "label": "Status",
-        "all": "All statuses"
+        "status": "Status",
+        "allStatuses": "All statuses",
+        "fundingCall": "Funding call",
+        "allFundingCalls": "All funding calls"
       },
       "actions": {
         "newApplication": "New application"

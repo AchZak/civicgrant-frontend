@@ -98,7 +98,8 @@
       "title": "Appel à projets",
       "notOpen": "Cet appel à projets n'accepte pas de demandes pour le moment.",
       "actions": {
-        "apply": "Introduire une demande"
+        "apply": "Introduire une demande",
+        "applications": "Demandes pour cet appel"
       }
     },
     "new": {
@@ -209,8 +210,10 @@
         "empty": "Il n'y a pas encore de demande introduite."
       },
       "filter": {
-        "label": "Statut",
-        "all": "Tous les statuts"
+        "status": "Statut",
+        "allStatuses": "Tous les statuts",
+        "fundingCall": "Appel à projets",
+        "allFundingCalls": "Tous les appels à projets"
       },
       "actions": {
         "newApplication": "Nouvelle demande"

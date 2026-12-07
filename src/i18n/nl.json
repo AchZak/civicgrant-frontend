@@ -98,7 +98,8 @@
       "title": "Projectoproep",
       "notOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
       "actions": {
-        "apply": "Aanvraag indienen"
+        "apply": "Aanvraag indienen",
+        "applications": "Aanvragen voor deze oproep"
       }
     },
     "new": {
@@ -209,8 +210,10 @@
         "empty": "Er zijn nog geen ingediende aanvragen."
       },
       "filter": {
-        "label": "Status",
-        "all": "Alle statussen"
+        "status": "Status",
+        "allStatuses": "Alle statussen",
+        "fundingCall": "Projectoproep",
+        "allFundingCalls": "Alle projectoproepen"
       },
       "actions": {
         "newApplication": "Nieuwe aanvraag"

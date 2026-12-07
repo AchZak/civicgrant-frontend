@@ -10,11 +10,11 @@ type FundingCallCollection = components['schemas']['FundingCallCollection'];
 
 const fundingCallsUrl = '/api/v1/fundingCalls';
 
-export function fundingCallsResource(status: () => FundingCallStatus) {
-  return httpResource<FundingCallCollection>(() => ({
-    url: fundingCallsUrl,
-    params: { status: status() },
-  }));
+export function fundingCallsResource(status: () => FundingCallStatus | undefined) {
+  return httpResource<FundingCallCollection>(() => {
+    const wanted = status();
+    return wanted === undefined ? undefined : { url: fundingCallsUrl, params: { status: wanted } };
+  });
 }
 
 export function fundingCallResource(fundingCallId: () => string | undefined) {
