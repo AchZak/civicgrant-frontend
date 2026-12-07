@@ -68,12 +68,28 @@
       "totalBudgetRequired": "Indiquez le budget total.",
       "maxAmountPerApplicationRequired": "Indiquez le maximum par demande."
     },
-    "open": {
-      "title": "Appels à projets ouverts",
-      "heading": "Appels à projets ouverts",
-      "intro": "Choisissez un appel à projets pour en lire les conditions et introduire une demande.",
-      "managerIntro": "Les appels à projets qui acceptent des demandes maintenant. Un appel que vous ouvrez apparaît ici à partir de son jour d'ouverture.",
-      "empty": "Il n'y a pas d'appel à projets ouvert pour le moment.",
+    "list": {
+      "open": {
+        "title": "Appels à projets ouverts",
+        "heading": "Appels à projets ouverts",
+        "intro": "Choisissez un appel à projets pour en lire les conditions et introduire une demande."
+      },
+      "all": {
+        "title": "Appels à projets",
+        "heading": "Appels à projets",
+        "intro": "Tous les appels à projets, ouverts maintenant, bientôt ouverts et clôturés.",
+        "managerIntro": "Tous les appels à projets, ouverts maintenant, bientôt ouverts et clôturés. Un appel que vous ouvrez figure parmi les appels bientôt ouverts jusqu'à son premier jour."
+      },
+      "sections": {
+        "open": "Ouverts aux demandes",
+        "upcoming": "Bientôt ouverts",
+        "closed": "Clôturés"
+      },
+      "empty": {
+        "open": "Il n'y a pas d'appel à projets ouvert pour le moment.",
+        "upcoming": "Aucun appel à projets n'est prévu.",
+        "closed": "Aucun appel à projets n'est encore clôturé."
+      },
       "actions": {
         "openCall": "Ouvrir un appel à projets"
       }

@@ -1,24 +1,20 @@
 <ng-container *transloco="let t">
-  <app-page-header [heading]="t('fundingCalls.open.heading')" [intro]="t(introKey())">
-    @if (user.isProgrammeManager()) {
-      <a pButton routerLink="new">
-        <span pButtonLabel>{{ t('fundingCalls.open.actions.openCall') }}</span>
-      </a>
-    }
-  </app-page-header>
-
   @if (calls.error(); as error) {
     <app-load-error [error]="error" />
   } @else {
     <p-table [value]="items()" [loading]="calls.isLoading()" dataKey="id">
       <ng-template #header>
         <tr>
-          <th scope="col">{{ t('fundingCalls.fields.title') }}</th>
-          <th scope="col">{{ t('fundingCalls.fields.lastDay') }}</th>
-          <th scope="col" class="text-right">
+          <th scope="col" class="w-2/5">{{ t('fundingCalls.fields.title') }}</th>
+          <th scope="col" class="w-1/5">
+            {{ upcoming() ? t('fundingCalls.fields.opensAt') : t('fundingCalls.fields.lastDay') }}
+          </th>
+          <th scope="col" class="w-1/5 text-right">
             {{ t('fundingCalls.fields.maxAmountPerApplication') }}
           </th>
-          <th scope="col" class="text-right">{{ t('fundingCalls.fields.remainingBudget') }}</th>
+          <th scope="col" class="w-1/5 text-right">
+            {{ t('fundingCalls.fields.remainingBudget') }}
+          </th>
         </tr>
       </ng-template>
       <ng-template #body let-call>
@@ -32,14 +28,20 @@
             >
             <div class="text-sm text-muted-color">{{ call.reference }}</div>
           </td>
-          <td>{{ call.closesAt | lastDay | brusselsDate: 'date' }}</td>
+          <td>
+            @if (upcoming()) {
+              {{ call.opensAt | brusselsDate: 'date' }}
+            } @else {
+              {{ call.closesAt | lastDay | brusselsDate: 'date' }}
+            }
+          </td>
           <td class="text-right">{{ call.maxAmountPerApplication | money }}</td>
           <td class="text-right">{{ call.remainingBudget | money }}</td>
         </tr>
       </ng-template>
       <ng-template #emptymessage>
         <tr>
-          <td colspan="4">{{ t('fundingCalls.open.empty') }}</td>
+          <td colspan="4">{{ t(emptyKey()) }}</td>
         </tr>
       </ng-template>
     </p-table>

@@ -1,14 +1,19 @@
+import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
+import { CurrentUser } from '../auth/current-user';
 import { requireAnyRole } from '../auth/role-guard';
 import { FundingCallDetail } from './funding-call-detail/funding-call-detail';
+import { FundingCallList } from './funding-call-list/funding-call-list';
 import { NewFundingCall } from './new-funding-call/new-funding-call';
-import { OpenFundingCalls } from './open-funding-calls/open-funding-calls';
 
 export const fundingCallsRoutes: Routes = [
   {
     path: '',
-    title: 'fundingCalls.open.title',
-    component: OpenFundingCalls,
+    title: () =>
+      inject(CurrentUser).followsEveryFundingCall()
+        ? 'fundingCalls.list.all.title'
+        : 'fundingCalls.list.open.title',
+    component: FundingCallList,
   },
   {
     path: 'new',

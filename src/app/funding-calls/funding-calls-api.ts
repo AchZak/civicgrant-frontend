@@ -4,13 +4,17 @@ import { firstValueFrom } from 'rxjs';
 import { components } from '../api/schema';
 
 export type FundingCall = components['schemas']['FundingCall'];
+export type FundingCallStatus = components['schemas']['FundingCallStatus'];
 export type OpenFundingCallRequest = components['schemas']['OpenFundingCallRequest'];
 type FundingCallCollection = components['schemas']['FundingCallCollection'];
 
 const fundingCallsUrl = '/api/v1/fundingCalls';
 
-export function openFundingCallsResource() {
-  return httpResource<FundingCallCollection>(() => fundingCallsUrl);
+export function fundingCallsResource(status: () => FundingCallStatus) {
+  return httpResource<FundingCallCollection>(() => ({
+    url: fundingCallsUrl,
+    params: { status: status() },
+  }));
 }
 
 export function fundingCallResource(fundingCallId: () => string | undefined) {

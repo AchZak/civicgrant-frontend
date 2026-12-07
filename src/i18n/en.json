@@ -68,12 +68,28 @@
       "totalBudgetRequired": "Enter the total budget.",
       "maxAmountPerApplicationRequired": "Enter the maximum per application."
     },
-    "open": {
-      "title": "Open funding calls",
-      "heading": "Open funding calls",
-      "intro": "Choose a funding call to read its conditions and apply.",
-      "managerIntro": "The funding calls that accept applications now. A call you open appears here from its opening day.",
-      "empty": "There are no open funding calls right now.",
+    "list": {
+      "open": {
+        "title": "Open funding calls",
+        "heading": "Open funding calls",
+        "intro": "Choose a funding call to read its conditions and apply."
+      },
+      "all": {
+        "title": "Funding calls",
+        "heading": "Funding calls",
+        "intro": "All funding calls, open now, opening later and closed.",
+        "managerIntro": "All funding calls, open now, opening later and closed. A call you open is listed under Opening later until its first day."
+      },
+      "sections": {
+        "open": "Open for applications",
+        "upcoming": "Opening later",
+        "closed": "Closed"
+      },
+      "empty": {
+        "open": "There are no open funding calls right now.",
+        "upcoming": "No funding call is due to open.",
+        "closed": "No funding call has closed yet."
+      },
       "actions": {
         "openCall": "Open a funding call"
       }

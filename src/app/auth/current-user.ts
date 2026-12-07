@@ -20,6 +20,7 @@ export class CurrentUser {
   readonly isDecisionMaker = computed(() => this.roles().includes('DECISION_MAKER'));
   readonly isProgrammeManager = computed(() => this.roles().includes('PROGRAMME_MANAGER'));
   readonly hasAnyRole = computed(() => this.roles().length > 0);
+  readonly followsEveryFundingCall = computed(() => this.isStaff() || this.isProgrammeManager());
 
   async load(): Promise<void> {
     const user = await firstValueFrom(this.http.get<CurrentUserDto>('/api/v1/me'));

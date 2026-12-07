@@ -68,12 +68,28 @@
       "totalBudgetRequired": "Vul het totale budget in.",
       "maxAmountPerApplicationRequired": "Vul het maximum per aanvraag in."
     },
-    "open": {
-      "title": "Open projectoproepen",
-      "heading": "Open projectoproepen",
-      "intro": "Kies een projectoproep om de voorwaarden te lezen en een aanvraag in te dienen.",
-      "managerIntro": "De projectoproepen die nu aanvragen aanvaarden. Een oproep die u opent, verschijnt hier vanaf de openingsdag.",
-      "empty": "Er zijn momenteel geen open projectoproepen.",
+    "list": {
+      "open": {
+        "title": "Open projectoproepen",
+        "heading": "Open projectoproepen",
+        "intro": "Kies een projectoproep om de voorwaarden te lezen en een aanvraag in te dienen."
+      },
+      "all": {
+        "title": "Projectoproepen",
+        "heading": "Projectoproepen",
+        "intro": "Alle projectoproepen, nu open, binnenkort open en gesloten.",
+        "managerIntro": "Alle projectoproepen, nu open, binnenkort open en gesloten. Een oproep die u opent, staat bij Binnenkort open tot de eerste dag."
+      },
+      "sections": {
+        "open": "Open voor aanvragen",
+        "upcoming": "Binnenkort open",
+        "closed": "Gesloten"
+      },
+      "empty": {
+        "open": "Er zijn momenteel geen open projectoproepen.",
+        "upcoming": "Er staat geen projectoproep gepland.",
+        "closed": "Er is nog geen projectoproep gesloten."
+      },
       "actions": {
         "openCall": "Een projectoproep openen"
       }

@@ -12,10 +12,12 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * List the funding calls open for submissions
-         * @description Roles: any. The calls whose submission period is open now, closing soonest first.
+         * List the funding calls in one status
+         * @description Roles: any. The calls in the given status at the moment of the request, the
+         *     open calls when `status` is left out. Open calls come closing soonest first,
+         *     upcoming calls opening soonest first, closed calls most recently closed first.
          */
-        get: operations["listOpenFundingCalls"];
+        get: operations["listFundingCalls"];
         put?: never;
         /**
          * Open a funding call
@@ -440,6 +442,13 @@ export interface components {
             maxAmountPerApplication: components["schemas"]["Amount"];
             remainingBudget: components["schemas"]["Amount"];
         };
+        /**
+         * @description Where a funding call's submission period stands at a given moment: UPCOMING
+         *     before `opensAt`, OPEN from `opensAt` until just before `closesAt`, CLOSED
+         *     from `closesAt` on
+         * @enum {string}
+         */
+        FundingCallStatus: "UPCOMING" | "OPEN" | "CLOSED";
         /**
          * @description The funding call to open. Titles are measured after removing leading and
          *     trailing spaces, and hold at most 200 characters in each language.
@@ -928,6 +937,8 @@ export interface components {
         EnterpriseNumber: string;
         /** @description Only applications in this status */
         StatusFilter: components["schemas"]["ApplicationStatus"];
+        /** @description Only funding calls in this status; the open calls when left out */
+        FundingCallStatusFilter: components["schemas"]["FundingCallStatus"];
         /** @description Only applications to this funding call */
         FundingCallFilter: string;
         /** @description The page to return, starting at 1 */
@@ -944,16 +955,19 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    listOpenFundingCalls: {
+    listFundingCalls: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Only funding calls in this status; the open calls when left out */
+                status?: components["parameters"]["FundingCallStatusFilter"];
+            };
             header?: never;
             path?: never;
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description The open funding calls */
+            /** @description The funding calls in that status */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -962,6 +976,7 @@ export interface operations {
                     "application/json": components["schemas"]["FundingCallCollection"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             default: components["responses"]["ProblemResponse"];
