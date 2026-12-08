@@ -49,10 +49,10 @@
       "reference": "Referentie",
       "titleNl": "Titel in het Nederlands",
       "titleFr": "Titel in het Frans",
-      "opensAt": "Open voor aanvragen vanaf",
-      "lastDay": "Laatste dag voor aanvragen",
-      "totalBudget": "Totaal budget",
-      "maxAmountPerApplication": "Maximum per aanvraag",
+      "opensAt": "Aanvragen mogelijk vanaf",
+      "lastDay": "Uiterste indiendatum",
+      "totalBudget": "Totaalbudget",
+      "maxAmountPerApplication": "Maximumbedrag per aanvraag",
       "remainingBudget": "Resterend budget"
     },
     "hints": {
@@ -64,9 +64,9 @@
       "referenceRequired": "Vul de referentie in.",
       "titleRequired": "Vul de titel in.",
       "firstDayRequired": "Kies de eerste dag.",
-      "lastDayRequired": "Kies de laatste dag.",
-      "totalBudgetRequired": "Vul het totale budget in.",
-      "maxAmountPerApplicationRequired": "Vul het maximum per aanvraag in."
+      "lastDayRequired": "Kies de uiterste indiendatum.",
+      "totalBudgetRequired": "Vul het totaalbudget in.",
+      "maxAmountPerApplicationRequired": "Vul het maximumbedrag per aanvraag in."
     },
     "list": {
       "open": {
@@ -77,37 +77,37 @@
       "all": {
         "title": "Projectoproepen",
         "heading": "Projectoproepen",
-        "intro": "Alle projectoproepen, nu open, binnenkort open en gesloten.",
-        "managerIntro": "Alle projectoproepen, nu open, binnenkort open en gesloten. Een oproep die u opent, staat bij Binnenkort open tot de eerste dag."
+        "intro": "Alle projectoproepen: open, nog niet open en afgesloten.",
+        "managerIntro": "Alle projectoproepen: open, nog niet open en afgesloten. Een oproep die u aanmaakt, staat bij Nog niet open tot de eerste dag."
       },
       "sections": {
         "open": "Open voor aanvragen",
-        "upcoming": "Binnenkort open",
-        "closed": "Gesloten"
+        "upcoming": "Nog niet open",
+        "closed": "Afgesloten"
       },
       "empty": {
         "open": "Er zijn momenteel geen open projectoproepen.",
         "upcoming": "Er staat geen projectoproep gepland.",
-        "closed": "Er is nog geen projectoproep gesloten."
+        "closed": "Er is nog geen projectoproep afgesloten."
       },
       "actions": {
-        "openCall": "Een projectoproep openen"
+        "openCall": "Projectoproep aanmaken"
       }
     },
     "detail": {
       "title": "Projectoproep",
       "notOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
       "actions": {
-        "apply": "Aanvraag indienen",
+        "apply": "Aanvraag starten",
         "applications": "Aanvragen voor deze oproep"
       }
     },
     "new": {
-      "title": "Projectoproep openen",
-      "heading": "Een projectoproep openen",
-      "intro": "De oproep aanvaardt aanvragen van de eerste tot de laatste dag, Brusselse tijd. Eens ze open is, kan ze niet meer gewijzigd worden.",
+      "title": "Projectoproep aanmaken",
+      "heading": "Projectoproep aanmaken",
+      "intro": "De oproep aanvaardt aanvragen van de eerste tot de laatste dag, Brusselse tijd. Eens ze aangemaakt is, kan ze niet meer gewijzigd worden.",
       "actions": {
-        "open": "Projectoproep openen"
+        "open": "Projectoproep aanmaken"
       }
     }
   },
@@ -137,7 +137,7 @@
       "actions": {
         "lookUp": "Opzoeken",
         "register": "Organisatie registreren",
-        "chooseAnother": "Een andere organisatie kiezen"
+        "chooseAnother": "Andere organisatie kiezen"
       }
     }
   },
@@ -167,7 +167,7 @@
       "languageRequired": "Kies de taal van het project."
     },
     "status": {
-      "draft": "Ontwerp",
+      "draft": "Concept",
       "submitted": "Ingediend",
       "assessed": "Beoordeeld",
       "approved": "Goedgekeurd",
@@ -183,11 +183,11 @@
       "budgetExhausted": "Het budget van de projectoproep is uitgeput",
       "incomplete": "De aanvraag is onvolledig",
       "insufficientQuality": "De kwaliteit van het project is onvoldoende",
-      "unknown": "Een andere grond"
+      "unknown": "Een andere reden"
     },
     "recommendation": {
-      "approve": "Goedkeuren",
-      "reject": "Afwijzen"
+      "approve": "Gunstig",
+      "reject": "Ongunstig"
     },
     "decisionOutcome": {
       "approved": "Goedkeuren",
@@ -200,7 +200,7 @@
       "mine": {
         "title": "Mijn aanvragen",
         "heading": "Mijn aanvragen",
-        "intro": "Volg uw aanvragen op, of werk een ontwerp verder af.",
+        "intro": "Volg uw aanvragen op, of werk een concept verder af.",
         "empty": "U hebt nog geen aanvraag aangemaakt."
       },
       "all": {
@@ -228,13 +228,13 @@
       },
       "noCall": "Kies eerst een projectoproep.",
       "organisationFirst": "Kies eerst uw organisatie.",
-      "afterSaving": "Zodra het ontwerp is opgeslagen, kunt u bijlagen toevoegen en de aanvraag indienen.",
+      "afterSaving": "Zodra het concept is opgeslagen, kunt u bijlagen toevoegen en de aanvraag indienen.",
       "sections": {
         "organisation": "1. Uw organisatie",
         "project": "2. Uw project"
       },
       "actions": {
-        "saveDraft": "Opslaan als ontwerp"
+        "saveDraft": "Opslaan als concept"
       }
     },
     "detail": {
@@ -251,7 +251,7 @@
       },
       "actions": {
         "save": "Wijzigingen opslaan",
-        "reload": "De aanvraag opnieuw laden"
+        "reload": "Aanvraag opnieuw laden"
       }
     },
     "documents": {
@@ -266,7 +266,7 @@
         "detail": "Alleen pdf-bestanden kunnen worden toegevoegd."
       },
       "actions": {
-        "attach": "Een pdf toevoegen",
+        "attach": "Pdf toevoegen",
         "remove": "Verwijderen"
       },
       "ariaLabels": {
@@ -276,11 +276,11 @@
       }
     },
     "submission": {
-      "intro": "Na het indienen beoordeelt een ambtenaar de aanvraag en beslist een beslissingsnemer erover. U volgt de status hier op.",
+      "intro": "Na het indienen beoordeelt een dossierbehandelaar de aanvraag en beslist een bevoegde beslisser erover. U volgt de status hier op.",
       "callNotOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
       "saveFirst": "Sla uw wijzigingen op voor u indient.",
       "actions": {
-        "submit": "De aanvraag indienen"
+        "submit": "Aanvraag indienen"
       },
       "confirm": {
         "heading": "De aanvraag indienen?",
@@ -313,7 +313,7 @@
       "fields": {
         "outcome": "Uw beslissing",
         "grantedAmount": "Toegekend bedrag",
-        "rejectionGround": "Grond voor afwijzing",
+        "rejectionGround": "Reden van afwijzing",
         "decidedAt": "Beslist op",
         "motivation": "Motivering"
       },
@@ -325,7 +325,7 @@
       "validation": {
         "outcomeRequired": "Kies goedkeuren of afwijzen.",
         "grantedAmountRequired": "Vul het toegekende bedrag in.",
-        "rejectionGroundRequired": "Kies de grond voor afwijzing."
+        "rejectionGroundRequired": "Kies de reden van afwijzing."
       },
       "actions": {
         "decide": "Beslissing registreren"
@@ -349,7 +349,7 @@
       "submissionBeforeOpeningDate": "Deze projectoproep staat nog niet open voor aanvragen.",
       "submissionAfterClosingDate": "Deze projectoproep is afgesloten en aanvaardt geen aanvragen meer.",
       "supportingDocumentRequired": "Voeg minstens één pdf-document toe voor u indient.",
-      "requestedAmountExceedsCap": "Het gevraagde bedrag is hoger dan het maximum per aanvraag van deze projectoproep.",
+      "requestedAmountExceedsCap": "Het gevraagde bedrag is hoger dan het maximumbedrag per aanvraag van deze projectoproep.",
       "requestedAmountExceedsProjectBudget": "Het gevraagde bedrag mag niet hoger zijn dan de totale projectbegroting.",
       "requestedAmountNotPositive": "Het gevraagde bedrag moet groter zijn dan nul.",
       "legalFormNotEligible": "Alleen organisaties zonder winstoogmerk kunnen een aanvraag indienen: verenigingen en stichtingen.",
@@ -373,7 +373,7 @@
       "referencedResourceNotFound": "Dit bestaat niet meer. Laad de pagina opnieuw en probeer het opnieuw.",
       "assessmentCommentRequired": "Schrijf een toelichting bij de beoordeling.",
       "assessmentCommentTooLong": "De toelichting mag hoogstens 4.000 tekens lang zijn.",
-      "approvalRecommendationRequiresEligibility": "Alleen een aanvraag die in aanmerking komt, kan voor goedkeuring worden aanbevolen.",
+      "approvalRecommendationRequiresEligibility": "Alleen een aanvraag die in aanmerking komt, kan een gunstig advies krijgen.",
       "proposedAmountNotPositive": "Het voorgestelde bedrag moet groter zijn dan nul.",
       "proposedAmountExceedsRequested": "Het voorgestelde bedrag mag niet hoger zijn dan het gevraagde bedrag.",
       "conflictOfInterest": "U kunt een aanvraag die u zelf hebt ingediend niet beoordelen of erover beslissen.",
@@ -390,11 +390,11 @@
       "fundingCallReferenceTaken": "Een andere projectoproep heeft al deze referentie. Kies een andere.",
       "translationMissing": "Vul de titel in het Nederlands en in het Frans in.",
       "fundingCallTitleTooLong": "Een titel kan in elke taal hoogstens 200 tekens lang zijn.",
-      "submissionPeriodClosesBeforeOpening": "De laatste dag kan niet vóór de eerste dag liggen.",
-      "fundingCallAlreadyClosed": "De laatste dag is al voorbij.",
-      "totalBudgetNotPositive": "Het totale budget moet meer dan nul zijn.",
-      "capPerApplicationNotPositive": "Het maximum per aanvraag moet meer dan nul zijn.",
-      "capPerApplicationExceedsBudget": "Het maximum per aanvraag kan niet hoger zijn dan het totale budget."
+      "submissionPeriodClosesBeforeOpening": "De uiterste indiendatum kan niet vóór de eerste dag liggen.",
+      "fundingCallAlreadyClosed": "De uiterste indiendatum is al voorbij.",
+      "totalBudgetNotPositive": "Het totaalbudget moet meer dan nul zijn.",
+      "capPerApplicationNotPositive": "Het maximumbedrag per aanvraag moet meer dan nul zijn.",
+      "capPerApplicationExceedsBudget": "Het maximumbedrag per aanvraag kan niet hoger zijn dan het totaalbudget."
     },
     "fallback": {
       "unreachable": "CivicGrant is momenteel niet bereikbaar. Controleer uw verbinding en probeer het opnieuw.",

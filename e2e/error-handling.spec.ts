@@ -49,7 +49,7 @@ test('a concurrent update asks to reload and then shows the stored version', asy
   ).toBeVisible();
 
   // when
-  await page.getByRole('button', { name: 'De aanvraag opnieuw laden' }).click();
+  await page.getByRole('button', { name: 'Aanvraag opnieuw laden' }).click();
 
   // then
   await expect(page.getByLabel('Projecttitel')).toHaveValue(application.proposal.title);

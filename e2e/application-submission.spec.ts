@@ -34,7 +34,7 @@ test('an applicant creates a draft, attaches a PDF, submits it and sees it submi
   await page.goto(`/funding-calls/${fundingCall.id}`);
 
   // when
-  await page.getByRole('button', { name: 'Aanvraag indienen' }).click();
+  await page.getByRole('button', { name: 'Aanvraag starten' }).click();
   await page.getByLabel('Ondernemingsnummer').fill('0123.456.749');
   await page.getByRole('button', { name: 'Opzoeken' }).click();
   await page.getByLabel('Projecttitel').fill(proposal.title);
@@ -43,12 +43,12 @@ test('an applicant creates a draft, attaches a PDF, submits it and sees it submi
   await page.getByLabel('Totale projectbegroting').fill('12000');
   await page.getByLabel('Taal van het project').click();
   await page.getByRole('option', { name: 'Nederlands' }).click();
-  await page.getByRole('button', { name: 'Opslaan als ontwerp' }).click();
+  await page.getByRole('button', { name: 'Opslaan als concept' }).click();
   const fileChooser = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Een pdf toevoegen' }).click();
+  await page.getByRole('button', { name: 'Pdf toevoegen' }).click();
   await (await fileChooser).setFiles('e2e/files/begroting.pdf');
   await expect(page.getByRole('button', { name: 'begroting.pdf downloaden' })).toBeVisible();
-  await page.getByRole('button', { name: 'De aanvraag indienen' }).click();
+  await page.getByRole('button', { name: 'Aanvraag indienen' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'Indienen' }).click();
 
   // then

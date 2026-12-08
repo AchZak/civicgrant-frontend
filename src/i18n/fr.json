@@ -49,10 +49,10 @@
       "reference": "Référence",
       "titleNl": "Titre en néerlandais",
       "titleFr": "Titre en français",
-      "opensAt": "Ouvert aux demandes à partir du",
-      "lastDay": "Dernier jour pour les demandes",
+      "opensAt": "Demandes ouvertes à partir du",
+      "lastDay": "Date limite d'introduction des demandes",
       "totalBudget": "Budget total",
-      "maxAmountPerApplication": "Maximum par demande",
+      "maxAmountPerApplication": "Montant maximal par demande",
       "remainingBudget": "Budget restant"
     },
     "hints": {
@@ -64,9 +64,9 @@
       "referenceRequired": "Indiquez la référence.",
       "titleRequired": "Indiquez le titre.",
       "firstDayRequired": "Choisissez le premier jour.",
-      "lastDayRequired": "Choisissez le dernier jour.",
+      "lastDayRequired": "Choisissez la date limite d'introduction des demandes.",
       "totalBudgetRequired": "Indiquez le budget total.",
-      "maxAmountPerApplicationRequired": "Indiquez le maximum par demande."
+      "maxAmountPerApplicationRequired": "Indiquez le montant maximal par demande."
     },
     "list": {
       "open": {
@@ -77,12 +77,12 @@
       "all": {
         "title": "Appels à projets",
         "heading": "Appels à projets",
-        "intro": "Tous les appels à projets, ouverts maintenant, bientôt ouverts et clôturés.",
-        "managerIntro": "Tous les appels à projets, ouverts maintenant, bientôt ouverts et clôturés. Un appel que vous ouvrez figure parmi les appels bientôt ouverts jusqu'à son premier jour."
+        "intro": "Tous les appels à projets : ouverts, pas encore ouverts et clôturés.",
+        "managerIntro": "Tous les appels à projets : ouverts, pas encore ouverts et clôturés. Un appel que vous créez figure parmi les appels pas encore ouverts jusqu'à son premier jour."
       },
       "sections": {
         "open": "Ouverts aux demandes",
-        "upcoming": "Bientôt ouverts",
+        "upcoming": "Pas encore ouverts",
         "closed": "Clôturés"
       },
       "empty": {
@@ -91,23 +91,23 @@
         "closed": "Aucun appel à projets n'est encore clôturé."
       },
       "actions": {
-        "openCall": "Ouvrir un appel à projets"
+        "openCall": "Créer un appel à projets"
       }
     },
     "detail": {
       "title": "Appel à projets",
       "notOpen": "Cet appel à projets n'accepte pas de demandes pour le moment.",
       "actions": {
-        "apply": "Introduire une demande",
+        "apply": "Commencer une demande",
         "applications": "Demandes pour cet appel"
       }
     },
     "new": {
-      "title": "Ouvrir un appel à projets",
-      "heading": "Ouvrir un appel à projets",
-      "intro": "L'appel accepte des demandes du premier au dernier jour, heure de Bruxelles. Une fois ouvert, il ne peut plus être modifié.",
+      "title": "Créer un appel à projets",
+      "heading": "Créer un appel à projets",
+      "intro": "L'appel accepte des demandes du premier au dernier jour, heure de Bruxelles. Une fois créé, il ne peut plus être modifié.",
       "actions": {
-        "open": "Ouvrir l'appel à projets"
+        "open": "Créer l'appel à projets"
       }
     }
   },
@@ -153,9 +153,9 @@
       "totalProjectBudget": "Budget total du projet",
       "language": "Langue du projet",
       "status": "Statut",
-      "createdAt": "Créée le",
-      "submittedAt": "Introduite le",
-      "updatedAt": "Dernière modification"
+      "createdAt": "Date de création",
+      "submittedAt": "Date d'introduction",
+      "updatedAt": "Dernière mise à jour"
     },
     "hints": {
       "description": "Ce que vous allez faire, pour qui, où et quand.",
@@ -179,15 +179,15 @@
       "fr": "Français"
     },
     "rejectionGround": {
-      "ineligible": "La demande n'est pas recevable",
+      "ineligible": "La demande n'est pas éligible",
       "budgetExhausted": "Le budget de l'appel à projets est épuisé",
       "incomplete": "La demande est incomplète",
       "insufficientQuality": "La qualité du projet est insuffisante",
       "unknown": "Un autre motif"
     },
     "recommendation": {
-      "approve": "Approuver",
-      "reject": "Refuser"
+      "approve": "Favorable",
+      "reject": "Défavorable"
     },
     "decisionOutcome": {
       "approved": "Approuver",
@@ -243,7 +243,7 @@
       "saved": "Vos modifications sont enregistrées.",
       "sections": {
         "proposal": "Votre projet",
-        "documents": "Pièces justificatives",
+        "documents": "Annexes",
         "submission": "Introduire",
         "assessment": "Évaluation",
         "decision": "Décision",
@@ -255,7 +255,7 @@
       }
     },
     "documents": {
-      "empty": "Aucune pièce justificative jointe pour l'instant.",
+      "empty": "Aucune annexe jointe pour l'instant.",
       "hint": "Un fichier PDF de 10 Mo au maximum à la fois.",
       "invalidFileSize": {
         "summary": "{0} est trop volumineux.",
@@ -272,11 +272,11 @@
       "ariaLabels": {
         "download": "Télécharger {{ fileName }}",
         "remove": "Supprimer {{ fileName }}",
-        "uploadProgress": "Progression du téléversement"
+        "uploadProgress": "Progression de l'envoi"
       }
     },
     "submission": {
-      "intro": "Après l'introduction, un agent évalue la demande et un décideur statue sur celle-ci. Vous en suivez le statut ici.",
+      "intro": "Après l'introduction, un agent traitant évalue la demande et un décideur statue sur celle-ci. Vous en suivez le statut ici.",
       "callNotOpen": "Cet appel à projets n'accepte pas de demandes pour le moment.",
       "saveFirst": "Enregistrez vos modifications avant d'introduire la demande.",
       "actions": {
@@ -284,24 +284,24 @@
       },
       "confirm": {
         "heading": "Introduire la demande ?",
-        "message": "Une fois la demande introduite, vous ne pourrez plus la modifier ni changer ses pièces justificatives.",
+        "message": "Une fois la demande introduite, vous ne pourrez plus la modifier ni changer ses annexes.",
         "accept": "Introduire",
         "reject": "Pas encore"
       }
     },
     "assessment": {
       "fields": {
-        "eligible": "Recevable",
+        "eligible": "Éligible",
         "recommendation": "Avis",
         "proposedAmount": "Montant proposé",
         "comment": "Commentaire",
-        "assessedAt": "Évaluée le"
+        "assessedAt": "Date de l'évaluation"
       },
       "hints": {
         "proposedAmount": "Au maximum le montant demandé, {{ amount }}."
       },
       "validation": {
-        "eligibleRequired": "Indiquez si la demande est recevable.",
+        "eligibleRequired": "Indiquez si la demande est éligible.",
         "recommendationRequired": "Choisissez un avis.",
         "proposedAmountRequired": "Indiquez le montant proposé."
       },
@@ -314,7 +314,7 @@
         "outcome": "Votre décision",
         "grantedAmount": "Montant octroyé",
         "rejectionGround": "Motif du refus",
-        "decidedAt": "Décidé le",
+        "decidedAt": "Date de la décision",
         "motivation": "Motivation"
       },
       "hints": {
@@ -349,7 +349,7 @@
       "submissionBeforeOpeningDate": "Cet appel à projets n'est pas encore ouvert.",
       "submissionAfterClosingDate": "Cet appel à projets est clôturé et n'accepte plus de demandes.",
       "supportingDocumentRequired": "Joignez au moins un document PDF avant d'introduire votre demande.",
-      "requestedAmountExceedsCap": "Le montant demandé dépasse le maximum par demande de cet appel à projets.",
+      "requestedAmountExceedsCap": "Le montant demandé dépasse le montant maximal par demande de cet appel à projets.",
       "requestedAmountExceedsProjectBudget": "Le montant demandé ne peut pas dépasser le budget total du projet.",
       "requestedAmountNotPositive": "Le montant demandé doit être supérieur à zéro.",
       "legalFormNotEligible": "Seules les organisations sans but lucratif peuvent introduire une demande : associations et fondations.",
@@ -373,14 +373,14 @@
       "referencedResourceNotFound": "Cet élément n'existe plus. Rechargez la page et réessayez.",
       "assessmentCommentRequired": "Rédigez un commentaire pour l'évaluation.",
       "assessmentCommentTooLong": "Le commentaire peut compter au maximum 4 000 caractères.",
-      "approvalRecommendationRequiresEligibility": "Seule une demande recevable peut être recommandée pour approbation.",
+      "approvalRecommendationRequiresEligibility": "Seule une demande éligible peut recevoir un avis favorable.",
       "proposedAmountNotPositive": "Le montant proposé doit être supérieur à zéro.",
       "proposedAmountExceedsRequested": "Le montant proposé ne peut pas dépasser le montant demandé.",
       "conflictOfInterest": "Vous ne pouvez pas évaluer une demande que vous avez introduite vous-même, ni statuer sur celle-ci.",
       "applicationNotSubmitted": "Cette demande n'attend plus d'évaluation. Rechargez la page pour voir son statut.",
       "motivationRequired": "Rédigez la motivation de la décision.",
       "motivationTooLong": "La motivation peut compter au maximum 4 000 caractères.",
-      "ineligibleApplicationCannotBeApproved": "Cette demande a été jugée non recevable : elle ne peut qu'être refusée.",
+      "ineligibleApplicationCannotBeApproved": "Cette demande a été jugée non éligible : elle ne peut qu'être refusée.",
       "grantedAmountNotPositive": "Le montant octroyé doit être supérieur à zéro.",
       "grantedAmountExceedsRequested": "Le montant octroyé ne peut pas dépasser le montant demandé.",
       "grantExceedsRemainingBudget": "Le budget restant de l'appel à projets ne suffit pas pour ce montant.",
@@ -390,11 +390,11 @@
       "fundingCallReferenceTaken": "Un autre appel à projets porte déjà cette référence. Choisissez-en une autre.",
       "translationMissing": "Indiquez le titre en néerlandais et en français.",
       "fundingCallTitleTooLong": "Un titre peut compter au maximum 200 caractères dans chaque langue.",
-      "submissionPeriodClosesBeforeOpening": "Le dernier jour ne peut pas précéder le premier jour.",
-      "fundingCallAlreadyClosed": "Le dernier jour est déjà passé.",
+      "submissionPeriodClosesBeforeOpening": "La date limite d'introduction ne peut pas précéder le premier jour.",
+      "fundingCallAlreadyClosed": "La date limite d'introduction est déjà passée.",
       "totalBudgetNotPositive": "Le budget total doit être supérieur à zéro.",
-      "capPerApplicationNotPositive": "Le maximum par demande doit être supérieur à zéro.",
-      "capPerApplicationExceedsBudget": "Le maximum par demande ne peut pas dépasser le budget total."
+      "capPerApplicationNotPositive": "Le montant maximal par demande doit être supérieur à zéro.",
+      "capPerApplicationExceedsBudget": "Le montant maximal par demande ne peut pas dépasser le budget total."
     },
     "fallback": {
       "unreachable": "CivicGrant est injoignable pour le moment. Vérifiez votre connexion et réessayez.",
@@ -409,7 +409,7 @@
   "primeng": {
     "fileSizeTypes": "o,Ko,Mo,Go,To,Po,Eo,Zo,Yo",
     "choose": "Choisir",
-    "upload": "Téléverser",
+    "upload": "Envoyer",
     "cancel": "Annuler",
     "emptyMessage": "Aucune option disponible",
     "emptySearchMessage": "Aucun résultat trouvé",

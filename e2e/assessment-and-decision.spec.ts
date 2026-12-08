@@ -38,7 +38,7 @@ test('an assessor records an assessment and sees the application assessed', asyn
 
   // when
   await page.getByRole('group', { name: 'Komt in aanmerking' }).getByLabel('Ja').check();
-  await page.getByRole('group', { name: 'Advies' }).getByLabel('Goedkeuren').check();
+  await page.getByRole('group', { name: 'Advies' }).getByLabel('Gunstig', { exact: true }).check();
   await page.getByLabel('Voorgesteld bedrag').fill('7500');
   await page.getByLabel('Toelichting').fill('Sterk buurtproject met een realistische begroting.');
   await page.getByRole('button', { name: 'Beoordeling registreren' }).click();
