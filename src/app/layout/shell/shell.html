@@ -7,11 +7,12 @@
     >{{ t('layout.shell.actions.skipToMain') }}</a
   >
 
-  <header class="border-b border-surface">
+  <header class="border-b border-surface bg-surface-0">
+    <div class="h-1 bg-primary"></div>
     <div class="mx-auto max-w-5xl px-4">
-      <div class="flex flex-wrap items-center justify-between gap-4 py-3">
-        <div class="flex flex-wrap items-center gap-8">
-          <a routerLink="/" class="text-lg font-semibold">CivicGrant</a>
+      <div class="flex flex-wrap items-center justify-between gap-4 py-4">
+        <div class="flex flex-wrap items-center gap-10">
+          <a routerLink="/" class="text-xl font-bold">CivicGrant</a>
           @if (user.hasAnyRole()) {
             <nav [attr.aria-label]="t('layout.shell.ariaLabels.navigation')" class="flex gap-6">
               @if (user.isStaff()) {

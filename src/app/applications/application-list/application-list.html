@@ -7,98 +7,100 @@
     }
   </app-page-header>
 
-  @if (user.isStaff()) {
-    <div class="mb-6 flex flex-wrap gap-x-6 gap-y-4">
-      <div class="w-full max-w-xs">
-        <app-form-row
-          [label]="t('applications.list.filter.status')"
-          controlId="status-filter"
-          [errors]="[]"
-        >
-          <p-select
-            inputId="status-filter"
-            ariaLabelledBy="status-filter-label"
-            optionLabel="label"
-            optionValue="value"
-            fluid
-            [options]="statusOptions()"
-            [formField]="filter.status"
-            (onChange)="filterByStatus($event.value)"
-          />
-        </app-form-row>
+  <p-card>
+    @if (user.isStaff()) {
+      <div class="mb-6 flex flex-wrap gap-x-6 gap-y-4">
+        <div class="w-full max-w-xs">
+          <app-form-row
+            [label]="t('applications.list.filter.status')"
+            controlId="status-filter"
+            [errors]="[]"
+          >
+            <p-select
+              inputId="status-filter"
+              ariaLabelledBy="status-filter-label"
+              optionLabel="label"
+              optionValue="value"
+              fluid
+              [options]="statusOptions()"
+              [formField]="filter.status"
+              (onChange)="filterByStatus($event.value)"
+            />
+          </app-form-row>
+        </div>
+        <div class="w-full max-w-md">
+          <app-form-row
+            [label]="t('applications.list.filter.fundingCall')"
+            controlId="funding-call-filter"
+            [errors]="[]"
+          >
+            <p-select
+              inputId="funding-call-filter"
+              ariaLabelledBy="funding-call-filter-label"
+              optionLabel="label"
+              optionValue="value"
+              fluid
+              [options]="fundingCallOptions()"
+              [formField]="filter.fundingCallId"
+              (onChange)="filterByFundingCall($event.value)"
+            />
+          </app-form-row>
+        </div>
       </div>
-      <div class="w-full max-w-md">
-        <app-form-row
-          [label]="t('applications.list.filter.fundingCall')"
-          controlId="funding-call-filter"
-          [errors]="[]"
-        >
-          <p-select
-            inputId="funding-call-filter"
-            ariaLabelledBy="funding-call-filter-label"
-            optionLabel="label"
-            optionValue="value"
-            fluid
-            [options]="fundingCallOptions()"
-            [formField]="filter.fundingCallId"
-            (onChange)="filterByFundingCall($event.value)"
-          />
-        </app-form-row>
-      </div>
-    </div>
-  }
+    }
 
-  @if (applications.error(); as error) {
-    <app-load-error [error]="error" />
-  } @else {
-    <p-table
-      [value]="items()"
-      [loading]="applications.isLoading()"
-      [lazy]="true"
-      [lazyLoadOnInit]="false"
-      [paginator]="total() > pageSize"
-      [first]="first()"
-      [rows]="pageSize"
-      [totalRecords]="total()"
-      (onLazyLoad)="showPage($event)"
-      dataKey="id"
-    >
-      <ng-template #header>
-        <tr>
-          <th scope="col">{{ t('applications.fields.reference') }}</th>
-          <th scope="col">{{ t('applications.fields.project') }}</th>
-          <th scope="col">{{ t('applications.fields.status') }}</th>
-          <th scope="col" class="text-right">{{ t('applications.fields.requestedAmount') }}</th>
-          <th scope="col">{{ t('applications.fields.updatedAt') }}</th>
-        </tr>
-      </ng-template>
-      <ng-template #body let-application>
-        <tr>
-          <td>
-            <a
-              [routerLink]="['/applications', application.id]"
-              class="font-semibold text-primary hover:underline"
-              >{{ application.reference }}</a
-            >
-          </td>
-          <td>{{ application.projectTitle }}</td>
-          <td><app-application-status-tag [status]="application.status" /></td>
-          <td class="text-right">{{ application.requestedAmount | money }}</td>
-          <td>{{ application.updatedAt | brusselsDate: 'date' }}</td>
-        </tr>
-      </ng-template>
-      <ng-template #emptymessage>
-        <tr>
-          <td colspan="5">
-            {{ t(texts().empty) }}
-            @if (!user.isStaff()) {
-              <a routerLink="/funding-calls" class="ml-1 text-primary hover:underline">{{
-                t('applications.actions.seeOpenCalls')
-              }}</a>
-            }
-          </td>
-        </tr>
-      </ng-template>
-    </p-table>
-  }
+    @if (applications.error(); as error) {
+      <app-load-error [error]="error" />
+    } @else {
+      <p-table
+        [value]="items()"
+        [loading]="applications.isLoading()"
+        [lazy]="true"
+        [lazyLoadOnInit]="false"
+        [paginator]="total() > pageSize"
+        [first]="first()"
+        [rows]="pageSize"
+        [totalRecords]="total()"
+        (onLazyLoad)="showPage($event)"
+        dataKey="id"
+      >
+        <ng-template #header>
+          <tr>
+            <th scope="col">{{ t('applications.fields.reference') }}</th>
+            <th scope="col">{{ t('applications.fields.project') }}</th>
+            <th scope="col">{{ t('applications.fields.status') }}</th>
+            <th scope="col" class="text-right">{{ t('applications.fields.requestedAmount') }}</th>
+            <th scope="col">{{ t('applications.fields.updatedAt') }}</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-application>
+          <tr>
+            <td>
+              <a
+                [routerLink]="['/applications', application.id]"
+                class="font-semibold text-primary hover:underline"
+                >{{ application.reference }}</a
+              >
+            </td>
+            <td>{{ application.projectTitle }}</td>
+            <td><app-application-status-tag [status]="application.status" /></td>
+            <td class="text-right">{{ application.requestedAmount | money }}</td>
+            <td>{{ application.updatedAt | brusselsDate: 'date' }}</td>
+          </tr>
+        </ng-template>
+        <ng-template #emptymessage>
+          <tr>
+            <td colspan="5">
+              {{ t(texts().empty) }}
+              @if (!user.isStaff()) {
+                <a routerLink="/funding-calls" class="ml-1 text-primary hover:underline">{{
+                  t('applications.actions.seeOpenCalls')
+                }}</a>
+              }
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </p-card>
 </ng-container>

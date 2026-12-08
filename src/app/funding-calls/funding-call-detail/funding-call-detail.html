@@ -30,20 +30,22 @@
       }}</p-message>
     }
 
-    <dl class="grid max-w-2xl gap-x-8 gap-y-6 sm:grid-cols-2">
-      <div app-detail [label]="t('fundingCalls.fields.opensAt')">
-        {{ fundingCall.opensAt | brusselsDate: 'date' }}
-      </div>
-      <div app-detail [label]="t('fundingCalls.fields.lastDay')">
-        {{ fundingCall.closesAt | lastDay | brusselsDate: 'date' }}
-      </div>
-      <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
-        {{ fundingCall.maxAmountPerApplication | money }}
-      </div>
-      <div app-detail [label]="t('fundingCalls.fields.remainingBudget')">
-        {{ fundingCall.remainingBudget | money }}
-      </div>
-    </dl>
+    <p-card>
+      <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div app-detail [label]="t('fundingCalls.fields.opensAt')">
+          {{ fundingCall.opensAt | brusselsDate: 'date' }}
+        </div>
+        <div app-detail [label]="t('fundingCalls.fields.lastDay')">
+          {{ fundingCall.closesAt | lastDay | brusselsDate: 'date' }}
+        </div>
+        <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
+          {{ fundingCall.maxAmountPerApplication | money }}
+        </div>
+        <div app-detail [label]="t('fundingCalls.fields.remainingBudget')">
+          {{ fundingCall.remainingBudget | money }}
+        </div>
+      </dl>
+    </p-card>
   } @else if (call.error(); as error) {
     <app-load-error [error]="error" />
   } @else {

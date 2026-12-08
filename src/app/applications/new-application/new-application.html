@@ -12,35 +12,41 @@
         >{{ fundingCall.title | localized }}</a>{{ t('applications.new.forCall.after') }}
     </p>
 
-    <div class="flex max-w-2xl flex-col gap-12">
+    <div class="flex max-w-2xl flex-col gap-6">
       <section aria-labelledby="organisation-heading">
-        <h2 id="organisation-heading" class="mb-4 text-lg font-semibold">
-          {{ t('applications.new.sections.organisation') }}
-        </h2>
-        <app-organisation-picker [(organisation)]="organisation" />
+        <p-card>
+          <h2 id="organisation-heading" class="mb-4 text-lg font-semibold">
+            {{ t('applications.new.sections.organisation') }}
+          </h2>
+          <app-organisation-picker [(organisation)]="organisation" />
+        </p-card>
       </section>
 
       <section aria-labelledby="project-heading">
-        <h2 id="project-heading" class="mb-4 text-lg font-semibold">
-          {{ t('applications.new.sections.project') }}
-        </h2>
-        @if (organisation()) {
-          <form [formRoot]="draftForm" class="flex flex-col gap-6">
-            <app-proposal-form
-              [fields]="draftForm"
-              [capPerApplication]="fundingCall.maxAmountPerApplication"
-            />
-            <app-form-errors [errors]="draftForm().errors()" />
-            <div class="flex flex-wrap items-center gap-4">
-              <button pButton type="submit" [disabled]="draftForm().submitting()">
-                <span pButtonLabel>{{ t('applications.new.actions.saveDraft') }}</span>
-              </button>
-              <span class="text-sm text-muted-color">{{ t('applications.new.afterSaving') }}</span>
-            </div>
-          </form>
-        } @else {
-          <p class="text-muted-color">{{ t('applications.new.organisationFirst') }}</p>
-        }
+        <p-card>
+          <h2 id="project-heading" class="mb-4 text-lg font-semibold">
+            {{ t('applications.new.sections.project') }}
+          </h2>
+          @if (organisation()) {
+            <form [formRoot]="draftForm" class="flex flex-col gap-6">
+              <app-proposal-form
+                [fields]="draftForm"
+                [capPerApplication]="fundingCall.maxAmountPerApplication"
+              />
+              <app-form-errors [errors]="draftForm().errors()" />
+              <div class="flex flex-wrap items-center gap-4">
+                <button pButton type="submit" [disabled]="draftForm().submitting()">
+                  <span pButtonLabel>{{ t('applications.new.actions.saveDraft') }}</span>
+                </button>
+                <span class="text-sm text-muted-color">{{
+                  t('applications.new.afterSaving')
+                }}</span>
+              </div>
+            </form>
+          } @else {
+            <p class="text-muted-color">{{ t('applications.new.organisationFirst') }}</p>
+          }
+        </p-card>
       </section>
     </div>
   } @else if (call.error(); as error) {

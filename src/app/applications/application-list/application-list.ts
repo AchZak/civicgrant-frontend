@@ -3,6 +3,7 @@ import { form, FormField } from '@angular/forms/signals';
 import { Params, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, translateSignal } from '@jsverse/transloco';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { Card } from 'primeng/card';
 import { Select } from 'primeng/select';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { CurrentUser } from '../../auth/current-user';
@@ -52,6 +53,7 @@ type StatusChoice = ApplicationStatus | typeof all;
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,
+    Card,
     Select,
     TableModule,
     BrusselsDatePipe,

@@ -3,6 +3,7 @@ import { form, FormRoot } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { Card } from 'primeng/card';
 import { Skeleton } from 'primeng/skeleton';
 import { fundingCallResource } from '../../funding-calls/funding-calls-api';
 import { CurrentLanguage } from '../../language/current-language';
@@ -30,6 +31,7 @@ import { ProposalForm } from '../proposal-form/proposal-form';
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,
+    Card,
     Skeleton,
     OrganisationPicker,
     FormErrors,

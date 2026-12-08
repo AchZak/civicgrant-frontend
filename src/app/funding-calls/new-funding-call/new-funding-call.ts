@@ -3,6 +3,7 @@ import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { Card } from 'primeng/card';
 import { DatePicker } from 'primeng/datepicker';
 import { InputNumber } from 'primeng/inputnumber';
 import { InputText } from 'primeng/inputtext';
@@ -27,6 +28,7 @@ import { FundingCallsApi } from '../funding-calls-api';
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,
+    Card,
     DatePicker,
     InputNumber,
     InputText,

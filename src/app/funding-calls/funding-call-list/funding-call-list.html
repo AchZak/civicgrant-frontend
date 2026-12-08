@@ -8,17 +8,21 @@
   </app-page-header>
 
   @if (user.followsEveryFundingCall()) {
-    <div class="flex flex-col gap-10">
+    <div class="flex flex-col gap-6">
       @for (section of sections; track section.status) {
         <section [attr.aria-labelledby]="'calls-' + section.status">
-          <h2 [id]="'calls-' + section.status" class="mb-4 text-lg font-semibold">
-            {{ t(section.heading) }}
-          </h2>
-          <app-funding-call-table [status]="section.status" />
+          <p-card>
+            <h2 [id]="'calls-' + section.status" class="mb-4 text-lg font-semibold">
+              {{ t(section.heading) }}
+            </h2>
+            <app-funding-call-table [status]="section.status" />
+          </p-card>
         </section>
       }
     </div>
   } @else {
-    <app-funding-call-table status="OPEN" />
+    <p-card>
+      <app-funding-call-table status="OPEN" />
+    </p-card>
   }
 </ng-container>

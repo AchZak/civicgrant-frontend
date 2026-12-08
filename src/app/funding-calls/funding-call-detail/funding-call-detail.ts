@@ -2,6 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { Card } from 'primeng/card';
 import { Message } from 'primeng/message';
 import { Skeleton } from 'primeng/skeleton';
 import { CurrentUser } from '../../auth/current-user';
@@ -22,6 +23,7 @@ import { acceptsApplications } from '../submission-period';
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,
+    Card,
     Message,
     Skeleton,
     BrusselsDatePipe,

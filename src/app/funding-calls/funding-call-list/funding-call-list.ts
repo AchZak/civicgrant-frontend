@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { Card } from 'primeng/card';
 import { CurrentUser } from '../../auth/current-user';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { FundingCallTable } from '../funding-call-table/funding-call-table';
@@ -35,6 +36,7 @@ const managerTexts = {
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,
+    Card,
     PageHeader,
     FundingCallTable,
   ],
