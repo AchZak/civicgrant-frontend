@@ -8,11 +8,11 @@ The app is in Dutch, French and English, and it's a thin presentation layer: the
 
 ## Screens
 
-An applicant's applications, and a draft with its documents, ready to submit:
-
-![My applications, in Dutch](docs/screenshots/my-applications.png)
+An applicant's draft with its documents, ready to submit, and the applications to one funding call as staff see them:
 
 ![A draft application with two documents, in Dutch](docs/screenshots/application-draft.png)
+
+![The applications to one funding call, filtered by staff, in Dutch](docs/screenshots/staff-applications.png)
 
 A decision maker approving an assessed application, in French, and a programme manager opening a funding call, in English:
 
@@ -26,7 +26,7 @@ The screenshots come from the app running against a mocked API, the same way the
 
 - [x] Scaffold: the shell, PrimeNG and Tailwind, types generated from the API contract, CI
 - [x] Three languages, switched at runtime
-- [x] Sign-in with Microsoft Entra ID (the app's side; its Entra registration isn't deployed yet)
+- [x] Sign-in with Microsoft Entra ID
 - [x] Navigation and start page per role
 - [x] Applicant flow: funding calls, organisations, drafts, documents and submission
 - [x] Assessment and decision
