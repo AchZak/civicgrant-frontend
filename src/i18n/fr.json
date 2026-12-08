@@ -246,7 +246,8 @@
         "documents": "Pièces justificatives",
         "submission": "Introduire",
         "assessment": "Évaluation",
-        "decision": "Décision"
+        "decision": "Décision",
+        "overview": "Aperçu"
       },
       "actions": {
         "save": "Enregistrer les modifications",

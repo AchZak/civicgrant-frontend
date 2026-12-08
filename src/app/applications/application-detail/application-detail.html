@@ -11,140 +11,161 @@
       }}</p-message>
     }
 
-    <div class="flex flex-col gap-10">
-      <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-        <div app-detail [label]="t('applications.fields.fundingCall')">
-          @if (fundingCall.hasValue()) {
-            <a
-              [routerLink]="['/funding-calls', current.fundingCallId]"
-              [attr.lang]="localizedTextLang()"
-              class="text-primary hover:underline"
-              >{{ fundingCall.value().title | localized }}</a
-            >
-          } @else {
-            <p-skeleton width="12rem" />
-          }
-        </div>
-        <div app-detail [label]="t('applications.fields.organisation')">
-          @if (organisation.hasValue()) {
-            {{ organisation.value().name }}
-          } @else {
-            <p-skeleton width="12rem" />
-          }
-        </div>
-        @if (!isDraft()) {
-          <div app-detail [label]="t('applications.fields.requestedAmount')">
-            {{ current.proposal.requestedAmount | money }}
-          </div>
-          <div app-detail [label]="t('applications.fields.totalProjectBudget')">
-            {{ current.proposal.totalProjectBudget | money }}
-          </div>
-          <div app-detail [label]="t('applications.fields.language')">
-            {{ t(languageKey(current.proposal.language)) }}
-          </div>
-        }
-        @if (current.submittedAt; as submittedAt) {
-          <div app-detail [label]="t('applications.fields.submittedAt')">
-            {{ submittedAt | brusselsDate }}
-          </div>
+    <div class="grid items-start gap-6 lg:grid-cols-3">
+      <div class="flex flex-col gap-6 lg:col-span-2">
+        @if (isDraft()) {
+          <section aria-labelledby="proposal-heading">
+            <p-card>
+              <h2 id="proposal-heading" class="mb-4 text-lg font-semibold">
+                {{ t('applications.detail.sections.proposal') }}
+              </h2>
+              <form [formRoot]="proposalForm" class="flex flex-col gap-6">
+                <app-proposal-form [fields]="proposalForm" [capPerApplication]="cap()" />
+                <app-form-errors [errors]="proposalForm().errors()" />
+                @if (concurrentUpdate()) {
+                  <div>
+                    <button pButton type="button" outlined (click)="reload()">
+                      <span pButtonLabel>{{ t('applications.detail.actions.reload') }}</span>
+                    </button>
+                  </div>
+                }
+                <div class="flex flex-wrap items-center gap-4">
+                  <button
+                    pButton
+                    type="submit"
+                    [disabled]="proposalForm().submitting() || !proposalForm().dirty()"
+                  >
+                    <span pButtonLabel>{{ t('applications.detail.actions.save') }}</span>
+                  </button>
+                  <span role="status" class="text-sm text-muted-color">
+                    @if (saved() && !proposalForm().dirty()) {
+                      {{ t('applications.detail.saved') }}
+                    }
+                  </span>
+                </div>
+              </form>
+            </p-card>
+          </section>
         } @else {
-          <div app-detail [label]="t('applications.fields.createdAt')">
-            {{ current.createdAt | brusselsDate }}
-          </div>
+          <section aria-labelledby="description-heading">
+            <p-card>
+              <h2 id="description-heading" class="mb-2 text-lg font-semibold">
+                {{ t('applications.fields.description') }}
+              </h2>
+              <p class="whitespace-pre-line">{{ current.proposal.description }}</p>
+            </p-card>
+          </section>
         }
-      </dl>
 
-      @if (isDraft()) {
-        <section aria-labelledby="proposal-heading" class="max-w-2xl">
-          <h2 id="proposal-heading" class="mb-4 text-lg font-semibold">
-            {{ t('applications.detail.sections.proposal') }}
+        <section aria-labelledby="documents-heading">
+          <p-card>
+            <h2 id="documents-heading" class="mb-2 text-lg font-semibold">
+              {{ t('applications.detail.sections.documents') }}
+            </h2>
+            <app-application-documents
+              [application]="current"
+              [editable]="isDraft()"
+              (changed)="application.reload()"
+            />
+          </p-card>
+        </section>
+
+        @if (isDraft()) {
+          <section aria-labelledby="submit-heading">
+            <p-card>
+              <h2 id="submit-heading" class="mb-4 text-lg font-semibold">
+                {{ t('applications.detail.sections.submission') }}
+              </h2>
+              <app-application-submission
+                [application]="current"
+                [unsavedChanges]="proposalForm().dirty()"
+                [callOpen]="callOpen()"
+                (submitted)="onSubmitted()"
+              />
+            </p-card>
+          </section>
+        }
+
+        @if (showsAssessment()) {
+          <section aria-labelledby="assessment-heading">
+            <p-card>
+              <h2 id="assessment-heading" class="mb-4 text-lg font-semibold">
+                {{ t('applications.detail.sections.assessment') }}
+              </h2>
+              <app-application-assessment
+                [application]="current"
+                [assessment]="assessment"
+                (changed)="application.reload()"
+              />
+            </p-card>
+          </section>
+        }
+
+        @if (showsDecision()) {
+          <section aria-labelledby="decision-heading">
+            <p-card>
+              <h2 id="decision-heading" class="mb-4 text-lg font-semibold">
+                {{ t('applications.detail.sections.decision') }}
+              </h2>
+              <app-application-decision
+                [application]="current"
+                [proposedAmount]="proposedAmount()"
+                [remainingBudget]="remainingBudget()"
+                (changed)="onDecided()"
+              />
+            </p-card>
+          </section>
+        }
+      </div>
+
+      <section aria-labelledby="overview-heading">
+        <p-card>
+          <h2 id="overview-heading" class="mb-4 text-lg font-semibold">
+            {{ t('applications.detail.sections.overview') }}
           </h2>
-          <form [formRoot]="proposalForm" class="flex flex-col gap-6">
-            <app-proposal-form [fields]="proposalForm" [capPerApplication]="cap()" />
-            <app-form-errors [errors]="proposalForm().errors()" />
-            @if (concurrentUpdate()) {
-              <div>
-                <button pButton type="button" outlined (click)="reload()">
-                  <span pButtonLabel>{{ t('applications.detail.actions.reload') }}</span>
-                </button>
+          <dl class="flex flex-col gap-4">
+            <div app-detail [label]="t('applications.fields.fundingCall')">
+              @if (fundingCall.hasValue()) {
+                <a
+                  [routerLink]="['/funding-calls', current.fundingCallId]"
+                  [attr.lang]="localizedTextLang()"
+                  class="text-primary hover:underline"
+                  >{{ fundingCall.value().title | localized }}</a
+                >
+              } @else {
+                <p-skeleton width="12rem" />
+              }
+            </div>
+            <div app-detail [label]="t('applications.fields.organisation')">
+              @if (organisation.hasValue()) {
+                {{ organisation.value().name }}
+              } @else {
+                <p-skeleton width="12rem" />
+              }
+            </div>
+            @if (!isDraft()) {
+              <div app-detail [label]="t('applications.fields.requestedAmount')">
+                {{ current.proposal.requestedAmount | money }}
+              </div>
+              <div app-detail [label]="t('applications.fields.totalProjectBudget')">
+                {{ current.proposal.totalProjectBudget | money }}
+              </div>
+              <div app-detail [label]="t('applications.fields.language')">
+                {{ t(languageKey(current.proposal.language)) }}
               </div>
             }
-            <div class="flex flex-wrap items-center gap-4">
-              <button
-                pButton
-                type="submit"
-                [disabled]="proposalForm().submitting() || !proposalForm().dirty()"
-              >
-                <span pButtonLabel>{{ t('applications.detail.actions.save') }}</span>
-              </button>
-              <span role="status" class="text-sm text-muted-color">
-                @if (saved() && !proposalForm().dirty()) {
-                  {{ t('applications.detail.saved') }}
-                }
-              </span>
-            </div>
-          </form>
-        </section>
-      } @else {
-        <section aria-labelledby="description-heading">
-          <h2 id="description-heading" class="mb-2 text-lg font-semibold">
-            {{ t('applications.fields.description') }}
-          </h2>
-          <p class="whitespace-pre-line">{{ current.proposal.description }}</p>
-        </section>
-      }
-
-      <section aria-labelledby="documents-heading">
-        <h2 id="documents-heading" class="mb-2 text-lg font-semibold">
-          {{ t('applications.detail.sections.documents') }}
-        </h2>
-        <app-application-documents
-          [application]="current"
-          [editable]="isDraft()"
-          (changed)="application.reload()"
-        />
+            @if (current.submittedAt; as submittedAt) {
+              <div app-detail [label]="t('applications.fields.submittedAt')">
+                {{ submittedAt | brusselsDate }}
+              </div>
+            } @else {
+              <div app-detail [label]="t('applications.fields.createdAt')">
+                {{ current.createdAt | brusselsDate }}
+              </div>
+            }
+          </dl>
+        </p-card>
       </section>
-
-      @if (isDraft()) {
-        <section aria-labelledby="submit-heading" class="max-w-2xl">
-          <h2 id="submit-heading" class="mb-4 text-lg font-semibold">
-            {{ t('applications.detail.sections.submission') }}
-          </h2>
-          <app-application-submission
-            [application]="current"
-            [unsavedChanges]="proposalForm().dirty()"
-            [callOpen]="callOpen()"
-            (submitted)="onSubmitted()"
-          />
-        </section>
-      }
-
-      @if (showsAssessment()) {
-        <section aria-labelledby="assessment-heading">
-          <h2 id="assessment-heading" class="mb-4 text-lg font-semibold">
-            {{ t('applications.detail.sections.assessment') }}
-          </h2>
-          <app-application-assessment
-            [application]="current"
-            [assessment]="assessment"
-            (changed)="application.reload()"
-          />
-        </section>
-      }
-
-      @if (showsDecision()) {
-        <section aria-labelledby="decision-heading">
-          <h2 id="decision-heading" class="mb-4 text-lg font-semibold">
-            {{ t('applications.detail.sections.decision') }}
-          </h2>
-          <app-application-decision
-            [application]="current"
-            [proposedAmount]="proposedAmount()"
-            [remainingBudget]="remainingBudget()"
-            (changed)="onDecided()"
-          />
-        </section>
-      }
     </div>
   } @else if (application.error(); as error) {
     <app-load-error [error]="error" />

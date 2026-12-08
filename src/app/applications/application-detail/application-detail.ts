@@ -3,6 +3,7 @@ import { form, FormRoot } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { Card } from 'primeng/card';
 import { Message } from 'primeng/message';
 import { Skeleton } from 'primeng/skeleton';
 import { problemFrom } from '../../api/http-problem';
@@ -50,6 +51,7 @@ const assessedStatuses: readonly ApplicationStatus[] = ['ASSESSED', 'APPROVED', 
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,
+    Card,
     Message,
     Skeleton,
     BrusselsDatePipe,
