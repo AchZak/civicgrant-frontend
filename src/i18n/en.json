@@ -78,7 +78,7 @@
         "title": "Funding calls",
         "heading": "Funding calls",
         "intro": "All funding calls: open, not open yet and closed.",
-        "managerIntro": "All funding calls: open, not open yet and closed. A call you create is listed under Not open yet until its first day."
+        "managerIntro": "All funding calls: open, not open yet and closed. A call you launch is listed under Not open yet until its first day."
       },
       "sections": {
         "open": "Open for applications",
@@ -91,7 +91,7 @@
         "closed": "No funding call has closed yet."
       },
       "actions": {
-        "openCall": "Create a funding call"
+        "openCall": "Launch a funding call"
       }
     },
     "detail": {
@@ -103,11 +103,11 @@
       }
     },
     "new": {
-      "title": "Create a funding call",
-      "heading": "Create a funding call",
-      "intro": "The call accepts applications from its first to its last day, Brussels time. Once it's created, it can't be changed.",
+      "title": "Launch a funding call",
+      "heading": "Launch a funding call",
+      "intro": "The call accepts applications from its first to its last day, Brussels time. Once it's launched, it can't be changed.",
       "actions": {
-        "open": "Create the funding call"
+        "open": "Launch the funding call"
       }
     }
   },

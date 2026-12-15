@@ -55,7 +55,7 @@ test('a programme manager lands on every funding call by status', async ({ page 
 
   // then
   await expect(page.getByRole('heading', { name: 'Projectoproepen', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Projectoproep aanmaken' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Projectoproep lanceren' })).toBeVisible();
   const open = page.getByRole('region', { name: 'Open voor aanvragen' });
   await expect(open.getByRole('link', { name: 'Buurtprojecten 2026' })).toBeVisible();
   await expect(

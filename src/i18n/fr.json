@@ -49,7 +49,7 @@
       "reference": "Référence",
       "titleNl": "Titre en néerlandais",
       "titleFr": "Titre en français",
-      "opensAt": "Demandes ouvertes à partir du",
+      "opensAt": "Introduction des demandes à partir du",
       "lastDay": "Date limite d'introduction des demandes",
       "totalBudget": "Budget total",
       "maxAmountPerApplication": "Montant maximal par demande",
@@ -78,7 +78,7 @@
         "title": "Appels à projets",
         "heading": "Appels à projets",
         "intro": "Tous les appels à projets : ouverts, pas encore ouverts et clôturés.",
-        "managerIntro": "Tous les appels à projets : ouverts, pas encore ouverts et clôturés. Un appel que vous créez figure parmi les appels pas encore ouverts jusqu'à son premier jour."
+        "managerIntro": "Tous les appels à projets : ouverts, pas encore ouverts et clôturés. Un appel que vous lancez figure parmi les appels pas encore ouverts jusqu'à son premier jour."
       },
       "sections": {
         "open": "Ouverts aux demandes",
@@ -91,7 +91,7 @@
         "closed": "Aucun appel à projets n'est encore clôturé."
       },
       "actions": {
-        "openCall": "Créer un appel à projets"
+        "openCall": "Lancer un appel à projets"
       }
     },
     "detail": {
@@ -103,11 +103,11 @@
       }
     },
     "new": {
-      "title": "Créer un appel à projets",
-      "heading": "Créer un appel à projets",
-      "intro": "L'appel accepte des demandes du premier au dernier jour, heure de Bruxelles. Une fois créé, il ne peut plus être modifié.",
+      "title": "Lancer un appel à projets",
+      "heading": "Lancer un appel à projets",
+      "intro": "L'appel accepte des demandes du premier au dernier jour, heure de Bruxelles. Une fois lancé, il ne peut plus être modifié.",
       "actions": {
-        "open": "Créer l'appel à projets"
+        "open": "Lancer l'appel à projets"
       }
     }
   },

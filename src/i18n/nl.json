@@ -78,7 +78,7 @@
         "title": "Projectoproepen",
         "heading": "Projectoproepen",
         "intro": "Alle projectoproepen: open, nog niet open en afgesloten.",
-        "managerIntro": "Alle projectoproepen: open, nog niet open en afgesloten. Een oproep die u aanmaakt, staat bij Nog niet open tot de eerste dag."
+        "managerIntro": "Alle projectoproepen: open, nog niet open en afgesloten. Een oproep die u lanceert, staat bij Nog niet open tot de eerste dag."
       },
       "sections": {
         "open": "Open voor aanvragen",
@@ -91,7 +91,7 @@
         "closed": "Er is nog geen projectoproep afgesloten."
       },
       "actions": {
-        "openCall": "Projectoproep aanmaken"
+        "openCall": "Projectoproep lanceren"
       }
     },
     "detail": {
@@ -103,11 +103,11 @@
       }
     },
     "new": {
-      "title": "Projectoproep aanmaken",
-      "heading": "Projectoproep aanmaken",
-      "intro": "De oproep aanvaardt aanvragen van de eerste tot de laatste dag, Brusselse tijd. Eens ze aangemaakt is, kan ze niet meer gewijzigd worden.",
+      "title": "Projectoproep lanceren",
+      "heading": "Projectoproep lanceren",
+      "intro": "De oproep aanvaardt aanvragen van de eerste tot de laatste dag, Brusselse tijd. Eens ze gelanceerd is, kan ze niet meer gewijzigd worden.",
       "actions": {
-        "open": "Projectoproep aanmaken"
+        "open": "Projectoproep lanceren"
       }
     }
   },
@@ -276,7 +276,7 @@
       }
     },
     "submission": {
-      "intro": "Na het indienen beoordeelt een dossierbehandelaar de aanvraag en beslist een bevoegde beslisser erover. U volgt de status hier op.",
+      "intro": "Na het indienen beoordeelt een dossierbehandelaar de aanvraag en beslist een beslissingsnemer erover. U volgt de status hier op.",
       "callNotOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
       "saveFirst": "Sla uw wijzigingen op voor u indient.",
       "actions": {
