@@ -53,7 +53,8 @@
       "lastDay": "Uiterste indiendatum",
       "totalBudget": "Totaalbudget",
       "maxAmountPerApplication": "Maximumbedrag per aanvraag",
-      "remainingBudget": "Resterend budget"
+      "remainingBudget": "Resterend budget",
+      "committedBudget": "Reeds toegekend"
     },
     "hints": {
       "reference": "Hoofdletters, cijfers en koppeltekens, bijvoorbeeld GRN-2027. Elke referentie kan maar één keer gebruikt worden.",
@@ -97,9 +98,16 @@
     "detail": {
       "title": "Projectoproep",
       "notOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
+      "sections": {
+        "budget": "Budget"
+      },
       "actions": {
         "apply": "Aanvraag starten",
         "applications": "Aanvragen voor deze oproep"
+      },
+      "ariaLabels": {
+        "budgetMeter": "Reeds toegekend budget",
+        "budgetMeterValue": "{{ committed }} van {{ total }}"
       }
     },
     "new": {

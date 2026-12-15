@@ -53,7 +53,8 @@
       "lastDay": "Application deadline",
       "totalBudget": "Total budget",
       "maxAmountPerApplication": "Maximum amount per application",
-      "remainingBudget": "Remaining budget"
+      "remainingBudget": "Remaining budget",
+      "committedBudget": "Already granted"
     },
     "hints": {
       "reference": "Capitals, digits and hyphens, for example GRN-2027. Each reference can be used once.",
@@ -97,9 +98,16 @@
     "detail": {
       "title": "Funding call",
       "notOpen": "This funding call doesn't accept applications right now.",
+      "sections": {
+        "budget": "Budget"
+      },
       "actions": {
         "apply": "Start an application",
         "applications": "Applications to this call"
+      },
+      "ariaLabels": {
+        "budgetMeter": "Budget already granted",
+        "budgetMeterValue": "{{ committed }} of {{ total }}"
       }
     },
     "new": {

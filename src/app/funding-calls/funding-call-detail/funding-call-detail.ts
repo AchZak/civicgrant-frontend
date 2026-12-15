@@ -4,6 +4,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Card } from 'primeng/card';
 import { Message } from 'primeng/message';
+import { MeterGroup, MeterItem } from 'primeng/metergroup';
 import { Skeleton } from 'primeng/skeleton';
 import { CurrentUser } from '../../auth/current-user';
 import { CurrentLanguage } from '../../language/current-language';
@@ -25,6 +26,7 @@ import { acceptsApplications } from '../submission-period';
     ButtonLabel,
     Card,
     Message,
+    MeterGroup,
     Skeleton,
     BrusselsDatePipe,
     Detail,
@@ -45,6 +47,17 @@ export class FundingCallDetail {
   protected readonly localizedTextLang = inject(CurrentLanguage).localizedTextLang;
 
   private readonly router = inject(Router);
+
+  protected readonly budgetMeter = computed<MeterItem[]>(() => {
+    const call = this.call.value();
+    if (call === undefined) return [];
+    return [
+      {
+        value: (call.committedBudget / call.totalBudget) * 100,
+        color: 'var(--p-primary-color)',
+      },
+    ];
+  });
 
   protected readonly acceptsApplications = computed(() => {
     const call = this.call.value();

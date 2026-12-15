@@ -53,7 +53,8 @@
       "lastDay": "Date limite d'introduction des demandes",
       "totalBudget": "Budget total",
       "maxAmountPerApplication": "Montant maximal par demande",
-      "remainingBudget": "Budget restant"
+      "remainingBudget": "Budget restant",
+      "committedBudget": "Déjà octroyé"
     },
     "hints": {
       "reference": "Majuscules, chiffres et traits d'union, par exemple GRN-2027. Chaque référence ne peut servir qu'une fois.",
@@ -97,9 +98,16 @@
     "detail": {
       "title": "Appel à projets",
       "notOpen": "Cet appel à projets n'accepte pas de demandes pour le moment.",
+      "sections": {
+        "budget": "Budget"
+      },
       "actions": {
         "apply": "Commencer une demande",
         "applications": "Demandes pour cet appel"
+      },
+      "ariaLabels": {
+        "budgetMeter": "Budget déjà octroyé",
+        "budgetMeterValue": "{{ committed }} sur {{ total }}"
       }
     },
     "new": {

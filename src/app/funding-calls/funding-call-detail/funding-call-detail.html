@@ -30,22 +30,53 @@
       }}</p-message>
     }
 
-    <p-card>
-      <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div app-detail [label]="t('fundingCalls.fields.opensAt')">
-          {{ fundingCall.opensAt | brusselsDate: 'date' }}
-        </div>
-        <div app-detail [label]="t('fundingCalls.fields.lastDay')">
-          {{ fundingCall.closesAt | lastDay | brusselsDate: 'date' }}
-        </div>
-        <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
-          {{ fundingCall.maxAmountPerApplication | money }}
-        </div>
-        <div app-detail [label]="t('fundingCalls.fields.remainingBudget')">
-          {{ fundingCall.remainingBudget | money }}
-        </div>
-      </dl>
-    </p-card>
+    <div class="flex flex-col gap-6">
+      <p-card>
+        <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+          <div app-detail [label]="t('fundingCalls.fields.opensAt')">
+            {{ fundingCall.opensAt | brusselsDate: 'date' }}
+          </div>
+          <div app-detail [label]="t('fundingCalls.fields.lastDay')">
+            {{ fundingCall.closesAt | lastDay | brusselsDate: 'date' }}
+          </div>
+          <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
+            {{ fundingCall.maxAmountPerApplication | money }}
+          </div>
+        </dl>
+      </p-card>
+
+      <section aria-labelledby="budget-heading">
+        <p-card>
+          <h2 id="budget-heading" class="mb-4 text-lg font-semibold">
+            {{ t('fundingCalls.detail.sections.budget') }}
+          </h2>
+          <p-metergroup
+            [value]="budgetMeter()"
+            [attr.aria-label]="t('fundingCalls.detail.ariaLabels.budgetMeter')"
+            [attr.aria-valuetext]="
+              t('fundingCalls.detail.ariaLabels.budgetMeterValue', {
+                committed: (fundingCall.committedBudget | money),
+                total: (fundingCall.totalBudget | money),
+              })
+            "
+          >
+            <!-- A meter's content is hidden from screen readers, so the amounts sit below it. -->
+            <ng-template #label />
+          </p-metergroup>
+          <dl class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-3">
+            <div app-detail [label]="t('fundingCalls.fields.committedBudget')">
+              {{ fundingCall.committedBudget | money }}
+            </div>
+            <div app-detail [label]="t('fundingCalls.fields.remainingBudget')">
+              {{ fundingCall.remainingBudget | money }}
+            </div>
+            <div app-detail [label]="t('fundingCalls.fields.totalBudget')">
+              {{ fundingCall.totalBudget | money }}
+            </div>
+          </dl>
+        </p-card>
+      </section>
+    </div>
   } @else if (call.error(); as error) {
     <app-load-error [error]="error" />
   } @else {
