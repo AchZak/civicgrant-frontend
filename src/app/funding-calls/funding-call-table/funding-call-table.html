@@ -5,14 +5,14 @@
     <p-table [value]="items()" [loading]="calls.isLoading()" dataKey="id">
       <ng-template #header>
         <tr>
-          <th scope="col" class="w-2/5">{{ t('fundingCalls.fields.title') }}</th>
-          <th scope="col" class="w-1/5">
+          <th scope="col" class="w-1/4">{{ t('fundingCalls.fields.title') }}</th>
+          <th scope="col" class="w-1/4">
             {{ upcoming() ? t('fundingCalls.fields.opensAt') : t('fundingCalls.fields.lastDay') }}
           </th>
-          <th scope="col" class="w-1/5 text-right">
+          <th scope="col" class="w-1/4 text-right">
             {{ t('fundingCalls.fields.maxAmountPerApplication') }}
           </th>
-          <th scope="col" class="w-1/5 text-right">
+          <th scope="col" class="w-1/4 text-right">
             {{ t('fundingCalls.fields.remainingBudget') }}
           </th>
         </tr>
