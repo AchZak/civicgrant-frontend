@@ -50,30 +50,7 @@
           <h2 id="budget-heading" class="mb-4 text-lg font-semibold">
             {{ t('fundingCalls.detail.sections.budget') }}
           </h2>
-          <p-metergroup
-            [value]="budgetMeter()"
-            [attr.aria-label]="t('fundingCalls.detail.ariaLabels.budgetMeter')"
-            [attr.aria-valuetext]="
-              t('fundingCalls.detail.ariaLabels.budgetMeterValue', {
-                committed: (fundingCall.committedBudget | money),
-                total: (fundingCall.totalBudget | money),
-              })
-            "
-          >
-            <!-- A meter's content is hidden from screen readers, so the amounts sit below it. -->
-            <ng-template #label />
-          </p-metergroup>
-          <dl class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-3">
-            <div app-detail [label]="t('fundingCalls.fields.committedBudget')">
-              {{ fundingCall.committedBudget | money }}
-            </div>
-            <div app-detail [label]="t('fundingCalls.fields.remainingBudget')">
-              {{ fundingCall.remainingBudget | money }}
-            </div>
-            <div app-detail [label]="t('fundingCalls.fields.totalBudget')">
-              {{ fundingCall.totalBudget | money }}
-            </div>
-          </dl>
+          <app-funding-call-budget [call]="fundingCall" />
         </p-card>
       </section>
     </div>
