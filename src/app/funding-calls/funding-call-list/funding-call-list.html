@@ -7,7 +7,18 @@
     }
   </app-page-header>
 
-  @if (user.followsEveryFundingCall()) {
+  @if (user.isProgrammeManager()) {
+    <div class="flex flex-col gap-10">
+      @for (section of sections; track section.status) {
+        <section [attr.aria-labelledby]="'calls-' + section.status">
+          <h2 [id]="'calls-' + section.status" class="mb-4 text-lg font-semibold">
+            {{ t(section.heading) }}
+          </h2>
+          <app-funding-call-cards [status]="section.status" />
+        </section>
+      }
+    </div>
+  } @else if (user.followsEveryFundingCall()) {
     <div class="flex flex-col gap-6">
       @for (section of sections; track section.status) {
         <section [attr.aria-labelledby]="'calls-' + section.status">

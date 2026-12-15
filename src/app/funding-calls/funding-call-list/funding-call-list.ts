@@ -5,6 +5,7 @@ import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Card } from 'primeng/card';
 import { CurrentUser } from '../../auth/current-user';
 import { PageHeader } from '../../shared/page-header/page-header';
+import { FundingCallCards } from '../funding-call-cards/funding-call-cards';
 import { FundingCallTable } from '../funding-call-table/funding-call-table';
 import { FundingCallStatus } from '../funding-calls-api';
 
@@ -29,7 +30,8 @@ const managerTexts = {
   intro: 'fundingCalls.list.all.managerIntro',
 };
 
-// Applicants see the calls they can apply to; staff and programme managers follow every call.
+// Applicants see the calls they can apply to; staff and programme managers follow every call,
+// the programme manager as cards with each call's budget.
 @Component({
   imports: [
     RouterLink,
@@ -38,6 +40,7 @@ const managerTexts = {
     ButtonLabel,
     Card,
     PageHeader,
+    FundingCallCards,
     FundingCallTable,
   ],
   selector: 'app-funding-call-list',

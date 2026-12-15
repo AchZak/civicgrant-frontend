@@ -10,7 +10,7 @@ import { MoneyPipe } from '../../shared/money-pipe';
 import { fundingCallsResource, FundingCallStatus } from '../funding-calls-api';
 import { LastDayPipe } from '../last-day-pipe';
 
-const emptyKeys: Readonly<Record<FundingCallStatus, string>> = {
+export const emptyKeys: Readonly<Record<FundingCallStatus, string>> = {
   UPCOMING: 'fundingCalls.list.empty.upcoming',
   OPEN: 'fundingCalls.list.empty.open',
   CLOSED: 'fundingCalls.list.empty.closed',
