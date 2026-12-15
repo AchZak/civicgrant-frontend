@@ -428,7 +428,10 @@ export interface components {
             /** @example Projets de quartier 2026 */
             fr: string;
         };
-        /** @description A time-boxed call for projects with a fixed budget */
+        /**
+         * @description A time-boxed call for projects with a fixed budget. The committed budget is the
+         *     sum of the amounts granted so far; the remaining budget is the total minus it.
+         */
         FundingCall: {
             /** Format: uuid */
             id: string;
@@ -440,6 +443,8 @@ export interface components {
             /** Format: date-time */
             closesAt: string;
             maxAmountPerApplication: components["schemas"]["Amount"];
+            totalBudget: components["schemas"]["Amount"];
+            committedBudget: components["schemas"]["Amount"];
             remainingBudget: components["schemas"]["Amount"];
         };
         /**

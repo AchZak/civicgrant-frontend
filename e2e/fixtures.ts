@@ -39,6 +39,8 @@ export const fundingCall: FundingCall = {
   opensAt: '2026-01-01T07:00:00Z',
   closesAt: '2099-12-31T22:59:59Z',
   maxAmountPerApplication: 15000,
+  totalBudget: 60000,
+  committedBudget: 17500,
   remainingBudget: 42500,
 };
 
