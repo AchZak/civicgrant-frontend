@@ -8,17 +8,25 @@ The app is in Dutch, French and English, and it's a thin presentation layer: the
 
 ## Screens
 
-An applicant's draft with its documents, ready to submit, and the applications to one funding call as staff see them:
+A programme manager's funding calls, in Dutch, open, not open yet and closed, each with a meter of how much of its budget has already been granted:
 
-![A draft application with two documents, in Dutch](docs/screenshots/application-draft.png)
+![The funding calls as cards in three sections, each with its deadline, its maximum per application and a budget meter, in Dutch](docs/screenshots/funding-calls.png)
 
-![The applications to one funding call, filtered by staff, in Dutch](docs/screenshots/staff-applications.png)
+The applications to one funding call as an assessor sees them, in Dutch:
 
-A decision maker approving an assessed application, in French, and a programme manager opening a funding call, in English:
+![The applications list filtered on one funding call, with submitted, assessed, approved and rejected applications, in Dutch](docs/screenshots/staff-applications.png)
 
-![The decision form under the assessment, in French](docs/screenshots/decision.png)
+A decision maker about to approve a French application, under the assessor's assessment, with the application's history next to it:
 
-![The form to open a funding call, in English](docs/screenshots/open-a-funding-call.png)
+![A French application with its assessment, the decision form filled in with the proposed amount and a motivation, and its history up to the assessment](docs/screenshots/decision.png)
+
+An approved application on an applicant's phone, in Dutch: the status first, and further down the history from creation to the e-mail about the decision:
+
+<img src="docs/screenshots/application-approved-phone.png" width="600" alt="Two phone screens in Dutch: the top of an approved application with its status, and its history of six steps ending with the decision e-mail">
+
+A programme manager launching a funding call, in English, with the backend's refusal of a reference that's already taken shown on the field it belongs to:
+
+![The form to launch a funding call, filled in, with an error under the reference saying another call already has it, in English](docs/screenshots/launch-a-funding-call.png)
 
 The screenshots come from the app running against a mocked API, the same way the journeys run.
 
@@ -43,9 +51,9 @@ The API answers with codes, never with text. Statuses, legal forms, rejection gr
 
 Forms use Angular's Signal Forms with PrimeNG's inputs. The only rules checked in the browser are the ones the contract states (required fields, maximum lengths, the funding call's maximum amount, an amount only when approving), so the user sees them early; the backend still decides.
 
-Staff work from the same application page as applicants. An assessor gets the assessment form while an application is submitted, and a decision maker the decision form once it's assessed, with the assessor's proposed amount filled in and a confirmation first, since a decision is final. The page can't know who assessed an application, so a decision maker who did sees the form and the backend's refusal above it. Staff can filter the list by status and by funding call, open or closed, and the filters stay in the address bar. A funding call's page links staff to its applications.
+Staff work from the same application page as applicants. An assessor gets the assessment form while an application is submitted, and a decision maker the decision form once it's assessed, with the assessor's proposed amount filled in and a confirmation first, since a decision is final. The page can't know who assessed an application, so a decision maker who did sees the form and the backend's refusal above it. Staff can filter the list by status and by funding call, open or closed, and the filters stay in the address bar. A funding call's page links staff to its applications. Everyone who may see an application also sees its history: created, submitted, assessed, approved or rejected, and the e-mails to the applicant, from the backend's audit trail and the messages it handed to the e-mail queue. It shows steps and times only, so an applicant learns that their application was assessed but never what the assessor recommended.
 
-A programme manager opens funding calls: a reference, a title in Dutch and French, the first and last day for applications, the budget and the maximum per application. The API wants moments in UTC, so the app turns the chosen days into midnight in Brussels, at the start of the first day and at the end of the last, whatever time zone the browser is in. Summer time makes that easy to get wrong, so it has a unit test of its own. Programme managers and staff see every call on one page, open, opening later and closed, each status asked from the API on its own; applicants only see the calls they can apply to.
+A programme manager opens funding calls: a reference, a title in Dutch and French, the first and last day for applications, the budget and the maximum per application. The API wants moments in UTC, so the app turns the chosen days into midnight in Brussels, at the start of the first day and at the end of the last, whatever time zone the browser is in. Summer time makes that easy to get wrong, so it has a unit test of its own. Programme managers and staff see every call on one page, open, opening later and closed, each status asked from the API on its own; applicants only see the calls they can apply to. A programme manager sees each call as a card with a meter of what's already been granted from its budget. The amounts come from the API as they are, so the browser never subtracts money.
 
 The texts come from Transloco, in one JSON file per language with English as the reference. The switch in the header changes the language without a reload and remembers it; a first visit gets the browser's language if it's one of the three, else Dutch. Templates and code only hold keys, grouped by feature and then by screen, so the same field label is one key wherever it shows up. Each file is imported rather than fetched, so the build gives it a hashed name and a browser never keeps an old version after a deploy. Money, dates and PrimeNG's own texts follow the language too. A funding call's title only exists in Dutch and French, so the English pages show the Dutch one, marked as Dutch for screen readers.
 
