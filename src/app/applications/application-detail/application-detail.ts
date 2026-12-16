@@ -24,6 +24,7 @@ import { ApplicationAssessment } from '../application-assessment/application-ass
 import { ApplicationDecision } from '../application-decision/application-decision';
 import { ApplicationStatusTag } from '../application-status-tag/application-status-tag';
 import {
+  applicationHistoryResource,
   applicationResource,
   ApplicationsApi,
   ApplicationStatus,
@@ -31,6 +32,7 @@ import {
 } from '../applications-api';
 import { ApplicationDocuments } from '../application-documents/application-documents';
 import { ApplicationSubmission } from '../application-submission/application-submission';
+import { ApplicationTimeline } from '../application-timeline/application-timeline';
 import {
   emptyProposal,
   languageKey,
@@ -66,6 +68,7 @@ const assessedStatuses: readonly ApplicationStatus[] = ['ASSESSED', 'APPROVED', 
     ApplicationDecision,
     ApplicationDocuments,
     ApplicationSubmission,
+    ApplicationTimeline,
     ProposalForm,
   ],
   selector: 'app-application-detail',
@@ -78,6 +81,7 @@ export class ApplicationDetail {
   private readonly user = inject(CurrentUser);
 
   protected readonly application = applicationResource(this.applicationId);
+  protected readonly history = applicationHistoryResource(this.applicationId);
   // A resource that failed throws from value(), so every read checks hasValue() first.
   protected readonly fundingCall = fundingCallResource(() =>
     this.application.hasValue() ? this.application.value().fundingCallId : undefined,
@@ -158,14 +162,22 @@ export class ApplicationDetail {
   protected readonly localizedTextLang = inject(CurrentLanguage).localizedTextLang;
   protected readonly languageKey = languageKey;
 
+  // The e-mail step comes a few seconds after the step itself, so it shows on a later visit.
   protected onSubmitted(): void {
     this.justSubmitted.set(true);
     this.application.reload();
+    this.history.reload();
+  }
+
+  protected onAssessed(): void {
+    this.application.reload();
+    this.history.reload();
   }
 
   // An approval takes the grant from the call's budget, so its remaining budget changes too.
   protected onDecided(): void {
     this.application.reload();
+    this.history.reload();
     this.fundingCall.reload();
   }
 

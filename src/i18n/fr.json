@@ -201,6 +201,16 @@
       "approved": "Approuver",
       "rejected": "Refuser"
     },
+    "historyStep": {
+      "created": "Demande créée",
+      "submitted": "Demande introduite",
+      "receiptEmailed": "Accusé de réception envoyé par e-mail",
+      "assessed": "Demande évaluée",
+      "approved": "Demande approuvée",
+      "rejected": "Demande refusée",
+      "decisionEmailed": "Demandeur informé de la décision par e-mail",
+      "unknown": "Autre étape"
+    },
     "actions": {
       "seeOpenCalls": "Consultez les appels à projets ouverts."
     },
@@ -255,7 +265,8 @@
         "submission": "Introduire",
         "assessment": "Évaluation",
         "decision": "Décision",
-        "overview": "Aperçu"
+        "overview": "Aperçu",
+        "history": "Historique"
       },
       "actions": {
         "save": "Enregistrer les modifications",

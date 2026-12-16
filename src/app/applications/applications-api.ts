@@ -15,6 +15,9 @@ export type DecisionRequest = components['schemas']['DecisionRequest'];
 export type DecisionOutcome = components['schemas']['DecisionOutcome'];
 export type RejectionGround = components['schemas']['RejectionGround'];
 export type SupportingDocument = components['schemas']['SupportingDocument'];
+export type HistoryEntry = components['schemas']['HistoryEntry'];
+export type HistoryStep = components['schemas']['HistoryStep'];
+type HistoryEntryCollection = components['schemas']['HistoryEntryCollection'];
 type ApplicationPage = components['schemas']['ApplicationPage'];
 type CreateApplicationRequest = components['schemas']['CreateApplicationRequest'];
 
@@ -57,6 +60,12 @@ export function decisionResource(applicationId: () => string | undefined) {
     const id = applicationId();
     return id === undefined ? undefined : `${applicationsUrl}/${id}/decision`;
   });
+}
+
+export function applicationHistoryResource(applicationId: () => string) {
+  return httpResource<HistoryEntryCollection>(
+    () => `${applicationsUrl}/${applicationId()}/history`,
+  );
 }
 
 @Service()

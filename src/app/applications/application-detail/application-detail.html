@@ -95,7 +95,7 @@
               <app-application-assessment
                 [application]="current"
                 [assessment]="assessment"
-                (changed)="application.reload()"
+                (changed)="onAssessed()"
               />
             </p-card>
           </section>
@@ -118,54 +118,71 @@
         }
       </div>
 
-      <section aria-labelledby="overview-heading">
-        <p-card>
-          <h2 id="overview-heading" class="mb-4 text-lg font-semibold">
-            {{ t('applications.detail.sections.overview') }}
-          </h2>
-          <dl class="flex flex-col gap-4">
-            <div app-detail [label]="t('applications.fields.fundingCall')">
-              @if (fundingCall.hasValue()) {
-                <a
-                  [routerLink]="['/funding-calls', current.fundingCallId]"
-                  [attr.lang]="localizedTextLang()"
-                  class="text-primary hover:underline"
-                  >{{ fundingCall.value().title | localized }}</a
-                >
-              } @else {
-                <p-skeleton width="12rem" />
+      <div class="flex flex-col gap-6">
+        <section aria-labelledby="overview-heading">
+          <p-card>
+            <h2 id="overview-heading" class="mb-4 text-lg font-semibold">
+              {{ t('applications.detail.sections.overview') }}
+            </h2>
+            <dl class="flex flex-col gap-4">
+              <div app-detail [label]="t('applications.fields.fundingCall')">
+                @if (fundingCall.hasValue()) {
+                  <a
+                    [routerLink]="['/funding-calls', current.fundingCallId]"
+                    [attr.lang]="localizedTextLang()"
+                    class="text-primary hover:underline"
+                    >{{ fundingCall.value().title | localized }}</a
+                  >
+                } @else {
+                  <p-skeleton width="12rem" />
+                }
+              </div>
+              <div app-detail [label]="t('applications.fields.organisation')">
+                @if (organisation.hasValue()) {
+                  {{ organisation.value().name }}
+                } @else {
+                  <p-skeleton width="12rem" />
+                }
+              </div>
+              @if (!isDraft()) {
+                <div app-detail [label]="t('applications.fields.requestedAmount')">
+                  {{ current.proposal.requestedAmount | money }}
+                </div>
+                <div app-detail [label]="t('applications.fields.totalProjectBudget')">
+                  {{ current.proposal.totalProjectBudget | money }}
+                </div>
+                <div app-detail [label]="t('applications.fields.language')">
+                  {{ t(languageKey(current.proposal.language)) }}
+                </div>
               }
-            </div>
-            <div app-detail [label]="t('applications.fields.organisation')">
-              @if (organisation.hasValue()) {
-                {{ organisation.value().name }}
+              @if (current.submittedAt; as submittedAt) {
+                <div app-detail [label]="t('applications.fields.submittedAt')">
+                  {{ submittedAt | brusselsDate }}
+                </div>
               } @else {
-                <p-skeleton width="12rem" />
+                <div app-detail [label]="t('applications.fields.createdAt')">
+                  {{ current.createdAt | brusselsDate }}
+                </div>
               }
-            </div>
-            @if (!isDraft()) {
-              <div app-detail [label]="t('applications.fields.requestedAmount')">
-                {{ current.proposal.requestedAmount | money }}
-              </div>
-              <div app-detail [label]="t('applications.fields.totalProjectBudget')">
-                {{ current.proposal.totalProjectBudget | money }}
-              </div>
-              <div app-detail [label]="t('applications.fields.language')">
-                {{ t(languageKey(current.proposal.language)) }}
-              </div>
-            }
-            @if (current.submittedAt; as submittedAt) {
-              <div app-detail [label]="t('applications.fields.submittedAt')">
-                {{ submittedAt | brusselsDate }}
-              </div>
+            </dl>
+          </p-card>
+        </section>
+
+        <section aria-labelledby="history-heading">
+          <p-card>
+            <h2 id="history-heading" class="mb-4 text-lg font-semibold">
+              {{ t('applications.detail.sections.history') }}
+            </h2>
+            @if (history.hasValue()) {
+              <app-application-timeline [entries]="history.value().items" />
+            } @else if (history.error(); as error) {
+              <app-load-error [error]="error" />
             } @else {
-              <div app-detail [label]="t('applications.fields.createdAt')">
-                {{ current.createdAt | brusselsDate }}
-              </div>
+              <p-skeleton width="12rem" />
             }
-          </dl>
-        </p-card>
-      </section>
+          </p-card>
+        </section>
+      </div>
     </div>
   } @else if (application.error(); as error) {
     <app-load-error [error]="error" />

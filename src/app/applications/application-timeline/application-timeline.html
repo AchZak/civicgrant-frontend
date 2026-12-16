@@ -1,0 +1,10 @@
+<ng-container *transloco="let t">
+  <p-timeline [value]="entries()" [pt]="passThrough">
+    <ng-template #content let-entry>
+      <p class="font-medium">{{ t(stepKey(entry.step)) }}</p>
+      <p class="mb-4 text-sm text-muted-color">
+        <time [attr.datetime]="entry.occurredAt">{{ entry.occurredAt | brusselsDate }}</time>
+      </p>
+    </ng-template>
+  </p-timeline>
+</ng-container>

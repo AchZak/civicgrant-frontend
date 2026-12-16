@@ -201,6 +201,16 @@
       "approved": "Approve",
       "rejected": "Reject"
     },
+    "historyStep": {
+      "created": "Application created",
+      "submitted": "Application submitted",
+      "receiptEmailed": "Acknowledgement of receipt sent by e-mail",
+      "assessed": "Application assessed",
+      "approved": "Application approved",
+      "rejected": "Application rejected",
+      "decisionEmailed": "Applicant informed of the decision by e-mail",
+      "unknown": "Another step"
+    },
     "actions": {
       "seeOpenCalls": "See the open funding calls."
     },
@@ -255,7 +265,8 @@
         "submission": "Submit",
         "assessment": "Assessment",
         "decision": "Decision",
-        "overview": "Overview"
+        "overview": "Overview",
+        "history": "History"
       },
       "actions": {
         "save": "Save changes",

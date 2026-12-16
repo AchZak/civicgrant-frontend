@@ -201,6 +201,16 @@
       "approved": "Goedkeuren",
       "rejected": "Afwijzen"
     },
+    "historyStep": {
+      "created": "Aanvraag aangemaakt",
+      "submitted": "Aanvraag ingediend",
+      "receiptEmailed": "Ontvangstbevestiging per e-mail verstuurd",
+      "assessed": "Aanvraag beoordeeld",
+      "approved": "Aanvraag goedgekeurd",
+      "rejected": "Aanvraag afgewezen",
+      "decisionEmailed": "Aanvrager per e-mail verwittigd van de beslissing",
+      "unknown": "Andere stap"
+    },
     "actions": {
       "seeOpenCalls": "Bekijk de open projectoproepen."
     },
@@ -255,7 +265,8 @@
         "submission": "Indienen",
         "assessment": "Beoordeling",
         "decision": "Beslissing",
-        "overview": "Overzicht"
+        "overview": "Overzicht",
+        "history": "Historiek"
       },
       "actions": {
         "save": "Wijzigingen opslaan",
