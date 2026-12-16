@@ -8,6 +8,10 @@ The app is in Dutch, French and English, and it's a thin presentation layer: the
 
 ## Screens
 
+One application from start to finish, in English: the applicant submits it, an assessor assesses it, a decision maker approves it, and the applicant reads the decision. The history on the right picks up each step, including the two e-mails the backend sends. The captions at the bottom were added for the recording and aren't part of the app.
+
+![A walkthrough in English: an applicant submits a draft, an assessor records an assessment, a decision maker approves it, and the applicant sees the decision and a history ending with the decision e-mail](docs/walkthrough.gif)
+
 A programme manager's funding calls, in Dutch, open, not open yet and closed, each with a meter of how much of its budget has already been granted:
 
 ![The funding calls as cards in three sections, each with its deadline, its maximum per application and a budget meter, in Dutch](docs/screenshots/funding-calls.png)
@@ -28,7 +32,7 @@ A programme manager launching a funding call, in English, with the backend's ref
 
 ![The form to launch a funding call, filled in, with an error under the reference saying another call already has it, in English](docs/screenshots/launch-a-funding-call.png)
 
-The screenshots come from the app running against a mocked API, the same way the journeys run.
+The screenshots and the walkthrough come from the app running against a mocked API, the same way the journeys run.
 
 ## Status
 
