@@ -387,6 +387,33 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/applications/{applicationId}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * List the steps of an application
+         * @description Roles: APPLICANT, ASSESSOR, DECISION_MAKER, for an application the caller may see.
+         *     Its milestones (created, submitted, assessed, approved or rejected) and the e-mails
+         *     sent to the applicant, oldest first. An e-mail's moment is when CivicGrant handed
+         *     it over for delivery, not when it reached the inbox, so it shows a few seconds
+         *     after its step. Edits and documents aren't listed, and no step says who took it.
+         */
+        get: operations["listApplicationHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/me": {
         parameters: {
             query?: never;
@@ -730,6 +757,22 @@ export interface components {
             motivation: string;
             /** Format: date-time */
             decidedAt: string;
+        };
+        /**
+         * @description A step in an application's history. RECEIPT_EMAILED and DECISION_EMAILED are the
+         *     e-mails to the applicant; the one about a decision never gives the outcome.
+         * @enum {string}
+         */
+        HistoryStep: "CREATED" | "SUBMITTED" | "RECEIPT_EMAILED" | "ASSESSED" | "APPROVED" | "REJECTED" | "DECISION_EMAILED";
+        /** @description One step in an application's history */
+        HistoryEntry: {
+            step: components["schemas"]["HistoryStep"];
+            /** Format: date-time */
+            occurredAt: string;
+        };
+        /** @description An application's history, oldest step first */
+        HistoryEntryCollection: {
+            items: components["schemas"]["HistoryEntry"][];
         };
         /**
          * @description An app role a user holds in Microsoft Entra ID
@@ -1552,6 +1595,33 @@ export interface operations {
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
+            default: components["responses"]["ProblemResponse"];
+        };
+    };
+    listApplicationHistory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The application's history */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistoryEntryCollection"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             default: components["responses"]["ProblemResponse"];
         };
     };

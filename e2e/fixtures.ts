@@ -26,6 +26,7 @@ export type ApplicationPage = components['schemas']['ApplicationPage'];
 export type Assessment = components['schemas']['Assessment'];
 export type Decision = components['schemas']['Decision'];
 export type FundingCall = components['schemas']['FundingCall'];
+export type HistoryEntryCollection = components['schemas']['HistoryEntryCollection'];
 export type Organisation = components['schemas']['Organisation'];
 export type ProjectProposal = components['schemas']['ProjectProposal'];
 export type SupportingDocument = components['schemas']['SupportingDocument'];
@@ -177,9 +178,17 @@ export function problem(route: Route, body: Problem): Promise<void> {
   });
 }
 
+export function aHistoryOf(...items: HistoryEntryCollection['items']): HistoryEntryCollection {
+  return { items };
+}
+
 export function referenceData(): Record<string, Handler> {
+  const draft = aDraft();
   return {
     [`GET /api/v1/fundingCalls/${fundingCall.id}`]: json(fundingCall),
     [`GET /api/v1/organisations/${organisation.id}`]: json(organisation),
+    [`GET /api/v1/applications/${draft.id}/history`]: json(
+      aHistoryOf({ step: 'CREATED', occurredAt: draft.createdAt }),
+    ),
   };
 }
