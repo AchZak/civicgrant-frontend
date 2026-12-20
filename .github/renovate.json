@@ -9,6 +9,8 @@
   "baseBranchPatterns": ["develop"],
   "timezone": "Europe/Brussels",
   "labels": ["dependencies"],
+  "minimumReleaseAge": "14 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
   "customManagers": [
     {
       "customType": "regex",
@@ -58,6 +60,13 @@
       "matchManagers": ["npm"],
       "matchPackageNames": ["typescript"],
       "matchUpdateTypes": ["major", "minor"],
+      "enabled": false
+    },
+    {
+      "description": "npm comes with Node, so its major moves with Node's, not on its own",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["npm"],
+      "matchUpdateTypes": ["major"],
       "enabled": false
     },
     {
