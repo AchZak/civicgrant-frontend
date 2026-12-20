@@ -1,11 +1,12 @@
-# Pull requests and pushes to develop or main are checked: the API types against the pinned
-# contract, formatting, lint, unit tests, the build, and the Playwright journeys with a mocked API.
-# A push to develop then deploys to the test Static Web App.
+# Pull requests into develop or main and pushes to develop are checked: the API types against the
+# pinned contract, formatting, lint, unit tests, the build, and the Playwright journeys with a
+# mocked API. A push to develop then deploys to the test Static Web App. main builds nothing:
+# release.yaml promotes the build tst runs.
 name: CI
 
 on:
   push:
-    branches: [develop, main]
+    branches: [develop]
   pull_request:
     branches: [develop, main]
 
@@ -13,7 +14,7 @@ permissions:
   contents: read
 
 # A new commit cancels a pull request's previous run; pushes are never cancelled,
-# so every commit on develop and main gets a result.
+# so every commit on develop gets a result.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -59,13 +60,14 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Keep the build for the deployment
+      # release.yaml deploys this same artifact to prd, so it's kept for the repository's maximum.
+      - name: Keep the build for the deployments
         if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
           path: dist/civicgrant-frontend/browser
-          retention-days: 1
+          retention-days: 90
 
   end-to-end:
     name: End-to-end tests

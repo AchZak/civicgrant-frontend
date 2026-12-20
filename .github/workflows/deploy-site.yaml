@@ -1,5 +1,5 @@
 # Deploys the build a CI run kept to one Static Web App, then checks the site.
-# Called by CI for tst, so every environment is deployed by the same steps.
+# Called by CI for tst and by Release for prd, so every environment is deployed by the same steps.
 name: Deploy site
 
 on:
