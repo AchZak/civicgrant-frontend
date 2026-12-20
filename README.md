@@ -43,7 +43,7 @@ The screenshots and the walkthrough come from the app running against a mocked A
 - [x] Applicant flow: funding calls, organisations, drafts, documents and submission
 - [x] Assessment and decision
 - [x] Opening a funding call
-- [x] Deployment to Azure Static Web Apps (test environment)
+- [x] Deployment to Azure Static Web Apps: test, and production after an approval
 
 ## How it's built
 
@@ -67,7 +67,7 @@ Sign-in uses Microsoft Entra ID with MSAL, before Angular starts: the app either
 
 One build runs in every environment. The values that differ, the Entra registration, the API's address and PrimeNG's licence key, come from `/config.json`, which the app loads before it starts and the deployment writes.
 
-The app is hosted on Azure Static Web Apps, on the free plan. A push to `develop` deploys the build that passed the checks to the test environment: the workflow writes `config.json` from the environment's GitHub variables, signs in to Azure with GitHub's OIDC token and reads the site's deployment token while it runs, so no credential is stored anywhere. The site, and the identity allowed to deploy to it and nothing else, are defined in the backend repository's Bicep. Static Web Apps aren't offered in Belgium or France Central, and West Europe refused the subscription, so the site's metadata lives in East US 2; the files are served from Microsoft's edge, and the API and every piece of data stay in France Central. The API is on its own host and accepts the site's origin through CORS.
+The app is hosted on Azure Static Web Apps, on the free plan, with one site for test and one for production. A push to `develop` deploys the build that passed the checks to the test site: the workflow writes `config.json` from the environment's GitHub variables, signs in to Azure with GitHub's OIDC token and reads the site's deployment token while it runs, so no credential is stored anywhere. Merging `develop` into `main` releases to production, after a manual approval on the GitHub environment. The release isn't a new build: it takes the files that passed the checks and ran on test, kept for 90 days, and refuses a commit that test never ran. Only `config.json` and the API's address in the security policy differ. Both sites, and the identities allowed to deploy to them and nothing else, are defined in the backend repository's Bicep. Static Web Apps aren't offered in Belgium or France Central, and West Europe refused the subscription, so the sites' metadata lives in East US 2; the files are served from Microsoft's edge, and the API and every piece of data stay in France Central. Each environment's API is on its own host and accepts its site's origin through CORS.
 
 The site sends a Content Security Policy: scripts only come from the site itself, and the page may only talk to the site, Microsoft's sign-in and the API, whose address the deployment writes into the policy. Styles may be inline, because PrimeNG writes its theme into the page at runtime and a static host can't give each response its own nonce. The build doesn't inline critical CSS, which would otherwise add an inline script to `index.html`.
 
@@ -83,7 +83,7 @@ The backend tests every business rule and access rule, so the frontend keeps its
 - [error-handling.spec.ts](e2e/error-handling.spec.ts): a refused form and a concurrent change, tested the way a user sees them.
 - [decision.ts](src/app/applications/decision.ts) and [application-decision.ts](src/app/applications/application-decision/application-decision.ts): a form whose rules depend on the chosen outcome, and a final step confirmed before it's sent.
 - [brussels-day.ts](src/app/funding-calls/brussels-day.ts): a day picked in the browser turned into midnight in Brussels, summer time included.
-- [ci.yaml](.github/workflows/ci.yaml): the checks, and a deployment that stores no credential.
+- [ci.yaml](.github/workflows/ci.yaml) and [release.yaml](.github/workflows/release.yaml): the checks, a deployment that stores no credential, and a release that promotes the build test ran instead of building again.
 - [current-language.ts](src/app/language/current-language.ts) and [en.json](src/i18n/en.json): how the language switches at runtime, and how the texts are organised.
 
 ## Running it locally
