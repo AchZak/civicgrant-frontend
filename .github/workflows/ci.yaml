@@ -97,99 +97,15 @@ jobs:
           path: playwright-report
           retention-days: 7
 
-  # The same build everywhere: only config.json differs, written from the environment's variables.
   deploy-tst:
     name: Deploy to test
     needs: [verify, end-to-end]
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
-    runs-on: ubuntu-26.04
-    timeout-minutes: 15
-    environment:
-      name: tst
-      url: https://${{ vars.STATIC_WEB_APP_HOSTNAME }}/
     permissions:
       contents: read
+      actions: read
       id-token: write
-    concurrency:
-      group: deploy-tst
-      cancel-in-progress: false
-    steps:
-      - name: Get the build
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
-        with:
-          name: site
-          path: site
-
-      - name: Write the runtime configuration
-        env:
-          PRIMEUI_LICENSE_KEY: ${{ secrets.PRIMEUI_LICENSE_KEY }}
-          API_BASE_URL: ${{ vars.API_BASE_URL }}
-          TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
-          SPA_CLIENT_ID: ${{ vars.SPA_CLIENT_ID }}
-          API_SCOPE: ${{ vars.API_SCOPE }}
-        run: |
-          jq -n \
-            --arg license "$PRIMEUI_LICENSE_KEY" \
-            --arg apiBaseUrl "$API_BASE_URL" \
-            --arg tenantId "$TENANT_ID" \
-            --arg clientId "$SPA_CLIENT_ID" \
-            --arg apiScope "$API_SCOPE" \
-            '{primeUiLicenseKey: $license, apiBaseUrl: $apiBaseUrl,
-              entra: {tenantId: $tenantId, clientId: $clientId, apiScope: $apiScope}}' \
-            > site/config.json
-
-      # The security policy lets the app call the API, whose host differs per environment.
-      - name: Put the API's origin in the security policy
-        env:
-          API_BASE_URL: ${{ vars.API_BASE_URL }}
-        run: |
-          jq --arg apiOrigin "${API_BASE_URL%/}" \
-            '.globalHeaders |= map_values(split("{apiOrigin}") | join($apiOrigin))' \
-            site/staticwebapp.config.json > staticwebapp.config.json
-          mv staticwebapp.config.json site/staticwebapp.config.json
-          if grep --quiet --fixed-strings '{apiOrigin}' site/staticwebapp.config.json; then
-            echo "::error::The security policy still holds the {apiOrigin} placeholder"
-            exit 1
-          fi
-
-      - name: Log in to Azure
-        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
-        with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-
-      # Read at run time with the job's own identity, so no deployment token is stored anywhere.
-      - name: Read the deployment token
-        id: token
-        env:
-          STATIC_WEB_APP_NAME: ${{ vars.STATIC_WEB_APP_NAME }}
-          RESOURCE_GROUP: ${{ vars.RESOURCE_GROUP }}
-        run: |
-          token=$(az staticwebapp secrets list \
-            --name "$STATIC_WEB_APP_NAME" --resource-group "$RESOURCE_GROUP" \
-            --query properties.apiKey --output tsv)
-          echo "::add-mask::$token"
-          echo "value=$token" >> "$GITHUB_OUTPUT"
-
-      - name: Deploy
-        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1
-        with:
-          azure_static_web_apps_api_token: ${{ steps.token.outputs.value }}
-          action: upload
-          app_location: site
-          skip_app_build: true
-          skip_api_build: true
-
-      # A deep link must come back as the app, config.json must name the SPA registration,
-      # and the security policy must name the API.
-      - name: Check the site
-        env:
-          SITE: https://${{ vars.STATIC_WEB_APP_HOSTNAME }}
-          API_BASE_URL: ${{ vars.API_BASE_URL }}
-        run: |
-          curl --fail --silent --show-error --output /dev/null "$SITE/applications"
-          curl --fail --silent --show-error "$SITE/config.json" | jq --exit-status '.entra.clientId != ""' > /dev/null
-          curl --fail --silent --show-error --head "$SITE/" \
-            | grep --ignore-case '^content-security-policy' \
-            | grep --fixed-strings "${API_BASE_URL%/}" > /dev/null
+    uses: ./.github/workflows/deploy-site.yaml
+    with:
+      environment: tst
+      run-id: ${{ github.run_id }}
