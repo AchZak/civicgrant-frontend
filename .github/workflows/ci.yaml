@@ -87,10 +87,10 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: ./node_modules/.bin/playwright install --with-deps chromium
 
       - name: Run the journeys
-        run: npx playwright test --forbid-only --retries=1 --reporter=github,html
+        run: npm run e2e -- --forbid-only --retries=1 --reporter=github,html
 
       - name: Keep the report
         if: failure()
