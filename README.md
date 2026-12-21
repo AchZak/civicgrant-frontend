@@ -1,6 +1,7 @@
 # CivicGrant frontend
 
 [![CI](https://github.com/AchZak/civicgrant-frontend/actions/workflows/ci.yaml/badge.svg?branch=develop)](https://github.com/AchZak/civicgrant-frontend/actions/workflows/ci.yaml?query=branch%3Adevelop)
+[![Quality gate](https://sonarcloud.io/api/project_badges/measure?project=AchZak_civicgrant-frontend&metric=alert_status)](https://sonarcloud.io/summary/overall?id=AchZak_civicgrant-frontend)
 
 The Angular app of CivicGrant, a grant application portal for a (fictional) Belgian public administration. Non-profits apply to a funding call, a civil servant assesses each application, and a separate decision maker approves or rejects it with a written motivation. The domain, the rules and the decisions behind them are described in the [backend's README](https://github.com/AchZak/civicgrant-backend).
 
