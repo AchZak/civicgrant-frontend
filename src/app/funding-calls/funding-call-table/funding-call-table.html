@@ -1,0 +1,49 @@
+<ng-container *transloco="let t">
+  @if (calls.error(); as error) {
+    <app-load-error [error]="error" />
+  } @else {
+    <p-table [value]="items()" [loading]="calls.isLoading()" dataKey="id">
+      <ng-template #header>
+        <tr>
+          <th scope="col" class="w-1/4">{{ t('fundingCalls.fields.title') }}</th>
+          <th scope="col" class="w-1/4">
+            {{ upcoming() ? t('fundingCalls.fields.opensAt') : t('fundingCalls.fields.lastDay') }}
+          </th>
+          <th scope="col" class="w-1/4 text-right">
+            {{ t('fundingCalls.fields.maxAmountPerApplication') }}
+          </th>
+          <th scope="col" class="w-1/4 text-right">
+            {{ t('fundingCalls.fields.remainingBudget') }}
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-call>
+        <tr>
+          <td>
+            <a
+              [routerLink]="call.id"
+              [attr.lang]="localizedTextLang()"
+              class="font-semibold text-primary hover:underline"
+              >{{ call.title | localized }}</a
+            >
+            <div class="text-sm text-muted-color">{{ call.reference }}</div>
+          </td>
+          <td>
+            @if (upcoming()) {
+              {{ call.opensAt | brusselsDate: 'date' }}
+            } @else {
+              {{ call.closesAt | lastDay | brusselsDate: 'date' }}
+            }
+          </td>
+          <td class="text-right">{{ call.maxAmountPerApplication | money }}</td>
+          <td class="text-right">{{ call.remainingBudget | money }}</td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="4">{{ t(emptyKey()) }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  }
+</ng-container>

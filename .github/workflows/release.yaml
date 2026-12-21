@@ -1,0 +1,113 @@
+# Pushes to main, which only come as merges from develop, release to prd the build tst
+# already runs: the site artifact of the develop commit's CI run, never a rebuild.
+# The deploy waits for an approval on the GitHub Environment prd.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Runs scripts with pipefail; GitHub's default bash -e ignores failures inside a pipeline.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  resolve:
+    name: Resolve release
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    outputs:
+      run-id: ${{ steps.ci-run.outputs.run-id }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # Depth 2 brings both parents of the merge commit.
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+
+      # The second parent is the develop commit the pull request brought in. If main's
+      # tree differs from it, prd would run a build of other code than main holds.
+      - name: Find the develop commit
+        id: commit
+        run: |
+          if ! commit=$(git rev-parse --verify --quiet 'HEAD^2'); then
+            echo "::error::$GITHUB_SHA isn't a merge commit. Only merges from develop are released."
+            exit 1
+          fi
+          if ! git diff --quiet "$commit" HEAD; then
+            echo "::error::main's tree differs from develop's $commit, so its build doesn't match main."
+            exit 1
+          fi
+          echo "Releasing develop's $commit."
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      # Older deployments turn inactive once a newer one succeeds, so any success counts.
+      - name: Check the test deployment
+        env:
+          COMMIT: ${{ steps.commit.outputs.commit }}
+        run: |
+          deployments=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=tst&sha=$COMMIT" --jq '.[].id')
+          for id in $deployments; do
+            successes=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq 'map(select(.state == "success")) | length')
+            if [[ "$successes" != "0" ]]; then
+              echo "Deployment $id ran $COMMIT on tst successfully."
+              exit 0
+            fi
+          done
+          echo "::error::$COMMIT was never deployed to tst successfully. Wait for its CI run, or push to develop again."
+          exit 1
+
+      - name: Find the CI run
+        id: ci-run
+        env:
+          COMMIT: ${{ steps.commit.outputs.commit }}
+        run: |
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yaml/runs?head_sha=$COMMIT&event=push&branch=develop&status=success" \
+            --jq '.workflow_runs | first | .id // empty')
+          if [[ -z "$run_id" ]]; then
+            echo "::error::No successful CI run on develop for $COMMIT."
+            exit 1
+          fi
+          echo "CI run $run_id built $COMMIT."
+          echo "run-id=$run_id" >> "$GITHUB_OUTPUT"
+
+      # Artifacts are kept 90 days: an older develop commit needs a new push to develop first.
+      # The deploy's download compares the archive with this digest and warns on a mismatch.
+      - name: Find the build
+        env:
+          COMMIT: ${{ steps.commit.outputs.commit }}
+          RUN_ID: ${{ steps.ci-run.outputs.run-id }}
+        run: |
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?name=site" \
+            --jq '.artifacts | map(select(.expired | not)) | first // empty')
+          if [[ -z "$artifact" ]]; then
+            echo "::error::CI run $RUN_ID has no site artifact left (builds are kept 90 days). Push to develop again, then merge that commit."
+            exit 1
+          fi
+          {
+            echo "### Releasing develop's $COMMIT"
+            echo "- CI run $RUN_ID, artifact site $(jq --raw-output '.id' <<< "$artifact")"
+            echo "- $(jq --raw-output '.digest' <<< "$artifact")"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  deploy-prd:
+    name: Deploy to production
+    needs: resolve
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    uses: ./.github/workflows/deploy-site.yaml
+    with:
+      environment: prd
+      run-id: ${{ needs.resolve.outputs.run-id }}

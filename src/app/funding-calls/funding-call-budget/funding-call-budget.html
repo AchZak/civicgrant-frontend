@@ -1,0 +1,26 @@
+<ng-container *transloco="let t">
+  <p-metergroup
+    [value]="meter()"
+    [attr.aria-label]="t('fundingCalls.detail.ariaLabels.budgetMeter')"
+    [attr.aria-valuetext]="
+      t('fundingCalls.detail.ariaLabels.budgetMeterValue', {
+        committed: (call().committedBudget | money),
+        total: (call().totalBudget | money),
+      })
+    "
+  >
+    <!-- A meter's content is hidden from screen readers, so the amounts sit below it. -->
+    <ng-template #label />
+  </p-metergroup>
+  <dl class="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-3">
+    <div app-detail [label]="t('fundingCalls.fields.committedBudget')">
+      {{ call().committedBudget | money }}
+    </div>
+    <div app-detail [label]="t('fundingCalls.fields.remainingBudget')">
+      {{ call().remainingBudget | money }}
+    </div>
+    <div app-detail [label]="t('fundingCalls.fields.totalBudget')">
+      {{ call().totalBudget | money }}
+    </div>
+  </dl>
+</ng-container>

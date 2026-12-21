@@ -1,0 +1,140 @@
+# Deploys the build a CI run kept to one Static Web App, then checks the site.
+# Called by CI for tst and by Release for prd, so every environment is deployed by the same steps.
+name: Deploy site
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: GitHub Environment to deploy, such as tst.
+        type: string
+        required: true
+      run-id:
+        description: Id of the CI run whose site artifact is deployed.
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+# Runs scripts with pipefail; GitHub's default bash -e ignores failures inside a pipeline.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # The same build everywhere: only config.json differs, written from the environment's variables.
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    # The deploy identity trusts only tokens for this GitHub Environment, and its
+    # variables replace the repository's, AZURE_CLIENT_ID included.
+    environment:
+      name: ${{ inputs.environment }}
+      url: https://${{ vars.STATIC_WEB_APP_HOSTNAME }}/
+    concurrency:
+      group: deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      API_BASE_URL: ${{ vars.API_BASE_URL }}
+      API_SCOPE: ${{ vars.API_SCOPE }}
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      RESOURCE_GROUP: ${{ vars.RESOURCE_GROUP }}
+      SPA_CLIENT_ID: ${{ vars.SPA_CLIENT_ID }}
+      STATIC_WEB_APP_HOSTNAME: ${{ vars.STATIC_WEB_APP_HOSTNAME }}
+      STATIC_WEB_APP_NAME: ${{ vars.STATIC_WEB_APP_NAME }}
+      TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+    steps:
+      # A missing variable is otherwise empty, and the job fails much later with an
+      # error that doesn't name it.
+      - name: Check variables
+        run: |
+          missing=0
+          for name in API_BASE_URL API_SCOPE AZURE_CLIENT_ID RESOURCE_GROUP SPA_CLIENT_ID \
+              STATIC_WEB_APP_HOSTNAME STATIC_WEB_APP_NAME TENANT_ID; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Variable $name is empty. Set it on the repository or on the GitHub Environment."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      # With a token the action reads the artifact through the REST API, from this run
+      # or an earlier one alike.
+      - name: Get the build
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: site
+          path: site
+          run-id: ${{ inputs.run-id }}
+          github-token: ${{ github.token }}
+
+      - name: Write the runtime configuration
+        env:
+          PRIMEUI_LICENSE_KEY: ${{ secrets.PRIMEUI_LICENSE_KEY }}
+        run: |
+          jq -n \
+            --arg license "$PRIMEUI_LICENSE_KEY" \
+            --arg apiBaseUrl "$API_BASE_URL" \
+            --arg tenantId "$TENANT_ID" \
+            --arg clientId "$SPA_CLIENT_ID" \
+            --arg apiScope "$API_SCOPE" \
+            '{primeUiLicenseKey: $license, apiBaseUrl: $apiBaseUrl,
+              entra: {tenantId: $tenantId, clientId: $clientId, apiScope: $apiScope}}' \
+            > site/config.json
+
+      # The security policy lets the app call the API, whose host differs per environment.
+      - name: Put the API's origin in the security policy
+        run: |
+          jq --arg apiOrigin "${API_BASE_URL%/}" \
+            '.globalHeaders |= map_values(split("{apiOrigin}") | join($apiOrigin))' \
+            site/staticwebapp.config.json > staticwebapp.config.json
+          mv staticwebapp.config.json site/staticwebapp.config.json
+          if grep --quiet --fixed-strings '{apiOrigin}' site/staticwebapp.config.json; then
+            echo "::error::The security policy still holds the {apiOrigin} placeholder"
+            exit 1
+          fi
+
+      - name: Log in to Azure
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      # Read at run time with the job's own identity, so no deployment token is stored anywhere.
+      - name: Read the deployment token
+        id: token
+        run: |
+          token=$(az staticwebapp secrets list \
+            --name "$STATIC_WEB_APP_NAME" --resource-group "$RESOURCE_GROUP" \
+            --query properties.apiKey --output tsv)
+          echo "::add-mask::$token"
+          echo "value=$token" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy
+        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.token.outputs.value }}
+          action: upload
+          app_location: site
+          skip_app_build: true
+          skip_api_build: true
+
+      # A deep link must come back as the app, config.json must name this environment's
+      # SPA registration, and the security policy must name the API.
+      - name: Check the site
+        env:
+          SITE: https://${{ vars.STATIC_WEB_APP_HOSTNAME }}
+        run: |
+          curl --fail --silent --show-error --output /dev/null "$SITE/applications"
+          curl --fail --silent --show-error "$SITE/config.json" \
+            | jq --exit-status --arg clientId "$SPA_CLIENT_ID" '.entra.clientId == $clientId' > /dev/null
+          curl --fail --silent --show-error --head "$SITE/" \
+            | grep --ignore-case '^content-security-policy' \
+            | grep --fixed-strings "${API_BASE_URL%/}" > /dev/null
