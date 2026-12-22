@@ -19,6 +19,12 @@ export function brusselsDayOf(instant: string): Date {
   return new Date(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate());
 }
 
+// Today in Brussels plus a number of days, as a date picker wants it.
+export function brusselsDayIn(days: number, now = Date.now()): Date {
+  const today = brusselsDayOf(new Date(now).toISOString());
+  return new Date(today.getFullYear(), today.getMonth(), today.getDate() + days);
+}
+
 // Counts calendar days in Brussels, not periods of 24 hours: a call closing tonight closes today.
 export function brusselsDaysUntil(instant: string, now = Date.now()): number {
   return brusselsDayNumber(Date.parse(instant)) - brusselsDayNumber(now);

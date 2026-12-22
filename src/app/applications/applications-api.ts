@@ -10,6 +10,8 @@ export type ProjectProposal = components['schemas']['ProjectProposal'];
 export type Assessment = components['schemas']['Assessment'];
 export type AssessmentRequest = components['schemas']['AssessmentRequest'];
 export type Recommendation = components['schemas']['Recommendation'];
+export type InformationRequest = components['schemas']['InformationRequest'];
+export type RequestInformationRequest = components['schemas']['RequestInformationRequest'];
 export type Decision = components['schemas']['Decision'];
 export type DecisionRequest = components['schemas']['DecisionRequest'];
 export type DecisionOutcome = components['schemas']['DecisionOutcome'];
@@ -84,6 +86,15 @@ export class ApplicationsApi {
 
   async submit(applicationId: string): Promise<void> {
     await firstValueFrom(this.http.post(`${applicationsUrl}/${applicationId}/submission`, null));
+  }
+
+  async requestInformation(
+    applicationId: string,
+    request: RequestInformationRequest,
+  ): Promise<void> {
+    await firstValueFrom(
+      this.http.post(`${applicationsUrl}/${applicationId}/informationRequest`, request),
+    );
   }
 
   async recordAssessment(applicationId: string, request: AssessmentRequest): Promise<void> {

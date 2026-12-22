@@ -34,13 +34,14 @@ import {
   recommendationKey,
   recommendations,
 } from '../assessment';
+import { isReadyToAssess } from '../information-request';
 
 const answers = [
   { value: true, key: 'applications.assessment.conditionCheck.met' },
   { value: false, key: 'applications.assessment.conditionCheck.notMet' },
 ] as const;
 
-// Staff read the assessment; an assessor records it while the application is submitted.
+// Staff read the assessment; an assessor records it once nothing is awaited from the applicant.
 @Component({
   imports: [
     FormField,
@@ -84,7 +85,7 @@ export class ApplicationAssessment {
   protected readonly recommendations = recommendations;
   protected readonly recommendationKey = recommendationKey;
   protected readonly canAssess = computed(
-    () => this.user.isAssessor() && this.application().status === 'SUBMITTED',
+    () => this.user.isAssessor() && isReadyToAssess(this.application()),
   );
   protected readonly conflict = signal(false);
 

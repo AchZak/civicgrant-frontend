@@ -4,6 +4,7 @@ import { ApplicationStatus } from './applications-api';
 const labelKeys: Readonly<Record<ApplicationStatus, string>> = {
   DRAFT: 'applications.status.draft',
   SUBMITTED: 'applications.status.submitted',
+  INFORMATION_REQUESTED: 'applications.status.informationRequested',
   ASSESSED: 'applications.status.assessed',
   APPROVED: 'applications.status.approved',
   REJECTED: 'applications.status.rejected',
@@ -12,6 +13,7 @@ const labelKeys: Readonly<Record<ApplicationStatus, string>> = {
 const severities: Readonly<Record<ApplicationStatus, StatusSeverity>> = {
   DRAFT: 'secondary',
   SUBMITTED: 'info',
+  INFORMATION_REQUESTED: 'warn',
   ASSESSED: 'warn',
   APPROVED: 'success',
   REJECTED: 'danger',

@@ -12,6 +12,7 @@ import {
   expect,
   FundingCall,
   fundingCall,
+  InformationRequest,
   json,
   mockApi,
   problem,
@@ -22,8 +23,7 @@ import {
 
 const notFound = aProblem('belgif:resourceNotFound', 404);
 
-async function openSubmittedApplicationAsAssessor(page: Page): Promise<void> {
-  let application = aSubmittedApplication();
+async function openAsAssessor(page: Page, application: Application): Promise<void> {
   let assessment: Assessment | undefined;
   await mockApi(page, {
     ...signedInAs('ASSESSOR'),
@@ -38,6 +38,14 @@ async function openSubmittedApplicationAsAssessor(page: Page): Promise<void> {
       application = { ...application, status: 'ASSESSED' };
       return route.fulfill({ status: 201, json: assessment });
     },
+    [`POST /api/v1/applications/${application.id}/informationRequest`]: (route) => {
+      const informationRequest: InformationRequest = {
+        ...route.request().postDataJSON(),
+        requestedAt: new Date().toISOString(),
+      };
+      application = { ...application, status: 'INFORMATION_REQUESTED', informationRequest };
+      return route.fulfill({ status: 201, json: informationRequest });
+    },
   });
   await page.goto(`/applications/${application.id}`);
 }
@@ -48,7 +56,7 @@ function conditionGroup(page: Page, condition: FundingCall['conditions'][number]
 
 test('an assessor records an assessment and sees the application assessed', async ({ page }) => {
   // given
-  await openSubmittedApplicationAsAssessor(page);
+  await openAsAssessor(page, aSubmittedApplication());
 
   // when
   for (const condition of fundingCall.conditions) {
@@ -69,7 +77,7 @@ test('an assessor records that an application misses a condition and is not elig
   page,
 }) => {
   // given
-  await openSubmittedApplicationAsAssessor(page);
+  await openAsAssessor(page, aSubmittedApplication());
 
   // when
   const [first, second] = fundingCall.conditions;
@@ -83,6 +91,42 @@ test('an assessor records that an application misses a condition and is not elig
   await expect(page.getByRole('button', { name: 'Beoordeling registreren' })).toBeHidden();
   await expect(page.getByText('Nee', { exact: true })).toBeVisible();
   await expect(page.getByText('Het project valt buiten de oproep.')).toBeVisible();
+});
+
+test('an assessor asks for missing information and has to wait for the answer', async ({
+  page,
+}) => {
+  // given
+  await openAsAssessor(page, aSubmittedApplication());
+
+  // when
+  await page.getByLabel('Vraag', { exact: true }).fill('Waar zijn de statuten van de vzw?');
+  await page.getByRole('button', { name: 'Vraag versturen' }).click();
+
+  // then
+  await expect(page.getByText('Informatie gevraagd', { exact: true })).toBeVisible();
+  await expect(page.getByText('Waar zijn de statuten van de vzw?')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Vraag versturen' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Beoordeling registreren' })).toBeHidden();
+});
+
+test('an assessor can assess without an answer once the date has passed', async ({ page }) => {
+  // when
+  await openAsAssessor(
+    page,
+    aSubmittedApplication({
+      status: 'INFORMATION_REQUESTED',
+      informationRequest: {
+        question: 'Waar zijn de statuten van de vzw?',
+        requestedAt: '2026-11-25T09:00:00Z',
+        replyBy: '2026-12-09T23:00:00Z',
+      },
+    }),
+  );
+
+  // then
+  await expect(page.getByText('Er is geen antwoord ontvangen.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Beoordeling registreren' })).toBeVisible();
 });
 
 test('a decision maker approves with a motivation and the list shows it approved', async ({

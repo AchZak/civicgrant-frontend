@@ -235,6 +235,7 @@
     "status": {
       "draft": "Brouillon",
       "submitted": "Introduite",
+      "informationRequested": "Informations demandées",
       "assessed": "Évaluée",
       "approved": "Approuvée",
       "rejected": "Refusée",
@@ -263,6 +264,9 @@
       "created": "Demande créée",
       "submitted": "Demande introduite",
       "receiptEmailed": "Accusé de réception envoyé par e-mail",
+      "informationRequested": "Informations manquantes demandées",
+      "informationRequestEmailed": "Demandeur informé de la question par e-mail",
+      "informationProvided": "Réponse du demandeur reçue",
       "assessed": "Demande évaluée",
       "approved": "Demande approuvée",
       "rejected": "Demande refusée",
@@ -316,6 +320,7 @@
       "sections": {
         "proposal": "Votre projet",
         "documents": "Annexes",
+        "informationRequest": "Informations manquantes",
         "submission": "Introduire",
         "assessment": "Évaluation",
         "decision": "Décision",
@@ -374,6 +379,27 @@
         "message": "Une fois la demande introduite, vous ne pourrez plus la modifier ni changer ses annexes.",
         "accept": "Introduire",
         "reject": "Pas encore"
+      }
+    },
+    "informationRequest": {
+      "askIntro": "Manque-t-il quelque chose dans cette demande ? Interrogez le demandeur avant de l'évaluer. Vous ne pouvez le faire qu'une seule fois : mentionnez tout ce dont vous avez besoin.",
+      "awaited": "La demande pourra être évaluée dès que le demandeur aura répondu, ou une fois cette date passée.",
+      "unanswered": "Aucune réponse n'a été reçue.",
+      "fields": {
+        "question": "Question",
+        "requestedAt": "Date de la question",
+        "replyBy": "Date limite de réponse",
+        "answer": "Réponse",
+        "repliedAt": "Date de la réponse"
+      },
+      "hints": {
+        "replyBy": "Entre 7 et 30 jours à partir d'aujourd'hui. Passé ce jour, vous pouvez évaluer la demande sans réponse."
+      },
+      "validation": {
+        "lastDayRequired": "Choisissez le dernier jour pour répondre."
+      },
+      "actions": {
+        "ask": "Envoyer la question"
       }
     },
     "assessment": {
@@ -471,6 +497,12 @@
       "proposedAmountExceedsRequested": "Le montant proposé ne peut pas dépasser le montant demandé.",
       "conflictOfInterest": "Vous ne pouvez pas évaluer une demande que vous avez introduite vous-même, ni statuer sur celle-ci.",
       "applicationNotSubmitted": "Cette demande n'attend plus d'évaluation. Rechargez la page pour voir son statut.",
+      "informationAlreadyRequested": "Des informations ont déjà été demandées pour cette demande, ce qui n'est possible qu'une seule fois. Rechargez la page pour voir la question.",
+      "informationStillAwaited": "Le demandeur peut encore répondre à la question. Vous pourrez évaluer la demande dès qu'il l'aura fait, ou une fois la date passée.",
+      "questionRequired": "Rédigez votre question.",
+      "questionTooLong": "La question peut compter au maximum 4 000 caractères.",
+      "replyDateTooSoon": "Laissez au demandeur au moins 7 jours pour répondre.",
+      "replyDateTooLate": "Le dernier jour pour répondre peut être fixé au maximum à 30 jours à partir d'aujourd'hui.",
       "motivationRequired": "Rédigez la motivation de la décision.",
       "motivationTooLong": "La motivation peut compter au maximum 4 000 caractères.",
       "ineligibleApplicationCannotBeApproved": "Cette demande a été jugée non éligible : elle ne peut qu'être refusée.",

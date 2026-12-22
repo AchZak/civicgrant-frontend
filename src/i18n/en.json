@@ -235,6 +235,7 @@
     "status": {
       "draft": "Draft",
       "submitted": "Submitted",
+      "informationRequested": "Information requested",
       "assessed": "Assessed",
       "approved": "Approved",
       "rejected": "Rejected",
@@ -263,6 +264,9 @@
       "created": "Application created",
       "submitted": "Application submitted",
       "receiptEmailed": "Acknowledgement of receipt sent by e-mail",
+      "informationRequested": "Missing information requested",
+      "informationRequestEmailed": "Applicant informed of the question by e-mail",
+      "informationProvided": "Applicant's answer received",
       "assessed": "Application assessed",
       "approved": "Application approved",
       "rejected": "Application rejected",
@@ -316,6 +320,7 @@
       "sections": {
         "proposal": "Your project",
         "documents": "Supporting documents",
+        "informationRequest": "Missing information",
         "submission": "Submit",
         "assessment": "Assessment",
         "decision": "Decision",
@@ -374,6 +379,27 @@
         "message": "Once it's submitted, you can no longer change the application or its documents.",
         "accept": "Submit",
         "reject": "Not yet"
+      }
+    },
+    "informationRequest": {
+      "askIntro": "Is something missing from this application? Ask the applicant before you assess it. You can only ask once, so include everything you need.",
+      "awaited": "The application can be assessed once the applicant has answered, or once this date has passed.",
+      "unanswered": "No answer has been received.",
+      "fields": {
+        "question": "Question",
+        "requestedAt": "Asked on",
+        "replyBy": "Answer by",
+        "answer": "Answer",
+        "repliedAt": "Answered on"
+      },
+      "hints": {
+        "replyBy": "Between 7 and 30 days from today. After this day, you can assess the application without an answer."
+      },
+      "validation": {
+        "lastDayRequired": "Choose the last day to answer."
+      },
+      "actions": {
+        "ask": "Send the question"
       }
     },
     "assessment": {
@@ -471,6 +497,12 @@
       "proposedAmountExceedsRequested": "The proposed amount can't be more than the requested amount.",
       "conflictOfInterest": "You can't assess or decide on an application you submitted yourself.",
       "applicationNotSubmitted": "This application isn't waiting for an assessment anymore. Reload the page to see its status.",
+      "informationAlreadyRequested": "The applicant has already been asked for information about this application, which is only possible once. Reload the page to see the question.",
+      "informationStillAwaited": "The applicant can still answer the question. You can assess the application once they have, or once the date has passed.",
+      "questionRequired": "Write your question.",
+      "questionTooLong": "The question can be at most 4,000 characters long.",
+      "replyDateTooSoon": "Give the applicant at least 7 days to answer.",
+      "replyDateTooLate": "The last day to answer can be at most 30 days from today.",
       "motivationRequired": "Write the reasons for the decision.",
       "motivationTooLong": "The reasons for the decision can be at most 4,000 characters long.",
       "ineligibleApplicationCannotBeApproved": "This application was assessed as not eligible, so it can only be rejected.",

@@ -28,6 +28,7 @@ export type AssessmentRequest = components['schemas']['AssessmentRequest'];
 export type Decision = components['schemas']['Decision'];
 export type FundingCall = components['schemas']['FundingCall'];
 export type HistoryEntryCollection = components['schemas']['HistoryEntryCollection'];
+export type InformationRequest = components['schemas']['InformationRequest'];
 export type Organisation = components['schemas']['Organisation'];
 export type ProjectProposal = components['schemas']['ProjectProposal'];
 export type SupportingDocument = components['schemas']['SupportingDocument'];

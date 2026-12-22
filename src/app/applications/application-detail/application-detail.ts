@@ -35,9 +35,12 @@ import {
   assessmentResource,
 } from '../applications-api';
 import { ApplicationDocuments } from '../application-documents/application-documents';
+import { ApplicationInformationRequest } from '../application-information-request/application-information-request';
 import { ApplicationProgress } from '../application-progress/application-progress';
 import { ApplicationSubmission } from '../application-submission/application-submission';
 import { ApplicationTimeline } from '../application-timeline/application-timeline';
+import { InformationRequestForm } from '../information-request-form/information-request-form';
+import { isReadyToAssess } from '../information-request';
 import {
   emptyProposal,
   languageKey,
@@ -76,9 +79,11 @@ const assessedStatuses: readonly ApplicationStatus[] = ['ASSESSED', 'APPROVED', 
     ApplicationAssessment,
     ApplicationDecision,
     ApplicationDocuments,
+    ApplicationInformationRequest,
     ApplicationProgress,
     ApplicationSubmission,
     ApplicationTimeline,
+    InformationRequestForm,
     ProposalForm,
   ],
   selector: 'app-application-detail',
@@ -114,7 +119,17 @@ export class ApplicationDetail {
   protected readonly showsAssessment = computed(
     () =>
       (this.user.isStaff() && this.assessed()) ||
-      (this.user.isAssessor() && this.status() === 'SUBMITTED'),
+      (this.user.isAssessor() &&
+        this.application.hasValue() &&
+        isReadyToAssess(this.application.value())),
+  );
+  // An application gets one request for information at most.
+  protected readonly canRequestInformation = computed(
+    () =>
+      this.user.isAssessor() &&
+      this.application.hasValue() &&
+      this.application.value().status === 'SUBMITTED' &&
+      this.application.value().informationRequest === undefined,
   );
   protected readonly showsDecision = computed(
     () =>
@@ -179,7 +194,7 @@ export class ApplicationDetail {
     this.history.reload();
   }
 
-  protected onAssessed(): void {
+  protected onStepTaken(): void {
     this.application.reload();
     this.history.reload();
   }

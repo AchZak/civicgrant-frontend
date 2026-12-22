@@ -225,8 +225,9 @@ export interface paths {
         put?: never;
         /**
          * Submit a draft
-         * @description Role: APPLICANT, the application's own applicant. A submitted application
-         *     can no longer be changed.
+         * @description Role: APPLICANT, the application's own applicant. The project proposal and the
+         *     documents of a submitted application can no longer be changed; an applicant asked
+         *     for missing information can still add documents.
          *
          *     Problems: 400 `submissionBeforeOpeningDate`, `submissionAfterClosingDate`,
          *     `supportingDocumentRequired`, `requestedAmountExceedsCap`;
@@ -252,9 +253,10 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Attach a PDF document to a draft
-         * @description Role: APPLICANT, the application's own applicant. One PDF file of at most
-         *     10 MiB per request.
+         * Attach a PDF document
+         * @description Role: APPLICANT, the application's own applicant, to a draft or while an assessor
+         *     waits for missing information, even once the call has closed. One PDF file of at
+         *     most 10 MiB per request.
          *
          *     Problems: 400 `documentNotPdf`, `documentEmpty`, `documentTooLarge`,
          *     `documentNameInvalid`, `fundingCallClosed`; 403 `notTheApplicant`;
@@ -288,10 +290,12 @@ export interface paths {
         put?: never;
         post?: never;
         /**
-         * Remove a document from a draft
-         * @description Role: APPLICANT, the application's own applicant.
+         * Remove a document
+         * @description Role: APPLICANT, the application's own applicant, from a draft. While an assessor
+         *     waits for missing information, only a document added since the submission.
          *
-         *     Problems: 403 `notTheApplicant`; 409 `applicationNotDraft`.
+         *     Problems: 403 `notTheApplicant`; 409 `applicationNotDraft`,
+         *     `documentAlreadySubmitted`.
          */
         delete: operations["removeDocument"];
         options?: never;
@@ -324,6 +328,73 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/applications/{applicationId}/informationRequest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Get the request for information about an application
+         * @description Roles: APPLICANT, ASSESSOR, DECISION_MAKER, for an application the caller may see.
+         *     404 when nothing was asked.
+         */
+        get: operations["getInformationRequest"];
+        put?: never;
+        /**
+         * Ask the applicant for missing information
+         * @description Role: ASSESSOR, who may not be the application's applicant. The application
+         *     waits for the applicant's reply until `replyBy`; from then on it can be
+         *     assessed without one. An application gets one request at most.
+         *
+         *     Problems: 400 `questionRequired`, `questionTooLong`, `replyDateTooSoon`,
+         *     `replyDateTooLate`; 403 `conflictOfInterest`; 409 `applicationNotSubmitted`,
+         *     `informationAlreadyRequested`.
+         */
+        post: operations["requestInformation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/applications/{applicationId}/informationRequest/reply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Get the applicant's reply
+         * @description Roles: APPLICANT, ASSESSOR, DECISION_MAKER, for an application the caller may see.
+         *     404 while there's no reply.
+         */
+        get: operations["getInformationReply"];
+        put?: never;
+        /**
+         * Reply to the request for information
+         * @description Role: APPLICANT, the application's own applicant. The application goes back to the
+         *     assessors. Documents that belong to the reply are attached first. A reply after
+         *     `replyBy` still counts, as long as the application hasn't been assessed.
+         *
+         *     Problems: 400 `answerRequired`, `answerTooLong`; 403 `notTheApplicant`;
+         *     409 `informationNotAwaited`.
+         */
+        post: operations["replyToInformationRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/applications/{applicationId}/assessment": {
         parameters: {
             query?: never;
@@ -346,14 +417,16 @@ export interface paths {
         put?: never;
         /**
          * Assess a submitted application
-         * @description Role: ASSESSOR, who may not be the application's applicant.
+         * @description Role: ASSESSOR, who may not be the application's applicant. While the applicant
+         *     can still reply to a request for information, the assessment has to wait.
          *
          *     Problems: 400 `conditionChecksIncomplete` when the checks don't cover every
          *     condition of the call once, `assessmentCommentRequired`, `assessmentCommentTooLong`,
          *     `approvalRecommendationRequiresEligibility`, `proposedAmountNotPositive`,
          *     `proposedAmountExceedsRequested`, and `urn:problem-type:belgif:badRequest`
          *     when `proposedAmount` is missing for APPROVE or present for REJECT;
-         *     403 `conflictOfInterest`; 409 `applicationNotSubmitted`.
+         *     403 `conflictOfInterest`; 409 `applicationNotSubmitted`,
+         *     `informationStillAwaited`.
          */
         post: operations["recordAssessment"];
         delete?: never;
@@ -411,8 +484,8 @@ export interface paths {
         /**
          * List the steps of an application
          * @description Roles: APPLICANT, ASSESSOR, DECISION_MAKER, for an application the caller may see.
-         *     Its milestones (created, submitted, assessed, approved or rejected) and the e-mails
-         *     sent to the applicant, oldest first. An e-mail's moment is when CivicGrant handed
+         *     Its milestones (created, submitted, information requested and provided, assessed,
+         *     approved or rejected) and the e-mails sent to the applicant, oldest first. An e-mail's moment is when CivicGrant handed
          *     it over for delivery, not when it reached the inbox, so it shows a few seconds
          *     after its step. Edits and documents aren't listed, and no step says who took it.
          */
@@ -614,10 +687,11 @@ export interface components {
             proposal: components["schemas"]["ProjectProposal"];
         };
         /**
-         * @description Where an application is in its lifecycle
+         * @description Where an application is in its lifecycle. INFORMATION_REQUESTED means an assessor
+         *     asked for something that's missing and the applicant hasn't replied.
          * @enum {string}
          */
-        ApplicationStatus: "DRAFT" | "SUBMITTED" | "ASSESSED" | "APPROVED" | "REJECTED";
+        ApplicationStatus: "DRAFT" | "SUBMITTED" | "INFORMATION_REQUESTED" | "ASSESSED" | "APPROVED" | "REJECTED";
         /** @description A PDF document attached to an application */
         SupportingDocument: {
             /** Format: uuid */
@@ -661,6 +735,7 @@ export interface components {
              * @description Absent while the application is a draft
              */
             submittedAt?: string;
+            informationRequest?: components["schemas"]["InformationRequest"];
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -729,6 +804,48 @@ export interface components {
         Submission: {
             /** Format: date-time */
             submittedAt: string;
+        };
+        /** @description What to ask the applicant */
+        RequestInformationRequest: {
+            /**
+             * @description At most 4000 characters
+             * @example Waar zijn de statuten van de vzw?
+             */
+            question: string;
+            /**
+             * Format: date-time
+             * @description Until when the applicant can count on being waited for, excluded: the end of a
+             *     day in Belgium, 7 to 30 days from today
+             */
+            replyBy: string;
+        };
+        /** @description The question an assessor asked about an application. An application without one leaves it out. */
+        InformationRequest: {
+            /** @example Waar zijn de statuten van de vzw? */
+            question: string;
+            /**
+             * Format: date-time
+             * @description From this moment on the application can be assessed without a reply
+             */
+            replyBy: string;
+            /** Format: date-time */
+            requestedAt: string;
+            reply?: components["schemas"]["InformationReply"];
+        };
+        /** @description The applicant's answer to the question */
+        InformationReplyRequest: {
+            /**
+             * @description At most 4000 characters
+             * @example De statuten zitten bij de documenten.
+             */
+            answer: string;
+        };
+        /** @description The applicant's reply. A request nobody replied to leaves it out. */
+        InformationReply: {
+            /** @example De statuten zitten bij de documenten. */
+            answer: string;
+            /** Format: date-time */
+            repliedAt: string;
         };
         /**
          * @description The assessor's recommendation
@@ -808,11 +925,12 @@ export interface components {
             decidedAt: string;
         };
         /**
-         * @description A step in an application's history. RECEIPT_EMAILED and DECISION_EMAILED are the
-         *     e-mails to the applicant; the one about a decision never gives the outcome.
+         * @description A step in an application's history. RECEIPT_EMAILED, INFORMATION_REQUEST_EMAILED
+         *     and DECISION_EMAILED are the e-mails to the applicant; they never give the question
+         *     or the outcome.
          * @enum {string}
          */
-        HistoryStep: "CREATED" | "SUBMITTED" | "RECEIPT_EMAILED" | "ASSESSED" | "APPROVED" | "REJECTED" | "DECISION_EMAILED";
+        HistoryStep: "CREATED" | "SUBMITTED" | "RECEIPT_EMAILED" | "INFORMATION_REQUESTED" | "INFORMATION_REQUEST_EMAILED" | "INFORMATION_PROVIDED" | "ASSESSED" | "APPROVED" | "REJECTED" | "DECISION_EMAILED";
         /** @description One step in an application's history */
         HistoryEntry: {
             step: components["schemas"]["HistoryStep"];
@@ -1555,6 +1673,128 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            default: components["responses"]["ProblemResponse"];
+        };
+    };
+    getInformationRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The request for information */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InformationRequest"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            default: components["responses"]["ProblemResponse"];
+        };
+    };
+    requestInformation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestInformationRequest"];
+            };
+        };
+        responses: {
+            /** @description The request for information */
+            201: {
+                headers: {
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InformationRequest"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            default: components["responses"]["ProblemResponse"];
+        };
+    };
+    getInformationReply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The reply */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InformationReply"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            default: components["responses"]["ProblemResponse"];
+        };
+    };
+    replyToInformationRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InformationReplyRequest"];
+            };
+        };
+        responses: {
+            /** @description The reply */
+            201: {
+                headers: {
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InformationReply"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
             default: components["responses"]["ProblemResponse"];
         };
     };

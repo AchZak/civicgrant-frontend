@@ -39,6 +39,7 @@ const staffTexts = {
 // Staff never see drafts, so those are the statuses they can filter on.
 const staffStatuses: readonly ApplicationStatus[] = [
   'SUBMITTED',
+  'INFORMATION_REQUESTED',
   'ASSESSED',
   'APPROVED',
   'REJECTED',

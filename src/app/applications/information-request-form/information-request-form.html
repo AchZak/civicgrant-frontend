@@ -1,0 +1,55 @@
+<form *transloco="let t" [formRoot]="questionForm" class="flex max-w-2xl flex-col gap-6">
+  <p class="text-muted-color">{{ t('applications.informationRequest.askIntro') }}</p>
+
+  <app-form-row
+    [label]="t('applications.informationRequest.fields.question')"
+    controlId="question"
+    [errors]="questionForm.question().errors()"
+  >
+    <textarea
+      pTextarea
+      fluid
+      autoResize
+      rows="3"
+      id="question"
+      aria-describedby="question-errors"
+      [attr.aria-invalid]="questionForm.question().invalid()"
+      [formField]="questionForm.question"
+    ></textarea>
+  </app-form-row>
+
+  <app-form-row
+    [label]="t('applications.informationRequest.fields.replyBy')"
+    controlId="reply-by"
+    [hint]="t('applications.informationRequest.hints.replyBy')"
+    [errors]="questionForm.lastDay().errors()"
+  >
+    <p-datepicker
+      inputId="reply-by"
+      showIcon
+      fluid
+      class="sm:w-1/2"
+      [minDate]="firstDay"
+      [maxDate]="lastDay"
+      [pt]="{
+        pcInputText: {
+          root: {
+            'aria-describedby': 'reply-by-hint reply-by-errors',
+            'aria-invalid': questionForm.lastDay().invalid(),
+          },
+        },
+      }"
+      [formField]="questionForm.lastDay"
+    />
+  </app-form-row>
+
+  <app-form-errors [errors]="questionForm().errors()" />
+  <div>
+    <button pButton outlined type="submit" [disabled]="questionForm().submitting()">
+      @if (questionForm().submitting()) {
+        <app-busy-icon />
+      }
+      <span pButtonLabel>{{ t('applications.informationRequest.actions.ask') }}</span>
+    </button>
+  </div>
+</form>

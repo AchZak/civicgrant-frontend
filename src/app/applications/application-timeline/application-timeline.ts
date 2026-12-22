@@ -5,6 +5,8 @@ import { Clipboard } from '@primeicons/angular/clipboard';
 import { Clock } from '@primeicons/angular/clock';
 import { Envelope } from '@primeicons/angular/envelope';
 import { FilePlus } from '@primeicons/angular/file-plus';
+import { QuestionCircle } from '@primeicons/angular/question-circle';
+import { Reply } from '@primeicons/angular/reply';
 import { Send } from '@primeicons/angular/send';
 import { Times } from '@primeicons/angular/times';
 import { Timeline, TimelinePassThrough } from 'primeng/timeline';
@@ -20,6 +22,8 @@ import { historyStepKey } from '../history-step';
     Clock,
     Envelope,
     FilePlus,
+    QuestionCircle,
+    Reply,
     Send,
     Times,
     Timeline,

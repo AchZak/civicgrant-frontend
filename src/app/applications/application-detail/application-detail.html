@@ -56,6 +56,15 @@
 
       <div class="grid items-start gap-6 lg:grid-cols-3">
         <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
+          @if (current.informationRequest; as request) {
+            <app-panel
+              headingId="information-request-heading"
+              [heading]="t('applications.detail.sections.informationRequest')"
+            >
+              <app-application-information-request [application]="current" [request]="request" />
+            </app-panel>
+          }
+
           @if (isDraft()) {
             <app-panel
               headingId="proposal-heading"
@@ -126,6 +135,18 @@
             </app-panel>
           }
 
+          @if (canRequestInformation()) {
+            <app-panel
+              headingId="request-information-heading"
+              [heading]="t('applications.detail.sections.informationRequest')"
+            >
+              <app-information-request-form
+                [applicationId]="current.id"
+                (requested)="onStepTaken()"
+              />
+            </app-panel>
+          }
+
           @if (showsAssessment()) {
             <app-panel
               headingId="assessment-heading"
@@ -136,7 +157,7 @@
                   [application]="current"
                   [assessment]="assessment"
                   [conditions]="fundingCall.value().conditions"
-                  (changed)="onAssessed()"
+                  (changed)="onStepTaken()"
                 />
               } @else if (fundingCall.error(); as error) {
                 <app-load-error [error]="error" />

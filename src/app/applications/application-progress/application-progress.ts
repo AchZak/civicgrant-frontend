@@ -22,6 +22,7 @@ const stages: readonly { labelKey: string; doneBy: readonly HistoryStep[] }[] = 
 const stagesDone: Readonly<Record<ApplicationStatus, number>> = {
   DRAFT: 0,
   SUBMITTED: 2,
+  INFORMATION_REQUESTED: 2,
   ASSESSED: 3,
   APPROVED: 4,
   REJECTED: 4,

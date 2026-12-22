@@ -1,4 +1,5 @@
 import {
+  brusselsDayIn,
   brusselsDayOf,
   brusselsDaysUntil,
   endOfBrusselsDay,
@@ -13,6 +14,20 @@ describe('brusselsDayOf', () => {
   ])('gives the calendar day in Brussels at %s', (_, instant, expected) => {
     // when
     const day = brusselsDayOf(instant);
+
+    // then
+    expect(day).toEqual(expected);
+  });
+});
+
+describe('brusselsDayIn', () => {
+  it.each([
+    ['just before midnight', '2026-12-22T22:59:59Z', new Date(2027, 0, 5)],
+    ['just after midnight', '2026-12-22T23:00:00Z', new Date(2027, 0, 6)],
+    ['across the start of summer time', '2026-03-20T12:00:00Z', new Date(2026, 3, 3)],
+  ])('counts fourteen days from today in Brussels %s', (_, now, expected) => {
+    // when
+    const day = brusselsDayIn(14, Date.parse(now));
 
     // then
     expect(day).toEqual(expected);

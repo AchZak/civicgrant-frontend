@@ -235,6 +235,7 @@
     "status": {
       "draft": "Concept",
       "submitted": "Ingediend",
+      "informationRequested": "Informatie gevraagd",
       "assessed": "Beoordeeld",
       "approved": "Goedgekeurd",
       "rejected": "Afgewezen",
@@ -263,6 +264,9 @@
       "created": "Aanvraag aangemaakt",
       "submitted": "Aanvraag ingediend",
       "receiptEmailed": "Ontvangstbevestiging per e-mail verstuurd",
+      "informationRequested": "Ontbrekende informatie gevraagd",
+      "informationRequestEmailed": "Aanvrager per e-mail verwittigd van de vraag",
+      "informationProvided": "Antwoord van de aanvrager ontvangen",
       "assessed": "Aanvraag beoordeeld",
       "approved": "Aanvraag goedgekeurd",
       "rejected": "Aanvraag afgewezen",
@@ -316,6 +320,7 @@
       "sections": {
         "proposal": "Uw project",
         "documents": "Bijlagen",
+        "informationRequest": "Ontbrekende informatie",
         "submission": "Indienen",
         "assessment": "Beoordeling",
         "decision": "Beslissing",
@@ -374,6 +379,27 @@
         "message": "Na het indienen kunt u de aanvraag en haar bijlagen niet meer wijzigen.",
         "accept": "Indienen",
         "reject": "Nog niet"
+      }
+    },
+    "informationRequest": {
+      "askIntro": "Ontbreekt er iets in deze aanvraag? Vraag het aan de aanvrager voor u ze beoordeelt. Dat kan maar één keer, dus vermeld alles wat u nodig hebt.",
+      "awaited": "De aanvraag kan beoordeeld worden zodra de aanvrager geantwoord heeft, of zodra deze datum voorbij is.",
+      "unanswered": "Er is geen antwoord ontvangen.",
+      "fields": {
+        "question": "Vraag",
+        "requestedAt": "Gevraagd op",
+        "replyBy": "Antwoorden tot en met",
+        "answer": "Antwoord",
+        "repliedAt": "Beantwoord op"
+      },
+      "hints": {
+        "replyBy": "Tussen 7 en 30 dagen vanaf vandaag. Na deze dag kunt u de aanvraag zonder antwoord beoordelen."
+      },
+      "validation": {
+        "lastDayRequired": "Kies de laatste dag om te antwoorden."
+      },
+      "actions": {
+        "ask": "Vraag versturen"
       }
     },
     "assessment": {
@@ -471,6 +497,12 @@
       "proposedAmountExceedsRequested": "Het voorgestelde bedrag mag niet hoger zijn dan het gevraagde bedrag.",
       "conflictOfInterest": "U kunt een aanvraag die u zelf hebt ingediend niet beoordelen of erover beslissen.",
       "applicationNotSubmitted": "Deze aanvraag wacht niet meer op een beoordeling. Laad de pagina opnieuw om haar status te zien.",
+      "informationAlreadyRequested": "Voor deze aanvraag werd al informatie gevraagd, en dat kan maar één keer. Laad de pagina opnieuw om de vraag te zien.",
+      "informationStillAwaited": "De aanvrager kan de vraag nog beantwoorden. U kunt de aanvraag beoordelen zodra dat gebeurd is, of zodra de datum voorbij is.",
+      "questionRequired": "Schrijf uw vraag.",
+      "questionTooLong": "De vraag mag hoogstens 4.000 tekens lang zijn.",
+      "replyDateTooSoon": "Geef de aanvrager minstens 7 dagen om te antwoorden.",
+      "replyDateTooLate": "De laatste dag om te antwoorden mag hoogstens 30 dagen na vandaag liggen.",
       "motivationRequired": "Schrijf de motivering van de beslissing.",
       "motivationTooLong": "De motivering mag hoogstens 4.000 tekens lang zijn.",
       "ineligibleApplicationCannotBeApproved": "Deze aanvraag werd beoordeeld als niet in aanmerking komend, dus ze kan alleen afgewezen worden.",
