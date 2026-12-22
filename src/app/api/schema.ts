@@ -25,7 +25,9 @@ export interface paths {
          *     submit from `opensAt` on, which may already have passed.
          *
          *     Problems: 400 `fundingCallReferenceInvalid`, `translationMissing`,
-         *     `fundingCallTitleTooLong`, `submissionPeriodClosesBeforeOpening`,
+         *     `fundingCallTitleTooLong`, `fundingCallPurposeTooLong`,
+         *     `eligibilityConditionRequired`, `tooManyEligibilityConditions`,
+         *     `eligibilityConditionTooLong`, `submissionPeriodClosesBeforeOpening`,
          *     `fundingCallAlreadyClosed`, `totalBudgetNotPositive`,
          *     `capPerApplicationNotPositive`, `capPerApplicationExceedsBudget`;
          *     409 `fundingCallReferenceTaken`.
@@ -52,7 +54,15 @@ export interface paths {
          * @description Roles: any.
          */
         get: operations["getFundingCall"];
-        put?: never;
+        /**
+         * Correct a funding call that hasn't opened yet
+         * @description Role: PROGRAMME_MANAGER. Everything but the reference can change until
+         *     `opensAt`; from then on people apply on these terms.
+         *
+         *     Problems: 400 as for opening a funding call, without the reference's;
+         *     409 `fundingCallAlreadyOpen`.
+         */
+        put: operations["correctFundingCall"];
         post?: never;
         delete?: never;
         options?: never;
@@ -338,7 +348,8 @@ export interface paths {
          * Assess a submitted application
          * @description Role: ASSESSOR, who may not be the application's applicant.
          *
-         *     Problems: 400 `assessmentCommentRequired`, `assessmentCommentTooLong`,
+         *     Problems: 400 `conditionChecksIncomplete` when the checks don't cover every
+         *     condition of the call once, `assessmentCommentRequired`, `assessmentCommentTooLong`,
          *     `approvalRecommendationRequiresEligibility`, `proposedAmountNotPositive`,
          *     `proposedAmountExceedsRequested`, and `urn:problem-type:belgif:badRequest`
          *     when `proposedAmount` is missing for APPROVE or present for REJECT;
@@ -465,6 +476,9 @@ export interface components {
             /** @example CALL-2026-01 */
             reference: string;
             title: components["schemas"]["LocalizedText"];
+            purpose: components["schemas"]["LocalizedText"];
+            /** @description What an application must meet to be eligible, in the order the call gives them */
+            conditions: components["schemas"]["EligibilityCondition"][];
             /** Format: date-time */
             opensAt: string;
             /** Format: date-time */
@@ -474,6 +488,12 @@ export interface components {
             committedBudget: components["schemas"]["Amount"];
             remainingBudget: components["schemas"]["Amount"];
         };
+        /** @description One condition an application must meet to be eligible for the funding call */
+        EligibilityCondition: {
+            /** Format: uuid */
+            id: string;
+            text: components["schemas"]["LocalizedText"];
+        };
         /**
          * @description Where a funding call's submission period stands at a given moment: UPCOMING
          *     before `opensAt`, OPEN from `opensAt` until just before `closesAt`, CLOSED
@@ -482,8 +502,9 @@ export interface components {
          */
         FundingCallStatus: "UPCOMING" | "OPEN" | "CLOSED";
         /**
-         * @description The funding call to open. Titles are measured after removing leading and
-         *     trailing spaces, and hold at most 200 characters in each language.
+         * @description The funding call to open. Texts are measured after removing leading and
+         *     trailing spaces. In each language a title holds at most 200 characters, the
+         *     purpose 2000 and a condition 500.
          */
         OpenFundingCallRequest: {
             /**
@@ -493,6 +514,9 @@ export interface components {
              */
             reference: string;
             title: components["schemas"]["LocalizedText"];
+            purpose: components["schemas"]["LocalizedText"];
+            /** @description One to ten conditions an application must meet to be eligible */
+            conditions: components["schemas"]["LocalizedText"][];
             /**
              * Format: date-time
              * @description From when applications can be submitted
@@ -502,6 +526,19 @@ export interface components {
              * Format: date-time
              * @description Until when, excluded; after `opensAt` and still to come
              */
+            closesAt: string;
+            totalBudget: components["schemas"]["Amount"];
+            maxAmountPerApplication: components["schemas"]["Amount"];
+        };
+        /** @description The funding call's new content, with the limits of `OpenFundingCallRequest` */
+        CorrectFundingCallRequest: {
+            title: components["schemas"]["LocalizedText"];
+            purpose: components["schemas"]["LocalizedText"];
+            /** @description One to ten conditions, replacing the current ones in the same order */
+            conditions: components["schemas"]["LocalizedText"][];
+            /** Format: date-time */
+            opensAt: string;
+            /** Format: date-time */
             closesAt: string;
             totalBudget: components["schemas"]["Amount"];
             maxAmountPerApplication: components["schemas"]["Amount"];
@@ -698,13 +735,19 @@ export interface components {
          * @enum {string}
          */
         Recommendation: "APPROVE" | "REJECT";
+        /** @description Whether the application meets one of the funding call's conditions */
+        ConditionCheck: {
+            /** Format: uuid */
+            conditionId: string;
+            met: boolean;
+        };
         /**
          * @description The assessment to record. `proposedAmount` is required when recommending
          *     APPROVE and must be absent for REJECT.
          */
         AssessmentRequest: {
-            /** @description Whether the application meets the call's eligibility criteria */
-            eligible: boolean;
+            /** @description One check for each condition of the funding call */
+            conditionChecks: components["schemas"]["ConditionCheck"][];
             recommendation: components["schemas"]["Recommendation"];
             proposedAmount?: components["schemas"]["Amount"];
             /**
@@ -715,6 +758,12 @@ export interface components {
         };
         /** @description The assessment of an application. `proposedAmount` is present when the recommendation is APPROVE. */
         Assessment: {
+            /**
+             * @description One check for each condition of the funding call, in no particular order. Empty
+             *     for an assessment recorded before funding calls had conditions.
+             */
+            conditionChecks: components["schemas"]["ConditionCheck"][];
+            /** @description Whether the application meets every condition of the funding call */
             eligible: boolean;
             recommendation: components["schemas"]["Recommendation"];
             proposedAmount?: components["schemas"]["Amount"];
@@ -1084,6 +1133,39 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            default: components["responses"]["ProblemResponse"];
+        };
+    };
+    correctFundingCall: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The funding call's id */
+                fundingCallId: components["parameters"]["FundingCallId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectFundingCallRequest"];
+            };
+        };
+        responses: {
+            /** @description The corrected funding call */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FundingCall"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
             default: components["responses"]["ProblemResponse"];
         };
     };

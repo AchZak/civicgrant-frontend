@@ -131,11 +131,18 @@
               headingId="assessment-heading"
               [heading]="t('applications.detail.sections.assessment')"
             >
-              <app-application-assessment
-                [application]="current"
-                [assessment]="assessment"
-                (changed)="onAssessed()"
-              />
+              @if (fundingCall.hasValue()) {
+                <app-application-assessment
+                  [application]="current"
+                  [assessment]="assessment"
+                  [conditions]="fundingCall.value().conditions"
+                  (changed)="onAssessed()"
+                />
+              } @else if (fundingCall.error(); as error) {
+                <app-load-error [error]="error" />
+              } @else {
+                <p-skeleton height="8rem" />
+              }
             </app-panel>
           }
 

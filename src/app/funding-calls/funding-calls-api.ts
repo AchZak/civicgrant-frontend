@@ -5,6 +5,8 @@ import { components } from '../api/schema';
 
 export type FundingCall = components['schemas']['FundingCall'];
 export type FundingCallStatus = components['schemas']['FundingCallStatus'];
+export type EligibilityCondition = components['schemas']['EligibilityCondition'];
+export type CorrectFundingCallRequest = components['schemas']['CorrectFundingCallRequest'];
 export type OpenFundingCallRequest = components['schemas']['OpenFundingCallRequest'];
 type FundingCallCollection = components['schemas']['FundingCallCollection'];
 

@@ -1,0 +1,242 @@
+<div class="flex flex-col gap-6" *transloco="let t">
+  <app-form-row
+    [label]="t('fundingCalls.fields.titleNl')"
+    controlId="title-nl"
+    [errors]="fields().title.nl().errors()"
+  >
+    <input
+      pInputText
+      fluid
+      id="title-nl"
+      lang="nl"
+      aria-describedby="title-nl-errors"
+      [attr.aria-invalid]="fields().title.nl().invalid()"
+      [formField]="fields().title.nl"
+    />
+  </app-form-row>
+
+  <app-form-row
+    [label]="t('fundingCalls.fields.titleFr')"
+    controlId="title-fr"
+    [errors]="fields().title.fr().errors()"
+  >
+    <input
+      pInputText
+      fluid
+      id="title-fr"
+      lang="fr"
+      aria-describedby="title-fr-errors"
+      [attr.aria-invalid]="fields().title.fr().invalid()"
+      [formField]="fields().title.fr"
+    />
+  </app-form-row>
+
+  <app-form-row
+    [label]="t('fundingCalls.fields.purposeNl')"
+    controlId="purpose-nl"
+    [hint]="t('fundingCalls.hints.purpose')"
+    [errors]="fields().purpose.nl().errors()"
+  >
+    <textarea
+      pTextarea
+      fluid
+      autoResize
+      rows="4"
+      id="purpose-nl"
+      lang="nl"
+      aria-describedby="purpose-nl-hint purpose-nl-errors"
+      [attr.aria-invalid]="fields().purpose.nl().invalid()"
+      [formField]="fields().purpose.nl"
+    ></textarea>
+  </app-form-row>
+
+  <app-form-row
+    [label]="t('fundingCalls.fields.purposeFr')"
+    controlId="purpose-fr"
+    [errors]="fields().purpose.fr().errors()"
+  >
+    <textarea
+      pTextarea
+      fluid
+      autoResize
+      rows="4"
+      id="purpose-fr"
+      lang="fr"
+      aria-describedby="purpose-fr-errors"
+      [attr.aria-invalid]="fields().purpose.fr().invalid()"
+      [formField]="fields().purpose.fr"
+    ></textarea>
+  </app-form-row>
+
+  <fieldset aria-describedby="conditions-hint">
+    <legend class="text-sm font-semibold text-surface-900">
+      {{ t('fundingCalls.detail.sections.conditions') }}
+    </legend>
+    <small id="conditions-hint" class="mt-1 block text-muted-color">{{
+      t('fundingCalls.hints.conditions')
+    }}</small>
+    <div class="mt-3 flex flex-col gap-3">
+      @for (condition of fields().conditions; track condition) {
+        <div
+          role="group"
+          class="rounded-md border border-surface p-4"
+          [attr.aria-labelledby]="'condition-' + $index"
+        >
+          <div class="mb-3 flex min-h-8 items-center justify-between gap-4">
+            <span [id]="'condition-' + $index" class="text-sm font-semibold text-surface-900">
+              {{ t('fundingCalls.form.condition', { number: $index + 1 }) }}
+            </span>
+            @if ($count > 1) {
+              <button
+                pButton
+                text
+                severity="danger"
+                size="small"
+                type="button"
+                [attr.aria-label]="
+                  t('fundingCalls.form.ariaLabels.removeCondition', { number: $index + 1 })
+                "
+                (click)="removeCondition($index); addButton.focus()"
+              >
+                <svg data-p-icon="trash" [size]="14"></svg>
+                <span pButtonLabel class="hidden sm:inline">{{
+                  t('fundingCalls.form.actions.removeCondition')
+                }}</span>
+              </button>
+            }
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <app-form-row
+              [label]="t('fundingCalls.fields.conditionNl')"
+              [controlId]="'condition-nl-' + $index"
+              [errors]="condition.nl().errors()"
+            >
+              <textarea
+                pTextarea
+                fluid
+                autoResize
+                rows="2"
+                lang="nl"
+                [id]="'condition-nl-' + $index"
+                [attr.aria-describedby]="'condition-nl-' + $index + '-errors'"
+                [attr.aria-invalid]="condition.nl().invalid()"
+                [formField]="condition.nl"
+              ></textarea>
+            </app-form-row>
+            <app-form-row
+              [label]="t('fundingCalls.fields.conditionFr')"
+              [controlId]="'condition-fr-' + $index"
+              [errors]="condition.fr().errors()"
+            >
+              <textarea
+                pTextarea
+                fluid
+                autoResize
+                rows="2"
+                lang="fr"
+                [id]="'condition-fr-' + $index"
+                [attr.aria-describedby]="'condition-fr-' + $index + '-errors'"
+                [attr.aria-invalid]="condition.fr().invalid()"
+                [formField]="condition.fr"
+              ></textarea>
+            </app-form-row>
+          </div>
+        </div>
+      }
+    </div>
+    <button
+      #addButton
+      pButton
+      outlined
+      size="small"
+      type="button"
+      class="mt-3"
+      [disabled]="fields().conditions.length >= maxConditions"
+      (click)="addCondition()"
+    >
+      <svg data-p-icon="plus" [size]="14"></svg>
+      <span pButtonLabel>{{ t('fundingCalls.form.actions.addCondition') }}</span>
+    </button>
+  </fieldset>
+
+  <!-- DatePicker has no ariaDescribedBy: its pass-through options reach the inner input. -->
+  <div class="grid gap-6 sm:grid-cols-2">
+    <app-form-row
+      [label]="t('fundingCalls.fields.opensAt')"
+      controlId="first-day"
+      [hint]="t('fundingCalls.hints.firstDay')"
+      [errors]="fields().firstDay().errors()"
+    >
+      <p-datepicker
+        inputId="first-day"
+        showIcon
+        fluid
+        [pt]="{
+          pcInputText: {
+            root: {
+              'aria-describedby': 'first-day-hint first-day-errors',
+              'aria-invalid': fields().firstDay().invalid(),
+            },
+          },
+        }"
+        [formField]="fields().firstDay"
+      />
+    </app-form-row>
+
+    <app-form-row
+      [label]="t('fundingCalls.fields.lastDay')"
+      controlId="last-day"
+      [hint]="t('fundingCalls.hints.lastDay')"
+      [errors]="fields().lastDay().errors()"
+    >
+      <p-datepicker
+        inputId="last-day"
+        showIcon
+        fluid
+        [pt]="{
+          pcInputText: {
+            root: {
+              'aria-describedby': 'last-day-hint last-day-errors',
+              'aria-invalid': fields().lastDay().invalid(),
+            },
+          },
+        }"
+        [formField]="fields().lastDay"
+      />
+    </app-form-row>
+  </div>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <app-form-row
+      [label]="t('fundingCalls.fields.totalBudget')"
+      controlId="total-budget"
+      [errors]="fields().totalBudget().errors()"
+    >
+      <p-inputnumber
+        inputId="total-budget"
+        mode="currency"
+        currency="EUR"
+        fluid
+        ariaDescribedBy="total-budget-errors"
+        [locale]="locale()"
+        [formField]="fields().totalBudget"
+      />
+    </app-form-row>
+
+    <app-form-row
+      [label]="t('fundingCalls.fields.maxAmountPerApplication')"
+      controlId="max-amount-per-application"
+      [errors]="fields().maxAmountPerApplication().errors()"
+    >
+      <p-inputnumber
+        inputId="max-amount-per-application"
+        mode="currency"
+        currency="EUR"
+        fluid
+        ariaDescribedBy="max-amount-per-application-errors"
+        [locale]="locale()"
+        [formField]="fields().maxAmountPerApplication"
+      />
+    </app-form-row>
+  </div>
+</div>

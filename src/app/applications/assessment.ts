@@ -1,4 +1,5 @@
 import {
+  applyEach,
   applyWhen,
   FieldTree,
   max,
@@ -10,11 +11,12 @@ import {
   validate,
 } from '@angular/forms/signals';
 import { codeKey } from '../api/problem-messages';
+import { EligibilityCondition } from '../funding-calls/funding-calls-api';
 import { onceTouched } from '../shared/server-errors';
 import { AssessmentRequest, Recommendation } from './applications-api';
 
 export interface AssessmentModel {
-  eligible: boolean | null;
+  conditionChecks: { conditionId: string; met: boolean | null }[];
   recommendation: Recommendation | null;
   proposedAmount: number | null;
   comment: string;
@@ -31,33 +33,43 @@ export function recommendationKey(recommendation: Recommendation): string {
   return recommendationKeys[recommendation];
 }
 
-export function emptyAssessment(): AssessmentModel {
-  return { eligible: null, recommendation: null, proposedAmount: null, comment: '' };
+export function emptyAssessment(conditions: readonly EligibilityCondition[]): AssessmentModel {
+  return {
+    conditionChecks: conditions.map(({ id }) => ({ conditionId: id, met: null })),
+    recommendation: null,
+    proposedAmount: null,
+    comment: '',
+  };
 }
 
 // The schema's required rules make sure the nulls are gone before this runs.
 export function assessmentRequestOf(model: AssessmentModel): AssessmentRequest | undefined {
-  const { eligible, recommendation, proposedAmount, comment } = model;
-  if (eligible === null || recommendation === null) {
+  const { recommendation, proposedAmount, comment } = model;
+  const conditionChecks = model.conditionChecks.flatMap(({ conditionId, met }) =>
+    met === null ? [] : [{ conditionId, met }],
+  );
+  if (conditionChecks.length < model.conditionChecks.length || recommendation === null) {
     return undefined;
   }
   if (recommendation === 'REJECT') {
-    return { eligible, recommendation, comment };
+    return { conditionChecks, recommendation, comment };
   }
   return proposedAmount === null
     ? undefined
-    : { eligible, recommendation, proposedAmount, comment };
+    : { conditionChecks, recommendation, proposedAmount, comment };
 }
 
 // The contract asks for a proposed amount only when the assessor recommends approval.
 export function assessmentSchema(requestedAmount: () => number) {
   return schema<AssessmentModel>((path) => {
-    // required() takes false for an empty answer, and "no" is an answer here.
-    validate(path.eligible, (context) =>
-      onceTouched(context) && context.value() === null
-        ? requiredError({ message: 'applications.assessment.validation.eligibleRequired' })
-        : undefined,
-    );
+    applyEach(path.conditionChecks, (check) => {
+      // required() takes false for an empty answer, and "not met" is an answer here.
+      validate(check.met, (context) =>
+        onceTouched(context) && context.value() === null
+          ? requiredError({ message: 'applications.assessment.validation.conditionCheckRequired' })
+          : undefined,
+      );
+    });
     required(path.recommendation, {
       when: onceTouched,
       message: 'applications.assessment.validation.recommendationRequired',
@@ -84,7 +96,6 @@ export function assessmentFields(
   fields: FieldTree<AssessmentModel>,
 ): Readonly<Record<string, ReadonlyFieldTree<unknown>>> {
   return {
-    eligible: fields.eligible,
     recommendation: fields.recommendation,
     proposedAmount: fields.proposedAmount,
     comment: fields.comment,

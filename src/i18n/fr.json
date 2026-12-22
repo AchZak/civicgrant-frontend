@@ -51,6 +51,10 @@
       "reference": "Référence",
       "titleNl": "Titre en néerlandais",
       "titleFr": "Titre en français",
+      "purposeNl": "Objectif en néerlandais",
+      "purposeFr": "Objectif en français",
+      "conditionNl": "Condition en néerlandais",
+      "conditionFr": "Condition en français",
       "opensAt": "Introduction des demandes à partir du",
       "lastDay": "Date limite d'introduction des demandes",
       "totalBudget": "Budget total",
@@ -60,12 +64,16 @@
     },
     "hints": {
       "reference": "Majuscules, chiffres et traits d'union, par exemple GRN-2027. Chaque référence ne peut servir qu'une fois.",
+      "purpose": "Ce que l'appel soutient, et pourquoi. Les demandeurs lisent ceci en premier.",
+      "conditions": "Dix conditions au maximum. Un agent traitant vérifie si chacune est remplie. La page indique toujours que seules les organisations sans but lucratif peuvent introduire une demande : inutile de l'ajouter.",
       "firstDay": "À partir de minuit au début de ce jour, heure de Bruxelles.",
       "lastDay": "Jusqu'à minuit à la fin de ce jour, heure de Bruxelles."
     },
     "validation": {
       "referenceRequired": "Indiquez la référence.",
       "titleRequired": "Indiquez le titre.",
+      "purposeRequired": "Indiquez l'objectif.",
+      "conditionRequired": "Indiquez la condition.",
       "firstDayRequired": "Choisissez le premier jour.",
       "lastDayRequired": "Choisissez la date limite d'introduction des demandes.",
       "totalBudgetRequired": "Indiquez le budget total.",
@@ -109,7 +117,10 @@
     "detail": {
       "title": "Appel à projets",
       "notOpen": "Cet appel à projets n'accepte pas de demandes pour le moment.",
+      "nonProfitsOnly": "Seules les organisations sans but lucratif peuvent introduire une demande : associations et fondations. Les conditions de cet appel :",
       "sections": {
+        "purpose": "À quoi sert cet appel",
+        "conditions": "Qui peut introduire une demande",
         "budget": "Budget",
         "steps": "Comment introduire une demande"
       },
@@ -135,6 +146,16 @@
       "ariaLabels": {
         "budgetMeter": "Budget déjà octroyé",
         "budgetMeterValue": "{{ committed }} sur {{ total }}"
+      }
+    },
+    "form": {
+      "condition": "Condition {{ number }}",
+      "actions": {
+        "addCondition": "Ajouter une condition",
+        "removeCondition": "Supprimer"
+      },
+      "ariaLabels": {
+        "removeCondition": "Supprimer la condition {{ number }}"
       }
     },
     "new": {
@@ -348,6 +369,7 @@
     "assessment": {
       "fields": {
         "eligible": "Éligible",
+        "conditions": "Conditions de l'appel à projets",
         "recommendation": "Avis",
         "proposedAmount": "Montant proposé",
         "comment": "Commentaire",
@@ -356,8 +378,12 @@
       "hints": {
         "proposedAmount": "Au maximum le montant demandé, {{ amount }}."
       },
+      "conditionCheck": {
+        "met": "Remplie",
+        "notMet": "Non remplie"
+      },
       "validation": {
-        "eligibleRequired": "Indiquez si la demande est éligible.",
+        "conditionCheckRequired": "Indiquez si la demande remplit cette condition.",
         "recommendationRequired": "Choisissez un avis.",
         "proposedAmountRequired": "Indiquez le montant proposé."
       },
@@ -427,6 +453,7 @@
       "schemaViolation": "Cette valeur n'est pas valide.",
       "invalidInput": "Cette valeur n'est pas valide.",
       "referencedResourceNotFound": "Cet élément n'existe plus. Rechargez la page et réessayez.",
+      "conditionChecksIncomplete": "Indiquez pour chaque condition si la demande la remplit. Rechargez la page s'il manque une condition.",
       "assessmentCommentRequired": "Rédigez un commentaire pour l'évaluation.",
       "assessmentCommentTooLong": "Le commentaire peut compter au maximum 4 000 caractères.",
       "approvalRecommendationRequiresEligibility": "Seule une demande éligible peut recevoir un avis favorable.",
@@ -444,8 +471,12 @@
       "applicationNotAssessed": "Cette demande n'attend plus de décision. Rechargez la page pour voir son statut.",
       "fundingCallReferenceInvalid": "Une référence se compose de majuscules et de chiffres en groupes reliés par un seul trait d'union, et compte au maximum 30 caractères, par exemple GRN-2027.",
       "fundingCallReferenceTaken": "Un autre appel à projets porte déjà cette référence. Choisissez-en une autre.",
-      "translationMissing": "Indiquez le titre en néerlandais et en français.",
+      "translationMissing": "Indiquez chaque texte en néerlandais et en français.",
       "fundingCallTitleTooLong": "Un titre peut compter au maximum 200 caractères dans chaque langue.",
+      "fundingCallPurposeTooLong": "Un objectif peut compter au maximum 2 000 caractères dans chaque langue.",
+      "eligibilityConditionRequired": "Indiquez au moins une condition.",
+      "eligibilityConditionTooLong": "Une condition peut compter au maximum 500 caractères dans chaque langue.",
+      "tooManyEligibilityConditions": "Un appel à projets peut avoir au maximum dix conditions.",
       "submissionPeriodClosesBeforeOpening": "La date limite d'introduction ne peut pas précéder le premier jour.",
       "fundingCallAlreadyClosed": "La date limite d'introduction est déjà passée.",
       "totalBudgetNotPositive": "Le budget total doit être supérieur à zéro.",

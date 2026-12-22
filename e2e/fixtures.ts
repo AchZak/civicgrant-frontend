@@ -24,6 +24,7 @@ export const test = base.extend<{ translationsComplete: void }>({
 export type Application = components['schemas']['Application'];
 export type ApplicationPage = components['schemas']['ApplicationPage'];
 export type Assessment = components['schemas']['Assessment'];
+export type AssessmentRequest = components['schemas']['AssessmentRequest'];
 export type Decision = components['schemas']['Decision'];
 export type FundingCall = components['schemas']['FundingCall'];
 export type HistoryEntryCollection = components['schemas']['HistoryEntryCollection'];
@@ -37,6 +38,26 @@ export const fundingCall: FundingCall = {
   id: '8a1f0c2e-1d3b-4c5a-9e7f-0a1b2c3d4e5f',
   reference: 'BUURT-2026',
   title: { nl: 'Buurtprojecten 2026', fr: 'Projets de quartier 2026' },
+  purpose: {
+    nl: 'Voor projecten waarmee buurtbewoners elkaar leren kennen.',
+    fr: "Pour des projets qui rapprochent les habitants d'un quartier.",
+  },
+  conditions: [
+    {
+      id: '5b1d0c3e-0001-4a5b-8c6d-7e8f9a0b1c2d',
+      text: {
+        nl: 'Het project vindt plaats in Brussel.',
+        fr: 'Le projet se déroule à Bruxelles.',
+      },
+    },
+    {
+      id: '5b1d0c3e-0002-4a5b-8c6d-7e8f9a0b1c2d',
+      text: {
+        nl: 'De activiteiten zijn gratis voor de deelnemers.',
+        fr: 'Les activités sont gratuites pour les participants.',
+      },
+    },
+  ],
   opensAt: '2026-01-01T07:00:00Z',
   closesAt: '2099-12-31T22:59:59Z',
   maxAmountPerApplication: 15000,
@@ -86,6 +107,7 @@ export function aSubmittedApplication(changes: Partial<Application> = {}): Appli
 
 export function anApprovalAssessment(): Assessment {
   return {
+    conditionChecks: fundingCall.conditions.map(({ id }) => ({ conditionId: id, met: true })),
     eligible: true,
     recommendation: 'APPROVE',
     proposedAmount: 7500,

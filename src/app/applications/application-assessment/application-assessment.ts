@@ -1,14 +1,17 @@
 import { HttpResourceRef } from '@angular/common/http';
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { Check } from '@primeicons/angular/check';
 import { Refresh } from '@primeicons/angular/refresh';
+import { Times } from '@primeicons/angular/times';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { InputNumber } from 'primeng/inputnumber';
 import { RadioButton } from 'primeng/radiobutton';
 import { Textarea } from 'primeng/textarea';
 import { problemFrom } from '../../api/http-problem';
 import { CurrentUser } from '../../auth/current-user';
+import { EligibilityCondition } from '../../funding-calls/funding-calls-api';
 import { CurrentLanguage } from '../../language/current-language';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
@@ -18,6 +21,7 @@ import { FieldErrors } from '../../shared/field-errors/field-errors';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
 import { LoadError } from '../../shared/load-error/load-error';
+import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
 import { serverErrors } from '../../shared/server-errors';
 import { Application, ApplicationsApi, Assessment } from '../applications-api';
@@ -32,8 +36,8 @@ import {
 } from '../assessment';
 
 const answers = [
-  { value: true, key: 'common.answers.yes' },
-  { value: false, key: 'common.answers.no' },
+  { value: true, key: 'applications.assessment.conditionCheck.met' },
+  { value: false, key: 'applications.assessment.conditionCheck.notMet' },
 ] as const;
 
 // Staff read the assessment; an assessor records it while the application is submitted.
@@ -42,7 +46,9 @@ const answers = [
     FormField,
     FormRoot,
     TranslocoDirective,
+    Check,
     Refresh,
+    Times,
     ButtonDirective,
     ButtonLabel,
     InputNumber,
@@ -56,6 +62,7 @@ const answers = [
     FormErrors,
     FormRow,
     LoadError,
+    LocalizedPipe,
     MoneyPipe,
   ],
   selector: 'app-application-assessment',
@@ -64,12 +71,15 @@ const answers = [
 export class ApplicationAssessment {
   readonly application = input.required<Application>();
   readonly assessment = input.required<HttpResourceRef<Assessment | undefined>>();
+  readonly conditions = input.required<readonly EligibilityCondition[]>();
   readonly changed = output();
 
   private readonly api = inject(ApplicationsApi);
   private readonly user = inject(CurrentUser);
+  private readonly language = inject(CurrentLanguage);
 
-  protected readonly locale = inject(CurrentLanguage).locale;
+  protected readonly locale = this.language.locale;
+  protected readonly localizedTextLang = this.language.localizedTextLang;
   protected readonly answers = answers;
   protected readonly recommendations = recommendations;
   protected readonly recommendationKey = recommendationKey;
@@ -78,8 +88,17 @@ export class ApplicationAssessment {
   );
   protected readonly conflict = signal(false);
 
+  // Empty for an assessment recorded before funding calls had conditions.
+  protected readonly checkedConditions = computed(() => {
+    const assessment = this.assessment();
+    const checks = assessment.hasValue() ? assessment.value().conditionChecks : [];
+    return this.conditions().flatMap(({ id, text }) =>
+      checks.filter((check) => check.conditionId === id).map(({ met }) => ({ id, text, met })),
+    );
+  });
+
   protected readonly assessmentForm = form(
-    signal(emptyAssessment()),
+    linkedSignal(() => emptyAssessment(this.conditions())),
     assessmentSchema(() => this.application().proposal.requestedAmount),
     {
       submission: {

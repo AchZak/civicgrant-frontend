@@ -1,14 +1,17 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import {
   aPageOf,
   aProblem,
   anApprovalAssessment,
   Application,
   Assessment,
+  AssessmentRequest,
   aSubmittedApplication,
   aSummaryOf,
   Decision,
   expect,
+  FundingCall,
+  fundingCall,
   json,
   mockApi,
   problem,
@@ -29,7 +32,9 @@ async function openSubmittedApplicationAsAssessor(page: Page): Promise<void> {
     [`GET /api/v1/applications/${application.id}/assessment`]: (route) =>
       assessment ? route.fulfill({ json: assessment }) : problem(route, notFound),
     [`POST /api/v1/applications/${application.id}/assessment`]: (route) => {
-      assessment = { ...route.request().postDataJSON(), assessedAt: '2026-11-24T15:00:00Z' };
+      const request: AssessmentRequest = route.request().postDataJSON();
+      const eligible = request.conditionChecks.every((check) => check.met);
+      assessment = { ...request, eligible, assessedAt: '2026-11-24T15:00:00Z' };
       application = { ...application, status: 'ASSESSED' };
       return route.fulfill({ status: 201, json: assessment });
     },
@@ -37,12 +42,18 @@ async function openSubmittedApplicationAsAssessor(page: Page): Promise<void> {
   await page.goto(`/applications/${application.id}`);
 }
 
+function conditionGroup(page: Page, condition: FundingCall['conditions'][number]): Locator {
+  return page.getByRole('group', { name: condition.text.nl, exact: true });
+}
+
 test('an assessor records an assessment and sees the application assessed', async ({ page }) => {
   // given
   await openSubmittedApplicationAsAssessor(page);
 
   // when
-  await page.getByRole('group', { name: 'Komt in aanmerking' }).getByLabel('Ja').check();
+  for (const condition of fundingCall.conditions) {
+    await conditionGroup(page, condition).getByLabel('Voldaan', { exact: true }).check();
+  }
   await page.getByRole('group', { name: 'Advies' }).getByLabel('Gunstig', { exact: true }).check();
   await page.getByLabel('Voorgesteld bedrag').fill('7500');
   await page.getByLabel('Toelichting').fill('Sterk buurtproject met een realistische begroting.');
@@ -54,12 +65,16 @@ test('an assessor records an assessment and sees the application assessed', asyn
   await expect(page.getByRole('button', { name: 'Beoordeling registreren' })).toBeHidden();
 });
 
-test('an assessor records that an application is not eligible', async ({ page }) => {
+test('an assessor records that an application misses a condition and is not eligible', async ({
+  page,
+}) => {
   // given
   await openSubmittedApplicationAsAssessor(page);
 
   // when
-  await page.getByRole('group', { name: 'Komt in aanmerking' }).getByLabel('Nee').check();
+  const [first, second] = fundingCall.conditions;
+  await conditionGroup(page, first).getByLabel('Niet voldaan').check();
+  await conditionGroup(page, second).getByLabel('Voldaan', { exact: true }).check();
   await page.getByRole('group', { name: 'Advies' }).getByLabel('Ongunstig').check();
   await page.getByLabel('Toelichting').fill('Het project valt buiten de oproep.');
   await page.getByRole('button', { name: 'Beoordeling registreren' }).click();

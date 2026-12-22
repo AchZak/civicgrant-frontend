@@ -51,6 +51,10 @@
       "reference": "Referentie",
       "titleNl": "Titel in het Nederlands",
       "titleFr": "Titel in het Frans",
+      "purposeNl": "Doel in het Nederlands",
+      "purposeFr": "Doel in het Frans",
+      "conditionNl": "Voorwaarde in het Nederlands",
+      "conditionFr": "Voorwaarde in het Frans",
       "opensAt": "Aanvragen mogelijk vanaf",
       "lastDay": "Uiterste indiendatum",
       "totalBudget": "Totaalbudget",
@@ -60,12 +64,16 @@
     },
     "hints": {
       "reference": "Hoofdletters, cijfers en koppeltekens, bijvoorbeeld GRN-2027. Elke referentie kan maar één keer gebruikt worden.",
+      "purpose": "Wat de oproep steunt, en waarom. Aanvragers lezen dit eerst.",
+      "conditions": "Hoogstens tien voorwaarden. Een dossierbehandelaar gaat voor elke voorwaarde na of eraan voldaan is. De pagina vermeldt altijd dat alleen organisaties zonder winstoogmerk kunnen indienen, dus dat hoeft u niet te doen.",
       "firstDay": "Vanaf middernacht bij het begin van deze dag, Brusselse tijd.",
       "lastDay": "Tot middernacht aan het einde van deze dag, Brusselse tijd."
     },
     "validation": {
       "referenceRequired": "Vul de referentie in.",
       "titleRequired": "Vul de titel in.",
+      "purposeRequired": "Vul het doel in.",
+      "conditionRequired": "Vul de voorwaarde in.",
       "firstDayRequired": "Kies de eerste dag.",
       "lastDayRequired": "Kies de uiterste indiendatum.",
       "totalBudgetRequired": "Vul het totaalbudget in.",
@@ -109,7 +117,10 @@
     "detail": {
       "title": "Projectoproep",
       "notOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
+      "nonProfitsOnly": "Alleen organisaties zonder winstoogmerk kunnen een aanvraag indienen: verenigingen en stichtingen. De voorwaarden van deze oproep:",
       "sections": {
+        "purpose": "Waarvoor dient deze oproep",
+        "conditions": "Wie kan een aanvraag indienen",
         "budget": "Budget",
         "steps": "Zo dient u een aanvraag in"
       },
@@ -135,6 +146,16 @@
       "ariaLabels": {
         "budgetMeter": "Reeds toegekend budget",
         "budgetMeterValue": "{{ committed }} van {{ total }}"
+      }
+    },
+    "form": {
+      "condition": "Voorwaarde {{ number }}",
+      "actions": {
+        "addCondition": "Voorwaarde toevoegen",
+        "removeCondition": "Verwijderen"
+      },
+      "ariaLabels": {
+        "removeCondition": "Voorwaarde {{ number }} verwijderen"
       }
     },
     "new": {
@@ -348,6 +369,7 @@
     "assessment": {
       "fields": {
         "eligible": "Komt in aanmerking",
+        "conditions": "Voorwaarden van de projectoproep",
         "recommendation": "Advies",
         "proposedAmount": "Voorgesteld bedrag",
         "comment": "Toelichting",
@@ -356,8 +378,12 @@
       "hints": {
         "proposedAmount": "Hoogstens het gevraagde bedrag, {{ amount }}."
       },
+      "conditionCheck": {
+        "met": "Voldaan",
+        "notMet": "Niet voldaan"
+      },
       "validation": {
-        "eligibleRequired": "Geef aan of de aanvraag in aanmerking komt.",
+        "conditionCheckRequired": "Geef aan of de aanvraag aan deze voorwaarde voldoet.",
         "recommendationRequired": "Kies een advies.",
         "proposedAmountRequired": "Vul het voorgestelde bedrag in."
       },
@@ -427,6 +453,7 @@
       "schemaViolation": "Deze waarde is niet geldig.",
       "invalidInput": "Deze waarde is niet geldig.",
       "referencedResourceNotFound": "Dit bestaat niet meer. Laad de pagina opnieuw en probeer het opnieuw.",
+      "conditionChecksIncomplete": "Geef voor elke voorwaarde aan of de aanvraag eraan voldoet. Laad de pagina opnieuw als er een voorwaarde ontbreekt.",
       "assessmentCommentRequired": "Schrijf een toelichting bij de beoordeling.",
       "assessmentCommentTooLong": "De toelichting mag hoogstens 4.000 tekens lang zijn.",
       "approvalRecommendationRequiresEligibility": "Alleen een aanvraag die in aanmerking komt, kan een gunstig advies krijgen.",
@@ -444,8 +471,12 @@
       "applicationNotAssessed": "Deze aanvraag wacht niet meer op een beslissing. Laad de pagina opnieuw om haar status te zien.",
       "fundingCallReferenceInvalid": "Een referentie bestaat uit hoofdletters en cijfers in groepen, verbonden door één koppelteken, en telt hoogstens 30 tekens, bijvoorbeeld GRN-2027.",
       "fundingCallReferenceTaken": "Een andere projectoproep heeft al deze referentie. Kies een andere.",
-      "translationMissing": "Vul de titel in het Nederlands en in het Frans in.",
+      "translationMissing": "Vul elke tekst in het Nederlands en in het Frans in.",
       "fundingCallTitleTooLong": "Een titel kan in elke taal hoogstens 200 tekens lang zijn.",
+      "fundingCallPurposeTooLong": "Een doel kan in elke taal hoogstens 2.000 tekens lang zijn.",
+      "eligibilityConditionRequired": "Vul minstens één voorwaarde in.",
+      "eligibilityConditionTooLong": "Een voorwaarde kan in elke taal hoogstens 500 tekens lang zijn.",
+      "tooManyEligibilityConditions": "Een projectoproep kan hoogstens tien voorwaarden hebben.",
       "submissionPeriodClosesBeforeOpening": "De uiterste indiendatum kan niet vóór de eerste dag liggen.",
       "fundingCallAlreadyClosed": "De uiterste indiendatum is al voorbij.",
       "totalBudgetNotPositive": "Het totaalbudget moet meer dan nul zijn.",

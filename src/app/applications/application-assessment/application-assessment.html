@@ -21,27 +21,66 @@
         <span class="whitespace-pre-line font-normal">{{ assessed.comment }}</span>
       </div>
     </dl>
+    @if (checkedConditions().length > 0) {
+      <h3 class="mt-6 text-sm text-muted-color">
+        {{ t('applications.assessment.fields.conditions') }}
+      </h3>
+      <ul class="mt-2 flex flex-col gap-2">
+        @for (condition of checkedConditions(); track condition.id) {
+          <li class="flex items-start gap-3">
+            @if (condition.met) {
+              <svg data-p-icon="check" [size]="14" class="mt-1 shrink-0 text-primary"></svg>
+            } @else {
+              <svg data-p-icon="times" [size]="14" class="mt-1 shrink-0 text-muted-color"></svg>
+            }
+            <span class="min-w-0 flex-1" [attr.lang]="localizedTextLang()">{{
+              condition.text | localized
+            }}</span>
+            <span class="font-semibold">{{
+              t(
+                condition.met
+                  ? 'applications.assessment.conditionCheck.met'
+                  : 'applications.assessment.conditionCheck.notMet'
+              )
+            }}</span>
+          </li>
+        }
+      </ul>
+    }
   } @else if (resource.error(); as error) {
     <app-load-error [error]="error" />
   } @else if (canAssess()) {
     <form [formRoot]="assessmentForm" class="flex max-w-2xl flex-col gap-6">
-      <fieldset aria-describedby="eligible-errors">
-        <legend class="mb-2 text-sm font-semibold text-surface-900">
-          {{ t('applications.assessment.fields.eligible') }}
+      <fieldset>
+        <legend class="mb-3 text-sm font-semibold text-surface-900">
+          {{ t('applications.assessment.fields.conditions') }}
         </legend>
-        <div class="flex flex-wrap gap-3">
-          @for (answer of answers; track answer.value) {
-            <label app-choice [for]="'eligible-' + answer.value">
-              <p-radiobutton
-                [inputId]="'eligible-' + answer.value"
-                [value]="answer.value"
-                [formField]="assessmentForm.eligible"
+        <div class="flex flex-col gap-5">
+          @for (condition of conditions(); track condition.id; let position = $index) {
+            @let met = assessmentForm.conditionChecks[position].met;
+            <fieldset [attr.aria-describedby]="'condition-' + position + '-errors'">
+              <legend class="mb-2 text-sm" [attr.lang]="localizedTextLang()">
+                {{ condition.text | localized }}
+              </legend>
+              <div class="flex flex-wrap gap-3">
+                @for (answer of answers; track answer.value) {
+                  <label app-choice [for]="'condition-' + position + '-' + answer.value">
+                    <p-radiobutton
+                      [inputId]="'condition-' + position + '-' + answer.value"
+                      [value]="answer.value"
+                      [formField]="met"
+                    />
+                    {{ t(answer.key) }}
+                  </label>
+                }
+              </div>
+              <app-field-errors
+                [id]="'condition-' + position + '-errors'"
+                [errors]="met().errors()"
               />
-              {{ t(answer.key) }}
-            </label>
+            </fieldset>
           }
         </div>
-        <app-field-errors id="eligible-errors" [errors]="assessmentForm.eligible().errors()" />
       </fieldset>
 
       <fieldset aria-describedby="recommendation-errors">
