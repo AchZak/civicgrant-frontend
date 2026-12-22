@@ -1,13 +1,13 @@
 import { Component, computed, input } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { Tag } from 'primeng/tag';
+import { StatusTag } from '../../shared/status-tag/status-tag';
 import { ApplicationStatus } from '../applications-api';
 import { applicationStatusKey, applicationStatusSeverity } from '../application-status';
 
 @Component({
-  imports: [TranslocoDirective, Tag],
+  imports: [TranslocoDirective, StatusTag],
   selector: 'app-application-status-tag',
-  template: '<p-tag *transloco="let t" [value]="t(labelKey())" [severity]="severity()" />',
+  template: '<app-status-tag *transloco="let t" [label]="t(labelKey())" [severity]="severity()" />',
 })
 export class ApplicationStatusTag {
   readonly status = input.required<ApplicationStatus>();

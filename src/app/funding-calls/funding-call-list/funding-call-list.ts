@@ -1,11 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { Plus } from '@primeicons/angular/plus';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
-import { Card } from 'primeng/card';
 import { CurrentUser } from '../../auth/current-user';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
+import { Panel } from '../../shared/panel/panel';
 import { FundingCallCards } from '../funding-call-cards/funding-call-cards';
 import { FundingCallTable } from '../funding-call-table/funding-call-table';
 import { FundingCallStatus } from '../funding-calls-api';
@@ -32,16 +33,17 @@ const managerTexts = {
 };
 
 // Applicants see the calls they can apply to; staff and programme managers follow every call,
-// the programme manager as cards with each call's budget.
+// staff in tables since they come to look a call up.
 @Component({
   imports: [
     RouterLink,
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,
-    Card,
+    Plus,
     PageBody,
     PageHeader,
+    Panel,
     FundingCallCards,
     FundingCallTable,
   ],

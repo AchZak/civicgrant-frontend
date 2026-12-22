@@ -1,32 +1,32 @@
 <ng-container *transloco="let t">
   @if (calls.error(); as error) {
-    <app-load-error [error]="error" />
+    <div class="p-5"><app-load-error [error]="error" /></div>
   } @else {
-    <p-table [value]="items()" [loading]="calls.isLoading()" dataKey="id">
+    <p-table [value]="items()" [loading]="calls.isLoading()" rowHover dataKey="id">
       <ng-template #header>
-        <tr>
-          <th scope="col" class="w-1/4">{{ t('fundingCalls.fields.title') }}</th>
-          <th scope="col" class="w-1/4">
+        <tr class="text-sm">
+          <th scope="col" class="sm:w-2/5">{{ t('fundingCalls.fields.title') }}</th>
+          <th scope="col" class="sm:w-1/5">
             {{ upcoming() ? t('fundingCalls.fields.opensAt') : t('fundingCalls.fields.lastDay') }}
           </th>
-          <th scope="col" class="w-1/4 text-right">
+          <th scope="col" class="hidden w-1/5 text-right sm:table-cell">
             {{ t('fundingCalls.fields.maxAmountPerApplication') }}
           </th>
-          <th scope="col" class="w-1/4 text-right">
+          <th scope="col" class="hidden w-1/5 text-right sm:table-cell">
             {{ t('fundingCalls.fields.remainingBudget') }}
           </th>
         </tr>
       </ng-template>
       <ng-template #body let-call>
-        <tr>
+        <tr class="relative last:*:border-b-0">
           <td>
             <a
               [routerLink]="call.id"
               [attr.lang]="localizedTextLang()"
-              class="font-semibold text-primary hover:underline"
+              class="font-semibold text-primary after:absolute after:inset-0 hover:underline"
               >{{ call.title | localized }}</a
             >
-            <div class="text-sm text-muted-color">{{ call.reference }}</div>
+            <p class="mt-0.5 text-muted-color">{{ call.reference }}</p>
           </td>
           <td>
             @if (upcoming()) {
@@ -35,13 +35,17 @@
               {{ call.closesAt | lastDay | brusselsDate: 'date' }}
             }
           </td>
-          <td class="text-right">{{ call.maxAmountPerApplication | money }}</td>
-          <td class="text-right">{{ call.remainingBudget | money }}</td>
+          <td class="hidden text-right tabular-nums sm:table-cell">
+            {{ call.maxAmountPerApplication | money }}
+          </td>
+          <td class="hidden text-right font-medium tabular-nums sm:table-cell">
+            {{ call.remainingBudget | money }}
+          </td>
         </tr>
       </ng-template>
       <ng-template #emptymessage>
-        <tr>
-          <td colspan="4">{{ t(emptyKey()) }}</td>
+        <tr class="*:border-b-0">
+          <td colspan="4" class="text-muted-color">{{ t(emptyKey()) }}</td>
         </tr>
       </ng-template>
     </p-table>

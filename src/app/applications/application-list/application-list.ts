@@ -2,8 +2,8 @@ import { Component, computed, inject, input, linkedSignal } from '@angular/core'
 import { form, FormField } from '@angular/forms/signals';
 import { Params, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, translateSignal } from '@jsverse/transloco';
+import { Plus } from '@primeicons/angular/plus';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
-import { Card } from 'primeng/card';
 import { Select } from 'primeng/select';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { CurrentUser } from '../../auth/current-user';
@@ -16,6 +16,7 @@ import { LoadError } from '../../shared/load-error/load-error';
 import { MoneyPipe } from '../../shared/money-pipe';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
+import { Panel } from '../../shared/panel/panel';
 import { applicationStatusKey } from '../application-status';
 import { ApplicationStatusTag } from '../application-status-tag/application-status-tag';
 import { applicationPageResource, ApplicationsQuery, ApplicationStatus } from '../applications-api';
@@ -54,7 +55,7 @@ type StatusChoice = ApplicationStatus | typeof all;
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,
-    Card,
+    Plus,
     Select,
     TableModule,
     BrusselsDatePipe,
@@ -63,6 +64,7 @@ type StatusChoice = ApplicationStatus | typeof all;
     MoneyPipe,
     PageBody,
     PageHeader,
+    Panel,
     ApplicationStatusTag,
   ],
   selector: 'app-application-list',

@@ -1,0 +1,16 @@
+<section
+  class="overflow-clip rounded-lg border border-surface bg-surface-0 shadow-xs"
+  [attr.aria-labelledby]="headingId()"
+>
+  @if (heading(); as heading) {
+    <h2
+      [id]="headingId()"
+      class="border-b border-surface px-5 py-4 text-base font-semibold text-surface-900"
+    >
+      {{ heading }}
+    </h2>
+  }
+  <div [class.p-5]="!flush()">
+    <ng-content />
+  </div>
+</section>
