@@ -25,9 +25,9 @@ A decision maker about to approve a French application, under the assessor's ass
 
 ![A French application with its assessment, the decision form filled in with the proposed amount and a motivation, and its history up to the assessment](docs/screenshots/decision.png)
 
-An approved application on an applicant's phone, in Dutch: the status first, and further down the history from creation to the e-mail about the decision:
+An approved application on an applicant's phone, in Dutch: the status and the four stages first, and further down the history from creation to the e-mail about the decision:
 
-<img src="docs/screenshots/application-approved-phone.png" width="600" alt="Two phone screens in Dutch: the top of an approved application with its status, and its history of six steps ending with the decision e-mail">
+<img src="docs/screenshots/application-approved-phone.png" width="600" alt="Two phone screens in Dutch: the top of an approved application with its status, its four stages and its amounts, and its history of six steps ending with the decision e-mail">
 
 A programme manager launching a funding call, in English, with the backend's refusal of a reference that's already taken shown on the field it belongs to:
 
@@ -48,7 +48,7 @@ The screenshots and the walkthrough come from the app running against a mocked A
 
 ## How it's built
 
-Angular 22 with standalone components, signals and no zone.js. PrimeNG provides every widget and the look, through one theme preset; Tailwind is only used for layout.
+Angular 22 with standalone components, signals and no zone.js. PrimeNG provides the widgets, with the colours and shapes set in one theme preset. Everything around them is Tailwind in the templates, with the colours taken from that same preset, and the only stylesheet holds imports and the font's name. Panels, status tags, page headers and empty states are small components, so a page reads as its content rather than as a list of classes. The font and the icons are served with the app, never from a CDN.
 
 The API contract in the backend repository is the single source of truth. `npm run api:types` generates the TypeScript types from a tagged version of it, read from GitHub, so the app never declares an API shape by hand and always says which contract it was built against. The generated file is committed, CI fails when it doesn't match that tag, and Renovate opens a pull request when the backend tags a new contract. `npm run api:types:local` reads the backend checked out next to this repository instead, for a change that touches both. Pages read through `httpResource`, and each feature has one file that knows its URLs. Writes go through a small service per feature and return promises, so components never subscribe to anything.
 
@@ -74,7 +74,7 @@ The site sends a Content Security Policy: scripts only come from the site itself
 
 ### Tests
 
-The backend tests every business rule and access rule, so the frontend keeps its tests few. Unit tests cover what the compiler can't check: reading an error from the API, parsing enterprise numbers, turning a chosen day into Brussels time, and keeping the translation files in line. Playwright covers the journeys a user takes, in Dutch, with the API mocked and a fake signed-in user swapped in by a build configuration, so the production code has no test switch.
+The backend tests every business rule and access rule, so the frontend keeps its tests few. Unit tests cover what the compiler can't check: reading an error from the API, parsing enterprise numbers, turning a chosen day into Brussels time and counting the days left until a deadline, and keeping the translation files in line. Playwright covers the journeys a user takes, in Dutch, with the API mocked and a fake signed-in user swapped in by a build configuration, so the production code has no test switch.
 
 ### Where to look first
 
