@@ -2,6 +2,7 @@ import { Component, computed, inject, input, linkedSignal, signal } from '@angul
 import { form, FormRoot } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { Refresh } from '@primeicons/angular/refresh';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Message } from 'primeng/message';
 import { Skeleton } from 'primeng/skeleton';
@@ -12,6 +13,7 @@ import { acceptsApplications } from '../../funding-calls/submission-period';
 import { CurrentLanguage } from '../../language/current-language';
 import { organisationResource } from '../../organisations/organisations-api';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
+import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { Detail } from '../../shared/detail/detail';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { LoadError } from '../../shared/load-error/load-error';
@@ -54,11 +56,13 @@ const assessedStatuses: readonly ApplicationStatus[] = ['ASSESSED', 'APPROVED', 
     FormRoot,
     RouterLink,
     TranslocoDirective,
+    Refresh,
     ButtonDirective,
     ButtonLabel,
     Message,
     Skeleton,
     BrusselsDatePipe,
+    BusyIcon,
     Detail,
     FormErrors,
     LoadError,

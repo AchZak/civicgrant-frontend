@@ -20,8 +20,16 @@
         </button>
       }
       @if (user.isStaff()) {
-        <a pButton routerLink="/applications" [queryParams]="{ fundingCallId: fundingCall.id }">
-          <span pButtonLabel>{{ t('fundingCalls.detail.actions.applications') }}</span>
+        <a
+          pButton
+          outlined
+          routerLink="/applications"
+          [queryParams]="{ fundingCallId: fundingCall.id }"
+        >
+          <span pButtonLabel>{{ t('fundingCalls.detail.actions.applications') }}</span><svg
+            data-p-icon="arrow-right"
+            [size]="14"
+          ></svg>
         </a>
       }
       <div slot="below" class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">

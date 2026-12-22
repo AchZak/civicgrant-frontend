@@ -1,6 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { ArrowRight } from '@primeicons/angular/arrow-right';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Message } from 'primeng/message';
 import { CurrentUser } from '../../auth/current-user';
@@ -31,6 +32,7 @@ const steps = [
   imports: [
     RouterLink,
     TranslocoDirective,
+    ArrowRight,
     ButtonDirective,
     ButtonLabel,
     Message,

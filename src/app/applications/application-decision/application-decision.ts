@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { Refresh } from '@primeicons/angular/refresh';
 import { ConfirmationService } from 'primeng/api';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { ConfirmDialog } from 'primeng/confirmdialog';
@@ -13,6 +14,7 @@ import { CurrentUser } from '../../auth/current-user';
 import { CurrentLanguage } from '../../language/current-language';
 import { translatedOptions } from '../../language/translated-options';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
+import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { Choice } from '../../shared/choice/choice';
 import { Detail } from '../../shared/detail/detail';
 import { FieldErrors } from '../../shared/field-errors/field-errors';
@@ -39,6 +41,7 @@ import { rejectionGroundKey, rejectionGrounds } from '../rejection-ground';
     FormField,
     FormRoot,
     TranslocoDirective,
+    Refresh,
     ButtonDirective,
     ButtonLabel,
     ConfirmDialog,
@@ -47,6 +50,7 @@ import { rejectionGroundKey, rejectionGrounds } from '../rejection-ground';
     Select,
     Textarea,
     BrusselsDatePipe,
+    BusyIcon,
     Choice,
     Detail,
     FieldErrors,
@@ -83,6 +87,7 @@ export class ApplicationDecision {
     () => this.user.isDecisionMaker() && this.application().status === 'ASSESSED',
   );
   protected readonly conflict = signal(false);
+  protected readonly recording = signal(false);
 
   protected readonly decisionForm = form(
     linkedSignal(() => emptyDecision(this.proposedAmount())),
@@ -95,6 +100,7 @@ export class ApplicationDecision {
             return undefined;
           }
           this.conflict.set(false);
+          this.recording.set(true);
           try {
             await this.api.decide(this.application().id, request);
             this.changed.emit();
@@ -102,6 +108,8 @@ export class ApplicationDecision {
           } catch (error) {
             this.conflict.set(problemFrom(error).status === 409);
             return serverErrors(error, decisionFields(fields), decisionFieldOfCode);
+          } finally {
+            this.recording.set(false);
           }
         },
       },

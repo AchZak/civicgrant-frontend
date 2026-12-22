@@ -31,6 +31,11 @@
             [formField]="lookupForm.enterpriseNumber"
           />
           <button pButton type="submit" outlined [disabled]="lookupForm().submitting()">
+            @if (lookupForm().submitting()) {
+              <app-busy-icon />
+            } @else {
+              <svg data-p-icon="search" [size]="14"></svg>
+            }
             <span pButtonLabel>{{ t('organisations.picker.actions.lookUp') }}</span>
           </button>
         </div>
@@ -75,6 +80,9 @@
         <app-form-errors [errors]="registerForm().errors()" />
         <div>
           <button pButton type="submit" [disabled]="registerForm().submitting()">
+            @if (registerForm().submitting()) {
+              <app-busy-icon />
+            }
             <span pButtonLabel>{{ t('organisations.picker.actions.register') }}</span>
           </button>
         </div>

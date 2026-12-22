@@ -67,7 +67,8 @@
                 @if (concurrentUpdate()) {
                   <div>
                     <button pButton type="button" outlined (click)="reload()">
-                      <span pButtonLabel>{{ t('applications.detail.actions.reload') }}</span>
+                      <svg data-p-icon="refresh" [size]="14"></svg
+                      ><span pButtonLabel>{{ t('applications.detail.actions.reload') }}</span>
                     </button>
                   </div>
                 }
@@ -78,6 +79,9 @@
                     type="submit"
                     [disabled]="proposalForm().submitting() || !proposalForm().dirty()"
                   >
+                    @if (proposalForm().submitting()) {
+                      <app-busy-icon />
+                    }
                     <span pButtonLabel>{{ t('applications.detail.actions.save') }}</span>
                   </button>
                   <span role="status" class="text-sm text-muted-color">

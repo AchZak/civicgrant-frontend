@@ -10,6 +10,11 @@
     [attr.aria-describedby]="obstacleKey() === undefined ? null : 'submit-obstacle'"
     (click)="confirmSubmission()"
   >
+    @if (submitting()) {
+      <app-busy-icon />
+    } @else {
+      <svg data-p-icon="send" [size]="14"></svg>
+    }
     <span pButtonLabel>{{ t('applications.submission.actions.submit') }}</span>
   </button>
   @if (problemKey(); as key) {

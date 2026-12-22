@@ -26,6 +26,9 @@
                 <app-form-errors [errors]="draftForm().errors()" />
                 <div class="flex flex-wrap items-center gap-4">
                   <button pButton type="submit" [disabled]="draftForm().submitting()">
+                    @if (draftForm().submitting()) {
+                      <app-busy-icon />
+                    }
                     <span pButtonLabel>{{ t('applications.new.actions.saveDraft') }}</span>
                   </button>
                   <span class="text-sm text-muted-color sm:flex-1">{{

@@ -1,5 +1,5 @@
 <ng-container *transloco="let t">
-  <p-timeline [value]="entries()" [pt]="passThrough">
+  <p-timeline class="-mb-5 block" [value]="entries()" [pt]="passThrough">
     <ng-template #marker let-entry>
       <span class="flex size-8 items-center justify-center rounded-full bg-primary-50 text-primary">
         @switch (entry.step) {

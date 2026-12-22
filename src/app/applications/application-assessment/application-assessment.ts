@@ -2,6 +2,7 @@ import { HttpResourceRef } from '@angular/common/http';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { Refresh } from '@primeicons/angular/refresh';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { InputNumber } from 'primeng/inputnumber';
 import { RadioButton } from 'primeng/radiobutton';
@@ -10,6 +11,7 @@ import { problemFrom } from '../../api/http-problem';
 import { CurrentUser } from '../../auth/current-user';
 import { CurrentLanguage } from '../../language/current-language';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
+import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { Choice } from '../../shared/choice/choice';
 import { Detail } from '../../shared/detail/detail';
 import { FieldErrors } from '../../shared/field-errors/field-errors';
@@ -40,12 +42,14 @@ const answers = [
     FormField,
     FormRoot,
     TranslocoDirective,
+    Refresh,
     ButtonDirective,
     ButtonLabel,
     InputNumber,
     RadioButton,
     Textarea,
     BrusselsDatePipe,
+    BusyIcon,
     Choice,
     Detail,
     FieldErrors,

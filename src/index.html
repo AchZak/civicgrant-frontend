@@ -12,7 +12,11 @@
     <app-root>
       <div class="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center">
         <img src="favicon.svg" alt="" width="56" height="56" />
-        <p id="app-loading" role="status" class="max-w-sm text-muted-color"></p>
+        <span
+          id="app-spinner"
+          class="size-6 animate-spin rounded-full border-2 border-current border-t-transparent opacity-70"
+        ></span>
+        <p id="app-loading" role="status" class="max-w-sm opacity-70"></p>
       </div>
     </app-root>
   </body>

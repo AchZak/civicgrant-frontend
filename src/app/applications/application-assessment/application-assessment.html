@@ -110,12 +110,16 @@
       @if (conflict()) {
         <div>
           <button pButton type="button" outlined (click)="reload()">
-            <span pButtonLabel>{{ t('applications.detail.actions.reload') }}</span>
+            <svg data-p-icon="refresh" [size]="14"></svg
+            ><span pButtonLabel>{{ t('applications.detail.actions.reload') }}</span>
           </button>
         </div>
       }
       <div>
         <button pButton type="submit" [disabled]="assessmentForm().submitting()">
+          @if (assessmentForm().submitting()) {
+            <app-busy-icon />
+          }
           <span pButtonLabel>{{ t('applications.assessment.actions.record') }}</span>
         </button>
       </div>

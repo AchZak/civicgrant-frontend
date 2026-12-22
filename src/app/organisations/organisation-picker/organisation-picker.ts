@@ -1,12 +1,14 @@
 import { Component, inject, model, signal } from '@angular/core';
 import { form, FormField, FormRoot, maxLength, required } from '@angular/forms/signals';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { Search } from '@primeicons/angular/search';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
 import { Message } from 'primeng/message';
 import { Select } from 'primeng/select';
 import { codeKey } from '../../api/problem-messages';
 import { translatedOptions } from '../../language/translated-options';
+import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
 import { onceTouched, serverErrors } from '../../shared/server-errors';
@@ -24,11 +26,13 @@ const enterpriseNumberCodes = {
     FormField,
     FormRoot,
     TranslocoDirective,
+    Search,
     ButtonDirective,
     ButtonLabel,
     InputText,
     Message,
     Select,
+    BusyIcon,
     FormErrors,
     FormRow,
   ],

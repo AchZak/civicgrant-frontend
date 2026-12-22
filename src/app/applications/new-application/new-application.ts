@@ -12,6 +12,7 @@ import { Organisation } from '../../organisations/organisations-api';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
 import { Detail } from '../../shared/detail/detail';
 import { EmptyState } from '../../shared/empty-state/empty-state';
+import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { LoadError } from '../../shared/load-error/load-error';
 import { LocalizedPipe } from '../../shared/localized-pipe';
@@ -43,6 +44,7 @@ import { ProposalForm } from '../proposal-form/proposal-form';
     BrusselsDatePipe,
     Detail,
     EmptyState,
+    BusyIcon,
     FormErrors,
     LoadError,
     LocalizedPipe,

@@ -140,6 +140,9 @@
         <app-form-errors [errors]="openingForm().errors()" />
         <div>
           <button pButton type="submit" [disabled]="openingForm().submitting()">
+            @if (openingForm().submitting()) {
+              <app-busy-icon />
+            }
             <span pButtonLabel>{{ t('fundingCalls.new.actions.open') }}</span>
           </button>
         </div>
