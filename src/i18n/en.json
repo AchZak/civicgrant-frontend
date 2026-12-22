@@ -141,6 +141,7 @@
       "actions": {
         "apply": "Start an application",
         "applications": "Applications to this call",
+        "edit": "Edit the funding call",
         "backToList": "Back to the funding calls"
       },
       "ariaLabels": {
@@ -161,9 +162,18 @@
     "new": {
       "title": "Launch a funding call",
       "heading": "Launch a funding call",
-      "intro": "The call accepts applications from its first to its last day, Brussels time. Once it's launched, it can't be changed.",
+      "intro": "The call accepts applications from its first to its last day, Brussels time. You can still edit it until its first day.",
       "actions": {
         "open": "Launch the funding call"
+      }
+    },
+    "edit": {
+      "title": "Edit the funding call",
+      "heading": "Edit the funding call",
+      "intro": "You can edit {{ reference }} until its first day. Only the reference stays as it is.",
+      "actions": {
+        "save": "Save changes",
+        "backToCall": "Back to the funding call"
       }
     }
   },
@@ -479,6 +489,7 @@
       "tooManyEligibilityConditions": "A funding call can have at most ten conditions.",
       "submissionPeriodClosesBeforeOpening": "The application deadline can't come before the first day.",
       "fundingCallAlreadyClosed": "The application deadline has already passed.",
+      "fundingCallAlreadyOpen": "This funding call is already open for applications, so it can no longer be edited.",
       "totalBudgetNotPositive": "The total budget must be more than zero.",
       "capPerApplicationNotPositive": "The maximum amount per application must be more than zero.",
       "capPerApplicationExceedsBudget": "The maximum amount per application can't be more than the total budget."

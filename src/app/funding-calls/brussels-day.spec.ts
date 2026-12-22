@@ -1,4 +1,23 @@
-import { brusselsDaysUntil, endOfBrusselsDay, startOfBrusselsDay } from './brussels-day';
+import {
+  brusselsDayOf,
+  brusselsDaysUntil,
+  endOfBrusselsDay,
+  startOfBrusselsDay,
+} from './brussels-day';
+
+describe('brusselsDayOf', () => {
+  it.each([
+    ['midnight in winter', '2026-12-01T23:00:00Z', new Date(2026, 11, 2)],
+    ['midnight in summer', '2026-07-14T22:00:00Z', new Date(2026, 6, 15)],
+    ['the last moment of a summer day', '2026-07-15T21:59:59.999Z', new Date(2026, 6, 15)],
+  ])('gives the calendar day in Brussels at %s', (_, instant, expected) => {
+    // when
+    const day = brusselsDayOf(instant);
+
+    // then
+    expect(day).toEqual(expected);
+  });
+});
 
 describe('brusselsDaysUntil', () => {
   it.each([

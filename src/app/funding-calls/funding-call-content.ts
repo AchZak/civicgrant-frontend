@@ -10,12 +10,13 @@ import {
 } from '@angular/forms/signals';
 import { codeKey } from '../api/problem-messages';
 import { onceTouched } from '../shared/server-errors';
-import { endOfBrusselsDay, startOfBrusselsDay } from './brussels-day';
+import { brusselsDayOf, endOfBrusselsDay, startOfBrusselsDay } from './brussels-day';
 import {
   CorrectFundingCallRequest,
   FundingCall,
   OpenFundingCallRequest,
 } from './funding-calls-api';
+import { lastMomentOf } from './last-day-pipe';
 
 type LocalizedText = FundingCall['title'];
 
@@ -49,6 +50,18 @@ export function emptyFundingCallContent(): FundingCallContentModel {
     lastDay: null,
     totalBudget: null,
     maxAmountPerApplication: null,
+  };
+}
+
+export function fundingCallContentOf(call: FundingCall): FundingCallContentModel {
+  return {
+    title: call.title,
+    purpose: call.purpose,
+    conditions: call.conditions.map((condition) => condition.text),
+    firstDay: brusselsDayOf(call.opensAt),
+    lastDay: brusselsDayOf(lastMomentOf(call.closesAt)),
+    totalBudget: call.totalBudget,
+    maxAmountPerApplication: call.maxAmountPerApplication,
   };
 }
 

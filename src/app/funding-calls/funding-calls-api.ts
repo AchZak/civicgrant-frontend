@@ -33,4 +33,10 @@ export class FundingCallsApi {
   open(request: OpenFundingCallRequest): Promise<FundingCall> {
     return firstValueFrom(this.http.post<FundingCall>(fundingCallsUrl, request));
   }
+
+  correct(fundingCallId: string, request: CorrectFundingCallRequest): Promise<FundingCall> {
+    return firstValueFrom(
+      this.http.put<FundingCall>(`${fundingCallsUrl}/${fundingCallId}`, request),
+    );
+  }
 }

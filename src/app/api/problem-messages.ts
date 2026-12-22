@@ -58,6 +58,7 @@ const translatedCodes: ReadonlySet<string> = new Set([
   'tooManyEligibilityConditions',
   'submissionPeriodClosesBeforeOpening',
   'fundingCallAlreadyClosed',
+  'fundingCallAlreadyOpen',
   'totalBudgetNotPositive',
   'capPerApplicationNotPositive',
   'capPerApplicationExceedsBudget',

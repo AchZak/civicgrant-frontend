@@ -1,0 +1,35 @@
+<ng-container *transloco="let t">
+  @if (call.hasValue()) {
+    <app-page-header
+      [backLink]="'/funding-calls/' + fundingCallId()"
+      [backLabel]="t('fundingCalls.edit.actions.backToCall')"
+      [heading]="t('fundingCalls.edit.heading')"
+      [intro]="t('fundingCalls.edit.intro', { reference: call.value().reference })"
+    />
+    <app-page-body>
+      @if (editable()) {
+        <app-panel class="max-w-3xl">
+          <form [formRoot]="contentForm" class="flex flex-col gap-6">
+            <app-funding-call-form [fields]="contentForm" />
+
+            <app-form-errors [errors]="contentForm().errors()" />
+            <div>
+              <button pButton type="submit" [disabled]="contentForm().submitting()">
+                @if (contentForm().submitting()) {
+                  <app-busy-icon />
+                }
+                <span pButtonLabel>{{ t('fundingCalls.edit.actions.save') }}</span>
+              </button>
+            </div>
+          </form>
+        </app-panel>
+      } @else {
+        <p-message severity="info">{{ t('problems.code.fundingCallAlreadyOpen') }}</p-message>
+      }
+    </app-page-body>
+  } @else if (call.error(); as error) {
+    <app-page-body><app-load-error [error]="error" /></app-page-body>
+  } @else {
+    <app-page-skeleton />
+  }
+</ng-container>

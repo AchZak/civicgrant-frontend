@@ -141,6 +141,7 @@
       "actions": {
         "apply": "Aanvraag starten",
         "applications": "Aanvragen voor deze oproep",
+        "edit": "Projectoproep wijzigen",
         "backToList": "Terug naar de projectoproepen"
       },
       "ariaLabels": {
@@ -161,9 +162,18 @@
     "new": {
       "title": "Projectoproep lanceren",
       "heading": "Projectoproep lanceren",
-      "intro": "De oproep aanvaardt aanvragen van de eerste tot de laatste dag, Brusselse tijd. Eens ze gelanceerd is, kan ze niet meer gewijzigd worden.",
+      "intro": "De oproep aanvaardt aanvragen van de eerste tot de laatste dag, Brusselse tijd. Tot de eerste dag kunt u ze nog wijzigen.",
       "actions": {
         "open": "Projectoproep lanceren"
+      }
+    },
+    "edit": {
+      "title": "Projectoproep wijzigen",
+      "heading": "Projectoproep wijzigen",
+      "intro": "U kunt {{ reference }} wijzigen tot de eerste dag. Alleen de referentie blijft zoals ze is.",
+      "actions": {
+        "save": "Wijzigingen opslaan",
+        "backToCall": "Terug naar de projectoproep"
       }
     }
   },
@@ -479,6 +489,7 @@
       "tooManyEligibilityConditions": "Een projectoproep kan hoogstens tien voorwaarden hebben.",
       "submissionPeriodClosesBeforeOpening": "De uiterste indiendatum kan niet vóór de eerste dag liggen.",
       "fundingCallAlreadyClosed": "De uiterste indiendatum is al voorbij.",
+      "fundingCallAlreadyOpen": "Deze projectoproep is al open voor aanvragen en kan dus niet meer gewijzigd worden.",
       "totalBudgetNotPositive": "Het totaalbudget moet meer dan nul zijn.",
       "capPerApplicationNotPositive": "Het maximumbedrag per aanvraag moet meer dan nul zijn.",
       "capPerApplicationExceedsBudget": "Het maximumbedrag per aanvraag kan niet hoger zijn dan het totaalbudget."

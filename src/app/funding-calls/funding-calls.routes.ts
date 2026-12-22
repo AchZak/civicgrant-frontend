@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
 import { CurrentUser } from '../auth/current-user';
 import { requireAnyRole } from '../auth/role-guard';
+import { EditFundingCall } from './edit-funding-call/edit-funding-call';
 import { FundingCallDetail } from './funding-call-detail/funding-call-detail';
 import { FundingCallList } from './funding-call-list/funding-call-list';
 import { NewFundingCall } from './new-funding-call/new-funding-call';
@@ -25,5 +26,11 @@ export const fundingCallsRoutes: Routes = [
     path: ':fundingCallId',
     title: 'fundingCalls.detail.title',
     component: FundingCallDetail,
+  },
+  {
+    path: ':fundingCallId/edit',
+    title: 'fundingCalls.edit.title',
+    canActivate: [requireAnyRole('PROGRAMME_MANAGER')],
+    component: EditFundingCall,
   },
 ];

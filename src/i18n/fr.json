@@ -141,6 +141,7 @@
       "actions": {
         "apply": "Commencer une demande",
         "applications": "Demandes pour cet appel",
+        "edit": "Modifier l'appel à projets",
         "backToList": "Retour aux appels à projets"
       },
       "ariaLabels": {
@@ -161,9 +162,18 @@
     "new": {
       "title": "Lancer un appel à projets",
       "heading": "Lancer un appel à projets",
-      "intro": "L'appel accepte des demandes du premier au dernier jour, heure de Bruxelles. Une fois lancé, il ne peut plus être modifié.",
+      "intro": "L'appel accepte des demandes du premier au dernier jour, heure de Bruxelles. Vous pouvez encore le modifier jusqu'à son premier jour.",
       "actions": {
         "open": "Lancer l'appel à projets"
+      }
+    },
+    "edit": {
+      "title": "Modifier l'appel à projets",
+      "heading": "Modifier l'appel à projets",
+      "intro": "Vous pouvez modifier {{ reference }} jusqu'à son premier jour. Seule la référence reste inchangée.",
+      "actions": {
+        "save": "Enregistrer les modifications",
+        "backToCall": "Retour à l'appel à projets"
       }
     }
   },
@@ -479,6 +489,7 @@
       "tooManyEligibilityConditions": "Un appel à projets peut avoir au maximum dix conditions.",
       "submissionPeriodClosesBeforeOpening": "La date limite d'introduction ne peut pas précéder le premier jour.",
       "fundingCallAlreadyClosed": "La date limite d'introduction est déjà passée.",
+      "fundingCallAlreadyOpen": "Cet appel à projets est déjà ouvert aux demandes : il ne peut plus être modifié.",
       "totalBudgetNotPositive": "Le budget total doit être supérieur à zéro.",
       "capPerApplicationNotPositive": "Le montant maximal par demande doit être supérieur à zéro.",
       "capPerApplicationExceedsBudget": "Le montant maximal par demande ne peut pas dépasser le budget total."
