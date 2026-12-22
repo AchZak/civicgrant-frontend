@@ -52,6 +52,8 @@ export function appConfig(
       provideAppInitializer(() => inject(CurrentUser).load()),
       providePrimeNG({
         license: config.primeUiLicenseKey,
+        // A panel clips what sticks out of it, so menus and calendars open on the body.
+        overlayAppendTo: 'body',
         theme: {
           preset: civicGrantPreset,
           options: {

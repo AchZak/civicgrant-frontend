@@ -97,15 +97,19 @@ test('an assessor asks for missing information and has to wait for the answer', 
   page,
 }) => {
   // given
+  await page.clock.setFixedTime('2026-11-25T09:00:00Z');
   await openAsAssessor(page, aSubmittedApplication());
 
   // when
   await page.getByLabel('Vraag', { exact: true }).fill('Waar zijn de statuten van de vzw?');
+  await page.getByRole('button', { name: 'Kies een datum' }).click();
+  await page.getByRole('gridcell', { name: 'woensdag, december 16, 2026' }).click();
   await page.getByRole('button', { name: 'Vraag versturen' }).click();
 
   // then
   await expect(page.getByText('Informatie gevraagd', { exact: true })).toBeVisible();
   await expect(page.getByText('Waar zijn de statuten van de vzw?')).toBeVisible();
+  await expect(page.getByText('16 december 2026', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Vraag versturen' })).toBeHidden();
   await expect(page.getByRole('button', { name: 'Beoordeling registreren' })).toBeHidden();
 });
