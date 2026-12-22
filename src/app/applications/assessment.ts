@@ -5,7 +5,9 @@ import {
   maxLength,
   ReadonlyFieldTree,
   required,
+  requiredError,
   schema,
+  validate,
 } from '@angular/forms/signals';
 import { codeKey } from '../api/problem-messages';
 import { onceTouched } from '../shared/server-errors';
@@ -50,10 +52,12 @@ export function assessmentRequestOf(model: AssessmentModel): AssessmentRequest |
 // The contract asks for a proposed amount only when the assessor recommends approval.
 export function assessmentSchema(requestedAmount: () => number) {
   return schema<AssessmentModel>((path) => {
-    required(path.eligible, {
-      when: onceTouched,
-      message: 'applications.assessment.validation.eligibleRequired',
-    });
+    // required() takes false for an empty answer, and "no" is an answer here.
+    validate(path.eligible, (context) =>
+      onceTouched(context) && context.value() === null
+        ? requiredError({ message: 'applications.assessment.validation.eligibleRequired' })
+        : undefined,
+    );
     required(path.recommendation, {
       when: onceTouched,
       message: 'applications.assessment.validation.recommendationRequired',
