@@ -31,7 +31,10 @@
         }
       </div>
     } @else {
-      <app-funding-call-cards status="OPEN" />
+      <section aria-labelledby="open-calls">
+        <h2 id="open-calls" class="sr-only">{{ t('fundingCalls.list.sections.open') }}</h2>
+        <app-funding-call-cards status="OPEN" />
+      </section>
     }
   </app-page-body>
 </ng-container>

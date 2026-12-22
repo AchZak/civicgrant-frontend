@@ -1,7 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { Card } from 'primeng/card';
 import { Skeleton } from 'primeng/skeleton';
 import { CurrentLanguage } from '../../language/current-language';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
@@ -9,8 +8,10 @@ import { Detail } from '../../shared/detail/detail';
 import { LoadError } from '../../shared/load-error/load-error';
 import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
+import { Panel } from '../../shared/panel/panel';
 import { FundingCallBudget } from '../funding-call-budget/funding-call-budget';
 import { emptyKeys } from '../funding-call-table/funding-call-table';
+import { FundingCallTimeLeft } from '../funding-call-time-left/funding-call-time-left';
 import { fundingCallsResource, FundingCallStatus } from '../funding-calls-api';
 import { LastDayPipe } from '../last-day-pipe';
 
@@ -18,15 +19,16 @@ import { LastDayPipe } from '../last-day-pipe';
   imports: [
     RouterLink,
     TranslocoDirective,
-    Card,
     Skeleton,
     BrusselsDatePipe,
     Detail,
     FundingCallBudget,
+    FundingCallTimeLeft,
     LastDayPipe,
     LoadError,
     LocalizedPipe,
     MoneyPipe,
+    Panel,
   ],
   selector: 'app-funding-call-cards',
   templateUrl: './funding-call-cards.html',

@@ -71,6 +71,15 @@
       "totalBudgetRequired": "Indiquez le budget total.",
       "maxAmountPerApplicationRequired": "Indiquez le montant maximal par demande."
     },
+    "status": {
+      "open": "Ouvert aux demandes",
+      "upcoming": "Pas encore ouvert",
+      "closed": "Clôturé"
+    },
+    "timeLeft": {
+      "opens": "Ouvre {{ when }}",
+      "closes": "Se clôture {{ when }}"
+    },
     "list": {
       "open": {
         "title": "Appels à projets ouverts",
@@ -101,11 +110,27 @@
       "title": "Appel à projets",
       "notOpen": "Cet appel à projets n'accepte pas de demandes pour le moment.",
       "sections": {
-        "budget": "Budget"
+        "budget": "Budget",
+        "steps": "Comment introduire une demande"
+      },
+      "steps": {
+        "draft": {
+          "heading": "Préparez votre demande",
+          "text": "Choisissez votre organisation et décrivez votre projet. Vous pouvez enregistrer un brouillon et le terminer plus tard."
+        },
+        "submission": {
+          "heading": "Joignez vos annexes et introduisez",
+          "text": "Joignez vos annexes au format PDF et introduisez la demande au plus tard à la date limite."
+        },
+        "decision": {
+          "heading": "Suivez la décision",
+          "text": "Vous suivez le statut en ligne et recevez un e-mail dès qu'une décision est prise."
+        }
       },
       "actions": {
         "apply": "Commencer une demande",
-        "applications": "Demandes pour cet appel"
+        "applications": "Demandes pour cet appel",
+        "backToList": "Retour aux appels à projets"
       },
       "ariaLabels": {
         "budgetMeter": "Budget déjà octroyé",

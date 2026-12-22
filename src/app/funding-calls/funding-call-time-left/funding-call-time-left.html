@@ -1,0 +1,6 @@
+@if (timeLeft(); as timeLeft) {
+  <p *transloco="let t" class="flex items-center gap-1.5 text-sm font-medium text-surface-700">
+    <svg data-p-icon="clock" [size]="14" class="text-primary"></svg>
+    {{ t(timeLeft.key, { when: timeLeft.when }) }}
+  </p>
+}

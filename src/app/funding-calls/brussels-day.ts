@@ -12,6 +12,15 @@ export function endOfBrusselsDay(day: Date): string {
   return brusselsMidnight(day.getFullYear(), day.getMonth(), day.getDate() + 1).toISOString();
 }
 
+// Counts calendar days in Brussels, not periods of 24 hours: a call closing tonight closes today.
+export function brusselsDaysUntil(instant: string, now = Date.now()): number {
+  return brusselsDayNumber(Date.parse(instant)) - brusselsDayNumber(now);
+}
+
+function brusselsDayNumber(instant: number): number {
+  return Math.floor((instant + offsetInMinutes(instant) * 60_000) / 86_400_000);
+}
+
 function brusselsMidnight(year: number, monthIndex: number, day: number): Date {
   const utcMidnight = Date.UTC(year, monthIndex, day);
   // The offset at UTC midnight can differ from the one at Brussels midnight, so look again.

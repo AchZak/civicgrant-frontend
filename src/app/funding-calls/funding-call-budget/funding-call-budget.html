@@ -12,7 +12,7 @@
     <!-- A meter's content is hidden from screen readers, so the amounts sit below it. -->
     <ng-template #label />
   </p-metergroup>
-  <dl class="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-3">
+  <dl class="mt-6 grid gap-x-6 gap-y-4 grid-cols-2 sm:grid-cols-3">
     <div app-detail [label]="t('fundingCalls.fields.committedBudget')">
       {{ call().committedBudget | money }}
     </div>

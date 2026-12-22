@@ -71,6 +71,15 @@
       "totalBudgetRequired": "Vul het totaalbudget in.",
       "maxAmountPerApplicationRequired": "Vul het maximumbedrag per aanvraag in."
     },
+    "status": {
+      "open": "Open voor aanvragen",
+      "upcoming": "Nog niet open",
+      "closed": "Afgesloten"
+    },
+    "timeLeft": {
+      "opens": "Opent {{ when }}",
+      "closes": "Sluit {{ when }}"
+    },
     "list": {
       "open": {
         "title": "Open projectoproepen",
@@ -101,11 +110,27 @@
       "title": "Projectoproep",
       "notOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
       "sections": {
-        "budget": "Budget"
+        "budget": "Budget",
+        "steps": "Zo dient u een aanvraag in"
+      },
+      "steps": {
+        "draft": {
+          "heading": "Bereid uw aanvraag voor",
+          "text": "Kies uw organisatie en beschrijf uw project. U kunt een concept opslaan en later verder afwerken."
+        },
+        "submission": {
+          "heading": "Voeg bijlagen toe en dien in",
+          "text": "Voeg uw bijlagen toe als pdf en dien de aanvraag in, ten laatste op de uiterste indiendatum."
+        },
+        "decision": {
+          "heading": "Volg de beslissing op",
+          "text": "U volgt de status online en krijgt een e-mail zodra er een beslissing is."
+        }
       },
       "actions": {
         "apply": "Aanvraag starten",
-        "applications": "Aanvragen voor deze oproep"
+        "applications": "Aanvragen voor deze oproep",
+        "backToList": "Terug naar de projectoproepen"
       },
       "ariaLabels": {
         "budgetMeter": "Reeds toegekend budget",

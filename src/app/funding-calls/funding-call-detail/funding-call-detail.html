@@ -2,6 +2,8 @@
   @if (call.hasValue()) {
     @let fundingCall = call.value();
     <app-page-header
+      backLink="/funding-calls"
+      [backLabel]="t('fundingCalls.detail.actions.backToList')"
       [heading]="fundingCall.title | localized"
       [headingLang]="localizedTextLang()"
       [intro]="fundingCall.reference"
@@ -21,38 +23,79 @@
         <a pButton routerLink="/applications" [queryParams]="{ fundingCallId: fundingCall.id }">
           <span pButtonLabel>{{ t('fundingCalls.detail.actions.applications') }}</span>
         </a>
-      }</app-page-header
-    ><app-page-body>
-      @if (!acceptsApplications()) {
-        <p-message id="call-not-open" severity="info" class="mb-8">{{
+      }
+      <div slot="below" class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <app-funding-call-status-tag [status]="status(fundingCall)" />
+        <app-funding-call-time-left [call]="fundingCall" />
+      </div>
+    </app-page-header>
+    <app-page-body>
+      @if (user.isApplicant() && !acceptsApplications()) {
+        <p-message id="call-not-open" severity="info" class="mb-6">{{
           t('fundingCalls.detail.notOpen')
         }}</p-message>
       }
 
-      <div class="flex flex-col gap-6">
-        <p-card>
-          <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-3">
-            <div app-detail [label]="t('fundingCalls.fields.opensAt')">
-              {{ fundingCall.opensAt | brusselsDate: 'date' }}
-            </div>
-            <div app-detail [label]="t('fundingCalls.fields.lastDay')">
-              {{ fundingCall.closesAt | lastDay | brusselsDate: 'date' }}
-            </div>
-            <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
-              {{ fundingCall.maxAmountPerApplication | money }}
-            </div>
-          </dl>
-        </p-card>
+      <app-panel flush>
+        <dl class="grid gap-px bg-surface-200 sm:grid-cols-3">
+          <div
+            app-detail
+            prominent
+            class="bg-surface-0 px-5 py-4"
+            [label]="t('fundingCalls.fields.opensAt')"
+          >
+            {{ fundingCall.opensAt | brusselsDate: 'date' }}
+          </div>
+          <div
+            app-detail
+            prominent
+            class="bg-surface-0 px-5 py-4"
+            [label]="t('fundingCalls.fields.lastDay')"
+          >
+            {{ fundingCall.closesAt | lastDay | brusselsDate: 'date' }}
+          </div>
+          <div
+            app-detail
+            prominent
+            class="bg-surface-0 px-5 py-4"
+            [label]="t('fundingCalls.fields.maxAmountPerApplication')"
+          >
+            {{ fundingCall.maxAmountPerApplication | money }}
+          </div>
+        </dl>
+      </app-panel>
 
-        <section aria-labelledby="budget-heading">
-          <p-card>
-            <h2 id="budget-heading" class="mb-4 text-lg font-semibold">
-              {{ t('fundingCalls.detail.sections.budget') }}
-            </h2>
-            <app-funding-call-budget [call]="fundingCall" />
-          </p-card>
-        </section>
-      </div>
+      <app-panel
+        class="mt-6"
+        headingId="budget-heading"
+        [heading]="t('fundingCalls.detail.sections.budget')"
+      >
+        <app-funding-call-budget [call]="fundingCall" />
+      </app-panel>
+
+      @if (user.isApplicant()) {
+        <app-panel
+          class="mt-6"
+          headingId="steps-heading"
+          [heading]="t('fundingCalls.detail.sections.steps')"
+        >
+          <ol class="grid gap-6 sm:grid-cols-3">
+            @for (step of steps; track step) {
+              <li class="flex gap-3">
+                <span
+                  aria-hidden="true"
+                  class="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary-50 text-sm font-semibold text-primary"
+                  >{{ $index + 1 }}</span
+                >
+                <div class="text-sm">
+                  <h3 class="mt-1 font-semibold text-surface-900">{{ t(step + '.heading') }}</h3>
+                  <p class="mt-1 text-muted-color">{{ t(step + '.text') }}</p>
+                </div>
+              </li>
+            }
+          </ol>
+        </app-panel>
+      }
     </app-page-body>
   } @else if (call.error(); as error) {
     <app-page-body><app-load-error [error]="error" /></app-page-body>

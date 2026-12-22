@@ -71,6 +71,15 @@
       "totalBudgetRequired": "Enter the total budget.",
       "maxAmountPerApplicationRequired": "Enter the maximum amount per application."
     },
+    "status": {
+      "open": "Open for applications",
+      "upcoming": "Not open yet",
+      "closed": "Closed"
+    },
+    "timeLeft": {
+      "opens": "Opens {{ when }}",
+      "closes": "Closes {{ when }}"
+    },
     "list": {
       "open": {
         "title": "Open funding calls",
@@ -101,11 +110,27 @@
       "title": "Funding call",
       "notOpen": "This funding call doesn't accept applications right now.",
       "sections": {
-        "budget": "Budget"
+        "budget": "Budget",
+        "steps": "How to apply"
+      },
+      "steps": {
+        "draft": {
+          "heading": "Prepare your application",
+          "text": "Choose your organisation and describe your project. You can save a draft and finish it later."
+        },
+        "submission": {
+          "heading": "Attach documents and submit",
+          "text": "Attach your supporting documents as PDF files and submit by the deadline."
+        },
+        "decision": {
+          "heading": "Follow the decision",
+          "text": "You follow the status online and get an e-mail once a decision has been taken."
+        }
       },
       "actions": {
         "apply": "Start an application",
-        "applications": "Applications to this call"
+        "applications": "Applications to this call",
+        "backToList": "Back to the funding calls"
       },
       "ariaLabels": {
         "budgetMeter": "Budget already granted",

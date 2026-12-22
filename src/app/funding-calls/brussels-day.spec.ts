@@ -1,4 +1,20 @@
-import { endOfBrusselsDay, startOfBrusselsDay } from './brussels-day';
+import { brusselsDaysUntil, endOfBrusselsDay, startOfBrusselsDay } from './brussels-day';
+
+describe('brusselsDaysUntil', () => {
+  it.each([
+    ['later the same day', '2026-12-22T22:59:59.999Z', '2026-12-22T08:00:00Z', 0],
+    ['just after midnight', '2026-12-22T23:00:00Z', '2026-12-22T22:30:00Z', 1],
+    ['across the start of summer time', '2026-03-29T22:00:00Z', '2026-03-28T12:00:00Z', 2],
+    ['across the end of summer time', '2026-10-25T22:59:59Z', '2026-10-24T12:00:00Z', 1],
+    ['into the next year', '2027-01-31T22:59:59Z', '2026-12-22T12:00:00Z', 40],
+  ])('counts calendar days %s', (_, instant, now, expected) => {
+    // when
+    const days = brusselsDaysUntil(instant, Date.parse(now));
+
+    // then
+    expect(days).toBe(expected);
+  });
+});
 
 describe('startOfBrusselsDay', () => {
   it.each([
