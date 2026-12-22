@@ -40,7 +40,7 @@ import { ApplicationProgress } from '../application-progress/application-progres
 import { ApplicationSubmission } from '../application-submission/application-submission';
 import { ApplicationTimeline } from '../application-timeline/application-timeline';
 import { InformationRequestForm } from '../information-request-form/information-request-form';
-import { isReadyToAssess } from '../information-request';
+import { isReadyToAssess, submittedDocuments } from '../information-request';
 import {
   emptyProposal,
   languageKey,
@@ -139,6 +139,17 @@ export class ApplicationDetail {
   );
 
   protected readonly isDraft = computed(() => this.status() === 'DRAFT');
+  protected readonly canReply = computed(
+    () => this.user.isApplicant() && this.status() === 'INFORMATION_REQUESTED',
+  );
+  // While the applicant replies, the panel with the question shows what they add.
+  protected readonly documents = computed(() => {
+    if (!this.application.hasValue()) {
+      return [];
+    }
+    const application = this.application.value();
+    return this.canReply() ? submittedDocuments(application) : application.documents;
+  });
   protected readonly cap = computed(() =>
     this.fundingCall.hasValue() ? this.fundingCall.value().maxAmountPerApplication : undefined,
   );

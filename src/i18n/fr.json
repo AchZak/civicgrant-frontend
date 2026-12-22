@@ -368,7 +368,7 @@
       }
     },
     "submission": {
-      "intro": "Après l'introduction, un agent traitant évalue la demande et un décideur statue sur celle-ci. Vous en suivez le statut ici.",
+      "intro": "Après l'introduction, un agent traitant évalue la demande et un décideur statue sur celle-ci. S'il manque quelque chose, l'agent traitant peut vous le demander. Vous en suivez le statut ici.",
       "callNotOpen": "Cet appel à projets n'accepte pas de demandes pour le moment.",
       "saveFirst": "Enregistrez vos modifications avant d'introduire la demande.",
       "actions": {
@@ -376,7 +376,7 @@
       },
       "confirm": {
         "heading": "Introduire la demande ?",
-        "message": "Une fois la demande introduite, vous ne pourrez plus la modifier ni changer ses annexes.",
+        "message": "Une fois la demande introduite, vous ne pourrez plus la modifier ni changer ses annexes, sauf si nous vous demandons des informations manquantes.",
         "accept": "Introduire",
         "reject": "Pas encore"
       }
@@ -385,10 +385,13 @@
       "askIntro": "Manque-t-il quelque chose dans cette demande ? Interrogez le demandeur avant de l'évaluer. Vous ne pouvez le faire qu'une seule fois : mentionnez tout ce dont vous avez besoin.",
       "awaited": "La demande pourra être évaluée dès que le demandeur aura répondu, ou une fois cette date passée.",
       "unanswered": "Aucune réponse n'a été reçue.",
+      "replyIntro": "L'agent traitant en a besoin pour évaluer votre demande. Joignez d'abord les documents demandés, puis envoyez votre réponse. Vous ne pouvez répondre qu'une seule fois, et le reste de votre demande reste tel que vous l'avez introduit.",
+      "overdue": "La date est passée, mais vous pouvez encore répondre tant que votre demande n'a pas été évaluée.",
       "fields": {
         "question": "Question",
         "requestedAt": "Date de la question",
         "replyBy": "Date limite de réponse",
+        "documents": "Annexes supplémentaires",
         "answer": "Réponse",
         "repliedAt": "Date de la réponse"
       },
@@ -399,7 +402,8 @@
         "lastDayRequired": "Choisissez le dernier jour pour répondre."
       },
       "actions": {
-        "ask": "Envoyer la question"
+        "ask": "Envoyer la question",
+        "reply": "Envoyer la réponse"
       }
     },
     "assessment": {
@@ -503,6 +507,10 @@
       "questionTooLong": "La question peut compter au maximum 4 000 caractères.",
       "replyDateTooSoon": "Laissez au demandeur au moins 7 jours pour répondre.",
       "replyDateTooLate": "Le dernier jour pour répondre peut être fixé au maximum à 30 jours à partir d'aujourd'hui.",
+      "answerRequired": "Rédigez votre réponse.",
+      "answerTooLong": "La réponse peut compter au maximum 4 000 caractères.",
+      "documentAlreadySubmitted": "Ce document fait partie de la demande que vous avez introduite : il ne peut pas être supprimé.",
+      "informationNotAwaited": "Cette demande n'attend plus de réponse. Rechargez la page pour voir son statut.",
       "motivationRequired": "Rédigez la motivation de la décision.",
       "motivationTooLong": "La motivation peut compter au maximum 4 000 caractères.",
       "ineligibleApplicationCannotBeApproved": "Cette demande a été jugée non éligible : elle ne peut qu'être refusée.",

@@ -368,7 +368,7 @@
       }
     },
     "submission": {
-      "intro": "Once you submit, a case officer assesses the application and a decision-maker decides on it. You follow its status here.",
+      "intro": "Once you submit, a case officer assesses the application and a decision-maker decides on it. If something is missing, the case officer can ask you for it. You follow its status here.",
       "callNotOpen": "This funding call doesn't accept applications right now.",
       "saveFirst": "Save your changes before you submit.",
       "actions": {
@@ -376,7 +376,7 @@
       },
       "confirm": {
         "heading": "Submit the application?",
-        "message": "Once it's submitted, you can no longer change the application or its documents.",
+        "message": "Once it's submitted, you can no longer change the application or its documents, unless we ask you for missing information.",
         "accept": "Submit",
         "reject": "Not yet"
       }
@@ -385,10 +385,13 @@
       "askIntro": "Is something missing from this application? Ask the applicant before you assess it. You can only ask once, so include everything you need.",
       "awaited": "The application can be assessed once the applicant has answered, or once this date has passed.",
       "unanswered": "No answer has been received.",
+      "replyIntro": "The case officer needs this to assess your application. Attach the documents asked for, then send your answer. You can only answer once, and the rest of your application stays as you submitted it.",
+      "overdue": "The date has passed, but you can still answer until your application is assessed.",
       "fields": {
         "question": "Question",
         "requestedAt": "Asked on",
         "replyBy": "Answer by",
+        "documents": "Additional documents",
         "answer": "Answer",
         "repliedAt": "Answered on"
       },
@@ -399,7 +402,8 @@
         "lastDayRequired": "Choose the last day to answer."
       },
       "actions": {
-        "ask": "Send the question"
+        "ask": "Send the question",
+        "reply": "Send the answer"
       }
     },
     "assessment": {
@@ -503,6 +507,10 @@
       "questionTooLong": "The question can be at most 4,000 characters long.",
       "replyDateTooSoon": "Give the applicant at least 7 days to answer.",
       "replyDateTooLate": "The last day to answer can be at most 30 days from today.",
+      "answerRequired": "Write your answer.",
+      "answerTooLong": "The answer can be at most 4,000 characters long.",
+      "documentAlreadySubmitted": "This document was part of the application you submitted, so it can't be removed.",
+      "informationNotAwaited": "This application isn't waiting for an answer anymore. Reload the page to see its status.",
       "motivationRequired": "Write the reasons for the decision.",
       "motivationTooLong": "The reasons for the decision can be at most 4,000 characters long.",
       "ineligibleApplicationCannotBeApproved": "This application was assessed as not eligible, so it can only be rejected.",

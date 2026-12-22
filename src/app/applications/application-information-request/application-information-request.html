@@ -26,7 +26,14 @@
       </div>
     }
   </dl>
-  @if (!request().reply) {
+  @if (canReply()) {
+    <app-information-reply-form
+      class="mt-6 block border-t border-surface pt-6"
+      [application]="application()"
+      (documentsChanged)="documentsChanged.emit()"
+      (replied)="replied.emit()"
+    />
+  } @else if (!request().reply) {
     <p class="mt-6 text-muted-color">
       {{
         t(

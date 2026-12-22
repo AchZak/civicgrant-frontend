@@ -12,6 +12,7 @@ export type AssessmentRequest = components['schemas']['AssessmentRequest'];
 export type Recommendation = components['schemas']['Recommendation'];
 export type InformationRequest = components['schemas']['InformationRequest'];
 export type RequestInformationRequest = components['schemas']['RequestInformationRequest'];
+export type InformationReplyRequest = components['schemas']['InformationReplyRequest'];
 export type Decision = components['schemas']['Decision'];
 export type DecisionRequest = components['schemas']['DecisionRequest'];
 export type DecisionOutcome = components['schemas']['DecisionOutcome'];
@@ -94,6 +95,15 @@ export class ApplicationsApi {
   ): Promise<void> {
     await firstValueFrom(
       this.http.post(`${applicationsUrl}/${applicationId}/informationRequest`, request),
+    );
+  }
+
+  async replyToInformationRequest(
+    applicationId: string,
+    request: InformationReplyRequest,
+  ): Promise<void> {
+    await firstValueFrom(
+      this.http.post(`${applicationsUrl}/${applicationId}/informationRequest/reply`, request),
     );
   }
 

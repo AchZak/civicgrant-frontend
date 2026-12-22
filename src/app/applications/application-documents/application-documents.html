@@ -1,6 +1,6 @@
 <ng-container *transloco="let t">
   <ul class="flex flex-col divide-y divide-surface-200">
-    @for (document of application().documents; track document.id) {
+    @for (document of documents(); track document.id) {
       <li class="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
         <span class="rounded-md bg-primary-50 p-2 text-primary">
           <svg data-p-icon="file-pdf" [size]="18"></svg>

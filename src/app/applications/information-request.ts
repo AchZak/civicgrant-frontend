@@ -10,7 +10,12 @@ import {
 import { codeKey } from '../api/problem-messages';
 import { brusselsDayIn, endOfBrusselsDay } from '../funding-calls/brussels-day';
 import { onceTouched } from '../shared/server-errors';
-import { Application, RequestInformationRequest } from './applications-api';
+import {
+  Application,
+  InformationReplyRequest,
+  RequestInformationRequest,
+  SupportingDocument,
+} from './applications-api';
 
 export interface QuestionModel {
   question: string;
@@ -61,6 +66,29 @@ export const questionFieldOfCode: Readonly<Record<string, string>> = {
   replyDateTooSoon: 'replyBy',
   replyDateTooLate: 'replyBy',
 };
+
+export const answerSchema = schema<InformationReplyRequest>((path) => {
+  required(path.answer, { when: onceTouched, message: codeKey('answerRequired') });
+  maxLength(path.answer, 4000, { message: codeKey('answerTooLong') });
+});
+
+export const answerFieldOfCode: Readonly<Record<string, string>> = {
+  answerRequired: 'answer',
+  answerTooLong: 'answer',
+};
+
+// What was submitted stays as it is; only what the applicant added since belongs to the reply.
+export function documentsOfReply(application: Application): SupportingDocument[] {
+  return application.documents.filter((document) => !wasSubmitted(document, application));
+}
+
+export function submittedDocuments(application: Application): SupportingDocument[] {
+  return application.documents.filter((document) => wasSubmitted(document, application));
+}
+
+function wasSubmitted(document: SupportingDocument, { submittedAt }: Application): boolean {
+  return submittedAt !== undefined && Date.parse(document.uploadedAt) <= Date.parse(submittedAt);
+}
 
 // Hints for the UI only: the backend compares the same date with its own clock.
 export function isReplyAwaited(application: Application, now = Date.now()): boolean {

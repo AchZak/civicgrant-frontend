@@ -9,7 +9,7 @@ import { ProgressBar } from 'primeng/progressbar';
 import { problemFrom } from '../../api/http-problem';
 import { problemKey } from '../../api/problem-messages';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
-import { Application, ApplicationsApi, SupportingDocument } from '../applications-api';
+import { ApplicationsApi, SupportingDocument } from '../applications-api';
 import { FileSizePipe } from '../file-size-pipe';
 import { saveFile } from '../save-file';
 
@@ -32,7 +32,8 @@ const tenMegabytes = 10 * 1024 * 1024;
   templateUrl: './application-documents.html',
 })
 export class ApplicationDocuments {
-  readonly application = input.required<Application>();
+  readonly applicationId = input.required<string>();
+  readonly documents = input.required<readonly SupportingDocument[]>();
   readonly editable = input(false);
   readonly changed = output();
 
@@ -51,7 +52,7 @@ export class ApplicationDocuments {
     this.problemKey.set(undefined);
     this.progress.set(0);
     try {
-      await this.api.attachDocument(this.application().id, file, (percent) =>
+      await this.api.attachDocument(this.applicationId(), file, (percent) =>
         this.progress.set(percent),
       );
       this.changed.emit();
@@ -65,7 +66,7 @@ export class ApplicationDocuments {
   protected async remove(document: SupportingDocument): Promise<void> {
     this.problemKey.set(undefined);
     try {
-      await this.api.removeDocument(this.application().id, document.id);
+      await this.api.removeDocument(this.applicationId(), document.id);
       this.changed.emit();
     } catch (error) {
       this.problemKey.set(problemKey(problemFrom(error)));
@@ -76,7 +77,7 @@ export class ApplicationDocuments {
     this.problemKey.set(undefined);
     try {
       saveFile(
-        await this.api.downloadDocument(this.application().id, document.id),
+        await this.api.downloadDocument(this.applicationId(), document.id),
         document.fileName,
       );
     } catch (error) {

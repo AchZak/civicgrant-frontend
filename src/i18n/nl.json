@@ -368,7 +368,7 @@
       }
     },
     "submission": {
-      "intro": "Na het indienen beoordeelt een dossierbehandelaar de aanvraag en beslist een beslissingsnemer erover. U volgt de status hier op.",
+      "intro": "Na het indienen beoordeelt een dossierbehandelaar de aanvraag en beslist een beslissingsnemer erover. Ontbreekt er iets, dan kan de dossierbehandelaar het u vragen. U volgt de status hier op.",
       "callNotOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
       "saveFirst": "Sla uw wijzigingen op voor u indient.",
       "actions": {
@@ -376,7 +376,7 @@
       },
       "confirm": {
         "heading": "De aanvraag indienen?",
-        "message": "Na het indienen kunt u de aanvraag en haar bijlagen niet meer wijzigen.",
+        "message": "Na het indienen kunt u de aanvraag en haar bijlagen niet meer wijzigen, tenzij we u ontbrekende informatie vragen.",
         "accept": "Indienen",
         "reject": "Nog niet"
       }
@@ -385,10 +385,13 @@
       "askIntro": "Ontbreekt er iets in deze aanvraag? Vraag het aan de aanvrager voor u ze beoordeelt. Dat kan maar één keer, dus vermeld alles wat u nodig hebt.",
       "awaited": "De aanvraag kan beoordeeld worden zodra de aanvrager geantwoord heeft, of zodra deze datum voorbij is.",
       "unanswered": "Er is geen antwoord ontvangen.",
+      "replyIntro": "De dossierbehandelaar heeft dit nodig om uw aanvraag te beoordelen. Voeg eerst de gevraagde documenten toe en verstuur dan uw antwoord. U kunt maar één keer antwoorden, en de rest van uw aanvraag blijft zoals u ze hebt ingediend.",
+      "overdue": "De datum is voorbij, maar u kunt nog antwoorden zolang uw aanvraag niet beoordeeld is.",
       "fields": {
         "question": "Vraag",
         "requestedAt": "Gevraagd op",
         "replyBy": "Antwoorden tot en met",
+        "documents": "Extra bijlagen",
         "answer": "Antwoord",
         "repliedAt": "Beantwoord op"
       },
@@ -399,7 +402,8 @@
         "lastDayRequired": "Kies de laatste dag om te antwoorden."
       },
       "actions": {
-        "ask": "Vraag versturen"
+        "ask": "Vraag versturen",
+        "reply": "Antwoord versturen"
       }
     },
     "assessment": {
@@ -503,6 +507,10 @@
       "questionTooLong": "De vraag mag hoogstens 4.000 tekens lang zijn.",
       "replyDateTooSoon": "Geef de aanvrager minstens 7 dagen om te antwoorden.",
       "replyDateTooLate": "De laatste dag om te antwoorden mag hoogstens 30 dagen na vandaag liggen.",
+      "answerRequired": "Schrijf uw antwoord.",
+      "answerTooLong": "Het antwoord mag hoogstens 4.000 tekens lang zijn.",
+      "documentAlreadySubmitted": "Dit document hoort bij de aanvraag die u hebt ingediend en kan dus niet verwijderd worden.",
+      "informationNotAwaited": "Deze aanvraag wacht niet meer op een antwoord. Laad de pagina opnieuw om haar status te zien.",
       "motivationRequired": "Schrijf de motivering van de beslissing.",
       "motivationTooLong": "De motivering mag hoogstens 4.000 tekens lang zijn.",
       "ineligibleApplicationCannotBeApproved": "Deze aanvraag werd beoordeeld als niet in aanmerking komend, dus ze kan alleen afgewezen worden.",

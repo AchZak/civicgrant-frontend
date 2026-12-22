@@ -61,7 +61,13 @@
               headingId="information-request-heading"
               [heading]="t('applications.detail.sections.informationRequest')"
             >
-              <app-application-information-request [application]="current" [request]="request" />
+              <app-application-information-request
+                [application]="current"
+                [request]="request"
+                [canReply]="canReply()"
+                (documentsChanged)="application.reload()"
+                (replied)="onStepTaken()"
+              />
             </app-panel>
           }
 
@@ -115,7 +121,8 @@
             [heading]="t('applications.detail.sections.documents')"
           >
             <app-application-documents
-              [application]="current"
+              [applicationId]="current.id"
+              [documents]="documents()"
               [editable]="isDraft()"
               (changed)="application.reload()"
             />
