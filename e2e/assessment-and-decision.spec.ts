@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import {
   aPageOf,
   aProblem,
@@ -18,8 +19,7 @@ import {
 
 const notFound = aProblem('belgif:resourceNotFound', 404);
 
-test('an assessor records an assessment and sees the application assessed', async ({ page }) => {
-  // given
+async function openSubmittedApplicationAsAssessor(page: Page): Promise<void> {
   let application = aSubmittedApplication();
   let assessment: Assessment | undefined;
   await mockApi(page, {
@@ -29,12 +29,17 @@ test('an assessor records an assessment and sees the application assessed', asyn
     [`GET /api/v1/applications/${application.id}/assessment`]: (route) =>
       assessment ? route.fulfill({ json: assessment }) : problem(route, notFound),
     [`POST /api/v1/applications/${application.id}/assessment`]: (route) => {
-      assessment = { ...anApprovalAssessment(), ...route.request().postDataJSON() };
+      assessment = { ...route.request().postDataJSON(), assessedAt: '2026-11-24T15:00:00Z' };
       application = { ...application, status: 'ASSESSED' };
       return route.fulfill({ status: 201, json: assessment });
     },
   });
   await page.goto(`/applications/${application.id}`);
+}
+
+test('an assessor records an assessment and sees the application assessed', async ({ page }) => {
+  // given
+  await openSubmittedApplicationAsAssessor(page);
 
   // when
   await page.getByRole('group', { name: 'Komt in aanmerking' }).getByLabel('Ja').check();
@@ -51,21 +56,7 @@ test('an assessor records an assessment and sees the application assessed', asyn
 
 test('an assessor records that an application is not eligible', async ({ page }) => {
   // given
-  let application = aSubmittedApplication();
-  let assessment: Assessment | undefined;
-  await mockApi(page, {
-    ...signedInAs('ASSESSOR'),
-    ...referenceData(),
-    [`GET /api/v1/applications/${application.id}`]: (route) => route.fulfill({ json: application }),
-    [`GET /api/v1/applications/${application.id}/assessment`]: (route) =>
-      assessment ? route.fulfill({ json: assessment }) : problem(route, notFound),
-    [`POST /api/v1/applications/${application.id}/assessment`]: (route) => {
-      assessment = { ...route.request().postDataJSON(), assessedAt: '2026-11-24T15:00:00Z' };
-      application = { ...application, status: 'ASSESSED' };
-      return route.fulfill({ status: 201, json: assessment });
-    },
-  });
-  await page.goto(`/applications/${application.id}`);
+  await openSubmittedApplicationAsAssessor(page);
 
   // when
   await page.getByRole('group', { name: 'Komt in aanmerking' }).getByLabel('Nee').check();
