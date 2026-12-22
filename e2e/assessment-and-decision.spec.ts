@@ -49,6 +49,36 @@ test('an assessor records an assessment and sees the application assessed', asyn
   await expect(page.getByRole('button', { name: 'Beoordeling registreren' })).toBeHidden();
 });
 
+test('an assessor records that an application is not eligible', async ({ page }) => {
+  // given
+  let application = aSubmittedApplication();
+  let assessment: Assessment | undefined;
+  await mockApi(page, {
+    ...signedInAs('ASSESSOR'),
+    ...referenceData(),
+    [`GET /api/v1/applications/${application.id}`]: (route) => route.fulfill({ json: application }),
+    [`GET /api/v1/applications/${application.id}/assessment`]: (route) =>
+      assessment ? route.fulfill({ json: assessment }) : problem(route, notFound),
+    [`POST /api/v1/applications/${application.id}/assessment`]: (route) => {
+      assessment = { ...route.request().postDataJSON(), assessedAt: '2026-11-24T15:00:00Z' };
+      application = { ...application, status: 'ASSESSED' };
+      return route.fulfill({ status: 201, json: assessment });
+    },
+  });
+  await page.goto(`/applications/${application.id}`);
+
+  // when
+  await page.getByRole('group', { name: 'Komt in aanmerking' }).getByLabel('Nee').check();
+  await page.getByRole('group', { name: 'Advies' }).getByLabel('Ongunstig').check();
+  await page.getByLabel('Toelichting').fill('Het project valt buiten de oproep.');
+  await page.getByRole('button', { name: 'Beoordeling registreren' }).click();
+
+  // then
+  await expect(page.getByRole('button', { name: 'Beoordeling registreren' })).toBeHidden();
+  await expect(page.getByText('Nee', { exact: true })).toBeVisible();
+  await expect(page.getByText('Het project valt buiten de oproep.')).toBeVisible();
+});
+
 test('a decision maker approves with a motivation and the list shows it approved', async ({
   page,
 }) => {
