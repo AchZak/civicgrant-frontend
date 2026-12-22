@@ -3,7 +3,6 @@ import { form, FormRoot } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
-import { Card } from 'primeng/card';
 import { Message } from 'primeng/message';
 import { Skeleton } from 'primeng/skeleton';
 import { problemFrom } from '../../api/http-problem';
@@ -20,6 +19,7 @@ import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
+import { Panel } from '../../shared/panel/panel';
 import { serverErrors } from '../../shared/server-errors';
 import { ApplicationAssessment } from '../application-assessment/application-assessment';
 import { ApplicationDecision } from '../application-decision/application-decision';
@@ -32,6 +32,7 @@ import {
   assessmentResource,
 } from '../applications-api';
 import { ApplicationDocuments } from '../application-documents/application-documents';
+import { ApplicationProgress } from '../application-progress/application-progress';
 import { ApplicationSubmission } from '../application-submission/application-submission';
 import { ApplicationTimeline } from '../application-timeline/application-timeline';
 import {
@@ -54,7 +55,6 @@ const assessedStatuses: readonly ApplicationStatus[] = ['ASSESSED', 'APPROVED', 
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,
-    Card,
     Message,
     Skeleton,
     BrusselsDatePipe,
@@ -65,10 +65,12 @@ const assessedStatuses: readonly ApplicationStatus[] = ['ASSESSED', 'APPROVED', 
     MoneyPipe,
     PageBody,
     PageHeader,
+    Panel,
     ApplicationStatusTag,
     ApplicationAssessment,
     ApplicationDecision,
     ApplicationDocuments,
+    ApplicationProgress,
     ApplicationSubmission,
     ApplicationTimeline,
     ProposalForm,

@@ -272,7 +272,21 @@
       },
       "actions": {
         "save": "Wijzigingen opslaan",
-        "reload": "Aanvraag opnieuw laden"
+        "reload": "Aanvraag opnieuw laden",
+        "backToList": "Terug naar de aanvragen"
+      }
+    },
+    "progress": {
+      "stages": {
+        "draft": "Concept",
+        "submission": "Indiening",
+        "assessment": "Beoordeling",
+        "decision": "Beslissing"
+      },
+      "current": "Bezig",
+      "upcoming": "Nog niet gestart",
+      "ariaLabels": {
+        "stages": "Voortgang van de aanvraag"
       }
     },
     "documents": {

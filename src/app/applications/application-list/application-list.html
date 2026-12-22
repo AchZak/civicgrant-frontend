@@ -86,8 +86,9 @@
                 >
                 <p class="mt-0.5 text-muted-color">{{ application.reference }}</p>
                 <p class="mt-0.5 flex flex-wrap gap-x-3 text-muted-color sm:hidden">
-                  <span>{{ application.requestedAmount | money }}</span
-                  ><span>{{ application.updatedAt | brusselsDate: 'date' }}</span>
+                  <span>{{ application.requestedAmount | money }}</span><span>{{
+                    application.updatedAt | brusselsDate: 'date'
+                  }}</span>
                 </p>
               </td>
               <td><app-application-status-tag [status]="application.status" /></td>

@@ -1,10 +1,42 @@
 <ng-container *transloco="let t">
   <p-timeline [value]="entries()" [pt]="passThrough">
+    <ng-template #marker let-entry>
+      <span class="flex size-8 items-center justify-center rounded-full bg-primary-50 text-primary">
+        @switch (entry.step) {
+          @case ('CREATED') {
+            <svg data-p-icon="file-plus" [size]="14"></svg>
+          }
+          @case ('SUBMITTED') {
+            <svg data-p-icon="send" [size]="14"></svg>
+          }
+          @case ('RECEIPT_EMAILED') {
+            <svg data-p-icon="envelope" [size]="14"></svg>
+          }
+          @case ('DECISION_EMAILED') {
+            <svg data-p-icon="envelope" [size]="14"></svg>
+          }
+          @case ('ASSESSED') {
+            <svg data-p-icon="clipboard" [size]="14"></svg>
+          }
+          @case ('APPROVED') {
+            <svg data-p-icon="check" [size]="14"></svg>
+          }
+          @case ('REJECTED') {
+            <svg data-p-icon="times" [size]="14"></svg>
+          }
+          @default {
+            <svg data-p-icon="clock" [size]="14"></svg>
+          }
+        }
+      </span>
+    </ng-template>
     <ng-template #content let-entry>
-      <p class="font-medium">{{ t(stepKey(entry.step)) }}</p>
-      <p class="mb-4 text-sm text-muted-color">
-        <time [attr.datetime]="entry.occurredAt">{{ entry.occurredAt | brusselsDate }}</time>
-      </p>
+      <div class="pt-1 pb-5 text-sm">
+        <p class="font-medium text-surface-900">{{ t(stepKey(entry.step)) }}</p>
+        <p class="mt-0.5 text-muted-color">
+          <time [attr.datetime]="entry.occurredAt">{{ entry.occurredAt | brusselsDate }}</time>
+        </p>
+      </div>
     </ng-template>
   </p-timeline>
 </ng-container>

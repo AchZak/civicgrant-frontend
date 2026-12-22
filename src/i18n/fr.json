@@ -272,7 +272,21 @@
       },
       "actions": {
         "save": "Enregistrer les modifications",
-        "reload": "Recharger la demande"
+        "reload": "Recharger la demande",
+        "backToList": "Retour aux demandes"
+      }
+    },
+    "progress": {
+      "stages": {
+        "draft": "Brouillon",
+        "submission": "Introduction",
+        "assessment": "Évaluation",
+        "decision": "Décision"
+      },
+      "current": "En cours",
+      "upcoming": "Pas encore commencé",
+      "ariaLabels": {
+        "stages": "Avancement de la demande"
       }
     },
     "documents": {

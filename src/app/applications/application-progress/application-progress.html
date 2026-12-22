@@ -1,0 +1,35 @@
+<ol
+  *transloco="let t"
+  class="mt-8 grid grid-cols-2 gap-x-3 gap-y-5 text-sm sm:grid-cols-4"
+  [attr.aria-label]="t('applications.progress.ariaLabels.stages')"
+>
+  @for (stage of stages(); track stage.labelKey) {
+    <li
+      class="border-t-3 border-surface pt-3 data-[state=current]:border-primary-300 data-[state=done]:border-primary"
+      [attr.data-state]="stage.state"
+      [attr.aria-current]="stage.state === 'current' ? 'step' : null"
+    >
+      <p class="flex items-center gap-2 font-semibold text-surface-900">
+        @if (stage.state === 'done') {
+          <svg data-p-icon="check-circle" [size]="16" class="text-primary"></svg>
+        }
+        {{ t(stage.labelKey) }}
+      </p>
+      <p class="mt-0.5 text-muted-color">
+        @switch (stage.state) {
+          @case ('current') {
+            {{ t('applications.progress.current') }}
+          }
+          @case ('upcoming') {
+            {{ t('applications.progress.upcoming') }}
+          }
+          @default {
+            @if (stage.doneAt; as doneAt) {
+              {{ doneAt | brusselsDate: 'date' }}
+            }
+          }
+        }
+      </p>
+    </li>
+  }
+</ol>

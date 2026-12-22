@@ -272,7 +272,21 @@
       },
       "actions": {
         "save": "Save changes",
-        "reload": "Reload the application"
+        "reload": "Reload the application",
+        "backToList": "Back to the applications"
+      }
+    },
+    "progress": {
+      "stages": {
+        "draft": "Draft",
+        "submission": "Submission",
+        "assessment": "Assessment",
+        "decision": "Decision"
+      },
+      "current": "In progress",
+      "upcoming": "Not started yet",
+      "ariaLabels": {
+        "stages": "Progress of the application"
       }
     },
     "documents": {

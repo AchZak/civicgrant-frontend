@@ -31,6 +31,8 @@ export const civicGrantPreset = definePreset(Aura, {
         paddingX: '0.875rem',
         label: { fontWeight: '600' },
       },
+      // Aura's red.500 text is under WCAG AA on white.
+      colorScheme: { light: { text: { danger: { color: '{red.700}' } } } },
     },
     datatable: {
       headerCell: {
@@ -48,7 +50,7 @@ export const civicGrantPreset = definePreset(Aura, {
       root: { fontWeight: '600', padding: '0.1875rem 0.625rem', gap: '0.375rem' },
     },
     timeline: {
-      event: { minHeight: '4rem' },
+      event: { minHeight: '0' },
     },
   },
 });

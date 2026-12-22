@@ -1,5 +1,7 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { FilePdf } from '@primeicons/angular/file-pdf';
+import { Trash } from '@primeicons/angular/trash';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { FileUpload, FileUploadHandlerEvent } from 'primeng/fileupload';
 import { Message } from 'primeng/message';
@@ -16,6 +18,8 @@ const tenMegabytes = 10 * 1024 * 1024;
 @Component({
   imports: [
     TranslocoDirective,
+    FilePdf,
+    Trash,
     ButtonDirective,
     ButtonLabel,
     FileUpload,
