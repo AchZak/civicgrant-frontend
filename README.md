@@ -9,9 +9,9 @@ The app is in Dutch, French and English, and it's a thin presentation layer: the
 
 ## Screens
 
-One application from start to finish, in English: the applicant reads the funding call and submits an application, an assessor assesses it, a decision maker approves it, and the applicant reads the decision. The history on the right picks up each step, including the two e-mails the backend sends. The captions at the bottom were added for the recording and aren't part of the app.
+One application from start to finish, in English: the applicant reads the funding call and submits an application, an assessor asks for a missing document, the applicant answers and adds it, the assessor assesses the application, a decision maker approves it, and the applicant reads the decision. The history on the right picks up each step, including the three e-mails the backend sends. The captions at the bottom were added for the recording and aren't part of the app.
 
-![A walkthrough in English: an applicant reads a funding call and submits a draft, an assessor checks its conditions and records an assessment, a decision maker approves it, and the applicant sees the decision and a history ending with the decision e-mail](docs/walkthrough.gif)
+![A walkthrough in English: an applicant reads a funding call and submits a draft, an assessor asks a question with a date to answer by, the applicant answers it and attaches a PDF, the assessor checks the call's conditions and records an assessment, a decision maker approves it, and the applicant sees the decision and a history ending with the decision e-mail](docs/walkthrough.gif)
 
 A funding call as an applicant sees it, in Dutch, with what it's for, who can apply and what's left of its budget:
 
@@ -23,7 +23,7 @@ A programme manager's funding calls, in Dutch, open, not open yet and closed, ea
 
 The applications to one funding call as an assessor sees them, in Dutch:
 
-![The applications list filtered on one funding call, with submitted, assessed, approved and rejected applications, in Dutch](docs/screenshots/staff-applications.png)
+![The applications list filtered on one funding call, with submitted, assessed, approved and rejected applications and one waiting for information, in Dutch](docs/screenshots/staff-applications.png)
 
 A decision maker about to approve a French application, under the assessor's assessment, with the application's history next to it:
 
@@ -47,6 +47,7 @@ The screenshots and the walkthrough come from the app running against a mocked A
 - [x] Navigation and start page per role
 - [x] Applicant flow: funding calls, organisations, drafts, documents and submission
 - [x] Assessment and decision
+- [x] Asking an applicant for missing information, and replying to it
 - [x] Opening a funding call, and correcting it until it opens
 - [x] Deployment to Azure Static Web Apps: test, and production after an approval
 
@@ -60,7 +61,7 @@ The API answers with codes, never with text. Statuses, legal forms, rejection gr
 
 Forms use Angular's Signal Forms with PrimeNG's inputs. The only rules checked in the browser are the ones the contract states (required fields, maximum lengths, the funding call's maximum amount, an amount only when approving), so the user sees them early; the backend still decides.
 
-Staff work from the same application page as applicants. An assessor gets the assessment form while an application is submitted: met or not met for each of the call's conditions, then a recommendation. The backend works out from those answers whether the application is eligible. A decision maker sees them one by one and gets the decision form once the application is assessed, with the assessor's proposed amount filled in and a confirmation first, since a decision is final. The page can't know who assessed an application, so a decision maker who did sees the form and the backend's refusal above it. Staff can filter the list by status and by funding call, open or closed, and the filters stay in the address bar. A funding call's page links staff to its applications. Everyone who may see an application also sees its history: created, submitted, assessed, approved or rejected, and the e-mails to the applicant, from the backend's audit trail and the messages it handed to the e-mail queue. It shows steps and times only, so an applicant learns that their application was assessed but never what the assessor recommended.
+Staff work from the same application page as applicants. An assessor gets the assessment form while an application is submitted: met or not met for each of the call's conditions, then a recommendation. The backend works out from those answers whether the application is eligible. If something's missing, the assessor can ask the applicant one question first, with a last day to answer that's 7 to 30 days away. The application then waits, and the assessment form comes back once there's an answer or that day has passed. The applicant answers on the same page, above their application: the PDFs they add are kept apart from the ones they submitted, which stay locked. A decision maker sees them one by one and gets the decision form once the application is assessed, with the assessor's proposed amount filled in and a confirmation first, since a decision is final. The page can't know who assessed an application, so a decision maker who did sees the form and the backend's refusal above it. Staff can filter the list by status and by funding call, open or closed, and the filters stay in the address bar. A funding call's page links staff to its applications. Everyone who may see an application also sees its history: created, submitted, a question and its answer, assessed, approved or rejected, and the e-mails to the applicant, from the backend's audit trail and the messages it handed to the e-mail queue. The history shows steps and times only, so an applicant learns that their application was assessed but never what the assessor recommended.
 
 A programme manager opens funding calls: a reference, a title, a purpose and up to ten conditions in Dutch and French, the first and last day for applications, the budget and the maximum per application. The same form corrects a call until its first day; after that the backend refuses, since people apply on its terms. The API wants moments in UTC, so the app turns the chosen days into midnight in Brussels, at the start of the first day and at the end of the last, whatever time zone the browser is in. Summer time makes that easy to get wrong, so it has a unit test of its own. Programme managers and staff see every call on one page, open, opening later and closed, each status asked from the API on its own; applicants only see the calls they can apply to. A programme manager sees each call as a card with a meter of what's already been granted from its budget. The amounts come from the API as they are, so the browser never subtracts money.
 
