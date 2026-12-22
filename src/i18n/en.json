@@ -11,7 +11,8 @@
   "layout": {
     "shell": {
       "actions": {
-        "skipToMain": "Skip to main content"
+        "skipToMain": "Skip to main content",
+        "sourceCode": "Source code on GitHub"
       },
       "navigation": {
         "allApplications": "Applications",
@@ -20,7 +21,8 @@
       },
       "ariaLabels": {
         "navigation": "Main"
-      }
+      },
+      "footer": "Demo project for a fictional Belgian public administration."
     },
     "languageSwitch": {
       "ariaLabels": {

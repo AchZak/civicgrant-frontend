@@ -4,6 +4,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Card } from 'primeng/card';
 import { CurrentUser } from '../../auth/current-user';
+import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { FundingCallCards } from '../funding-call-cards/funding-call-cards';
 import { FundingCallTable } from '../funding-call-table/funding-call-table';
@@ -39,6 +40,7 @@ const managerTexts = {
     ButtonDirective,
     ButtonLabel,
     Card,
+    PageBody,
     PageHeader,
     FundingCallCards,
     FundingCallTable,

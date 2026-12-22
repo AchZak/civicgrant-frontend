@@ -18,6 +18,7 @@ import { FormErrors } from '../../shared/form-errors/form-errors';
 import { LoadError } from '../../shared/load-error/load-error';
 import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
+import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { serverErrors } from '../../shared/server-errors';
 import { ApplicationAssessment } from '../application-assessment/application-assessment';
@@ -62,6 +63,7 @@ const assessedStatuses: readonly ApplicationStatus[] = ['ASSESSED', 'APPROVED', 
     LoadError,
     LocalizedPipe,
     MoneyPipe,
+    PageBody,
     PageHeader,
     ApplicationStatusTag,
     ApplicationAssessment,

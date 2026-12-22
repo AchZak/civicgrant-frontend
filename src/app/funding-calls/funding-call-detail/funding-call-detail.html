@@ -21,42 +21,42 @@
         <a pButton routerLink="/applications" [queryParams]="{ fundingCallId: fundingCall.id }">
           <span pButtonLabel>{{ t('fundingCalls.detail.actions.applications') }}</span>
         </a>
+      }</app-page-header
+    ><app-page-body>
+      @if (!acceptsApplications()) {
+        <p-message id="call-not-open" severity="info" class="mb-8">{{
+          t('fundingCalls.detail.notOpen')
+        }}</p-message>
       }
-    </app-page-header>
 
-    @if (!acceptsApplications()) {
-      <p-message id="call-not-open" severity="info" class="mb-8">{{
-        t('fundingCalls.detail.notOpen')
-      }}</p-message>
-    }
-
-    <div class="flex flex-col gap-6">
-      <p-card>
-        <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-3">
-          <div app-detail [label]="t('fundingCalls.fields.opensAt')">
-            {{ fundingCall.opensAt | brusselsDate: 'date' }}
-          </div>
-          <div app-detail [label]="t('fundingCalls.fields.lastDay')">
-            {{ fundingCall.closesAt | lastDay | brusselsDate: 'date' }}
-          </div>
-          <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
-            {{ fundingCall.maxAmountPerApplication | money }}
-          </div>
-        </dl>
-      </p-card>
-
-      <section aria-labelledby="budget-heading">
+      <div class="flex flex-col gap-6">
         <p-card>
-          <h2 id="budget-heading" class="mb-4 text-lg font-semibold">
-            {{ t('fundingCalls.detail.sections.budget') }}
-          </h2>
-          <app-funding-call-budget [call]="fundingCall" />
+          <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+            <div app-detail [label]="t('fundingCalls.fields.opensAt')">
+              {{ fundingCall.opensAt | brusselsDate: 'date' }}
+            </div>
+            <div app-detail [label]="t('fundingCalls.fields.lastDay')">
+              {{ fundingCall.closesAt | lastDay | brusselsDate: 'date' }}
+            </div>
+            <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
+              {{ fundingCall.maxAmountPerApplication | money }}
+            </div>
+          </dl>
         </p-card>
-      </section>
-    </div>
+
+        <section aria-labelledby="budget-heading">
+          <p-card>
+            <h2 id="budget-heading" class="mb-4 text-lg font-semibold">
+              {{ t('fundingCalls.detail.sections.budget') }}
+            </h2>
+            <app-funding-call-budget [call]="fundingCall" />
+          </p-card>
+        </section>
+      </div>
+    </app-page-body>
   } @else if (call.error(); as error) {
-    <app-load-error [error]="error" />
+    <app-page-body><app-load-error [error]="error" /></app-page-body>
   } @else {
-    <p-skeleton width="24rem" height="2rem" />
+    <app-page-body><p-skeleton width="24rem" height="2rem" /></app-page-body>
   }
 </ng-container>

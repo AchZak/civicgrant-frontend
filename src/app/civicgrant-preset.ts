@@ -1,24 +1,54 @@
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 
-// Aura's default primary.500 gives white button text 3.7:1; 700 passes WCAG AA.
 export const civicGrantPreset = definePreset(Aura, {
   semantic: {
     primary: {
-      50: '{blue.50}',
-      100: '{blue.100}',
-      200: '{blue.200}',
-      300: '{blue.300}',
-      400: '{blue.400}',
-      500: '{blue.500}',
-      600: '{blue.600}',
-      700: '{blue.700}',
-      800: '{blue.800}',
-      900: '{blue.900}',
-      950: '{blue.950}',
+      50: '#f1f5fc',
+      100: '#e0e9f8',
+      200: '#c5d6f2',
+      300: '#9dbae8',
+      400: '#6f96da',
+      500: '#4c76cb',
+      600: '#365cb5',
+      700: '#2a4a98',
+      800: '#253f7c',
+      900: '#1f3363',
+      950: '#14213f',
+      // Aura's default, 500, gives white button text less than WCAG AA asks for.
       color: '{primary.700}',
       hoverColor: '{primary.800}',
       activeColor: '{primary.900}',
+    },
+    formField: {
+      paddingX: '0.75rem',
+      paddingY: '0.5rem',
+    },
+  },
+  components: {
+    button: {
+      root: {
+        paddingX: '0.875rem',
+        label: { fontWeight: '600' },
+      },
+    },
+    datatable: {
+      headerCell: {
+        background: '{surface.50}',
+        color: '{text.muted.color}',
+        padding: '0.75rem 1.25rem',
+      },
+      row: { hoverBackground: '{surface.50}' },
+      bodyCell: { padding: '0.875rem 1.25rem' },
+    },
+    metergroup: {
+      meters: { background: '{surface.200}', size: '0.5rem' },
+    },
+    tag: {
+      root: { fontWeight: '600', padding: '0.1875rem 0.625rem', gap: '0.375rem' },
+    },
+    timeline: {
+      event: { minHeight: '4rem' },
     },
   },
 });

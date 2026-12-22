@@ -12,6 +12,7 @@ import { Organisation } from '../../organisations/organisations-api';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { LoadError } from '../../shared/load-error/load-error';
 import { LocalizedPipe } from '../../shared/localized-pipe';
+import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { serverErrors } from '../../shared/server-errors';
 import { ApplicationsApi } from '../applications-api';
@@ -37,6 +38,7 @@ import { ProposalForm } from '../proposal-form/proposal-form';
     FormErrors,
     LoadError,
     LocalizedPipe,
+    PageBody,
     PageHeader,
     ProposalForm,
   ],

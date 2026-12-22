@@ -14,6 +14,7 @@ import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
 import { FormRow } from '../../shared/form-row/form-row';
 import { LoadError } from '../../shared/load-error/load-error';
 import { MoneyPipe } from '../../shared/money-pipe';
+import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { applicationStatusKey } from '../application-status';
 import { ApplicationStatusTag } from '../application-status-tag/application-status-tag';
@@ -60,6 +61,7 @@ type StatusChoice = ApplicationStatus | typeof all;
     FormRow,
     LoadError,
     MoneyPipe,
+    PageBody,
     PageHeader,
     ApplicationStatusTag,
   ],

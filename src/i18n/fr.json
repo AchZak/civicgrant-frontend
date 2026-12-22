@@ -11,7 +11,8 @@
   "layout": {
     "shell": {
       "actions": {
-        "skipToMain": "Aller au contenu principal"
+        "skipToMain": "Aller au contenu principal",
+        "sourceCode": "Code source sur GitHub"
       },
       "navigation": {
         "allApplications": "Demandes",
@@ -20,7 +21,8 @@
       },
       "ariaLabels": {
         "navigation": "Menu principal"
-      }
+      },
+      "footer": "Projet de démonstration pour une administration publique belge fictive."
     },
     "languageSwitch": {
       "ariaLabels": {

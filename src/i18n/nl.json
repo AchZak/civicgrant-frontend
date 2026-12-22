@@ -11,7 +11,8 @@
   "layout": {
     "shell": {
       "actions": {
-        "skipToMain": "Naar de hoofdinhoud"
+        "skipToMain": "Naar de hoofdinhoud",
+        "sourceCode": "Broncode op GitHub"
       },
       "navigation": {
         "allApplications": "Aanvragen",
@@ -20,7 +21,8 @@
       },
       "ariaLabels": {
         "navigation": "Hoofdmenu"
-      }
+      },
+      "footer": "Demoproject voor een fictieve Belgische overheid."
     },
     "languageSwitch": {
       "ariaLabels": {

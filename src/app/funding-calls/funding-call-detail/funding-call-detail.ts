@@ -12,6 +12,7 @@ import { Detail } from '../../shared/detail/detail';
 import { LoadError } from '../../shared/load-error/load-error';
 import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
+import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { FundingCallBudget } from '../funding-call-budget/funding-call-budget';
 import { fundingCallResource } from '../funding-calls-api';
@@ -33,6 +34,7 @@ import { acceptsApplications } from '../submission-period';
     LoadError,
     LocalizedPipe,
     MoneyPipe,
+    PageBody,
     PageHeader,
     FundingCallBudget,
   ],

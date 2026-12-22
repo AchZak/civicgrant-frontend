@@ -10,6 +10,7 @@ import { InputText } from 'primeng/inputtext';
 import { CurrentLanguage } from '../../language/current-language';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
+import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { serverErrors } from '../../shared/server-errors';
 import {
@@ -34,6 +35,7 @@ import { FundingCallsApi } from '../funding-calls-api';
     InputText,
     FormErrors,
     FormRow,
+    PageBody,
     PageHeader,
   ],
   selector: 'app-new-funding-call',

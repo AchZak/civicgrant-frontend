@@ -1,53 +1,55 @@
-<ng-container *transloco="let t">
+<div class="flex min-h-screen flex-col" *transloco="let t">
   <!-- A plain href="#main" would resolve against the base href and leave the page. -->
   <a
     href="#main"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:p-2 bg-surface-0"
+    class="sr-only rounded-border bg-surface-0 font-semibold text-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-10 focus:px-4 focus:py-2"
     (click)="$event.preventDefault(); main.focus()"
     >{{ t('layout.shell.actions.skipToMain') }}</a
   >
 
-  <header class="border-b border-surface bg-surface-0">
-    <div class="h-1 bg-primary"></div>
-    <div class="mx-auto max-w-5xl px-4">
-      <div class="flex flex-wrap items-center justify-between gap-4 py-4">
-        <div class="flex flex-wrap items-center gap-10">
-          <a routerLink="/" class="text-xl font-bold">CivicGrant</a>
-          @if (user.hasAnyRole()) {
-            <nav [attr.aria-label]="t('layout.shell.ariaLabels.navigation')" class="flex gap-6">
-              @if (user.isStaff()) {
-                <a
-                  routerLink="/applications"
-                  routerLinkActive="font-semibold text-primary"
-                  ariaCurrentWhenActive="page"
-                  >{{ t('layout.shell.navigation.allApplications') }}</a
-                >
-              } @else if (user.isApplicant()) {
-                <a
-                  routerLink="/applications"
-                  routerLinkActive="font-semibold text-primary"
-                  ariaCurrentWhenActive="page"
-                  >{{ t('layout.shell.navigation.myApplications') }}</a
-                >
-              }
-              <a
-                routerLink="/funding-calls"
-                routerLinkActive="font-semibold text-primary"
-                ariaCurrentWhenActive="page"
-                >{{ t('layout.shell.navigation.fundingCalls') }}</a
-              >
-            </nav>
+  <header class="bg-primary-950 text-surface-0">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-10 px-4 sm:px-6">
+      <a routerLink="/" class="flex items-center gap-3 py-4 text-lg font-bold tracking-tight">
+        <span class="rounded-md bg-surface-0 p-1.5 text-primary-900">
+          <svg data-p-icon="building-columns" [size]="18"></svg>
+        </span>
+        CivicGrant
+      </a>
+      @if (links().length > 0) {
+        <nav
+          [attr.aria-label]="t('layout.shell.ariaLabels.navigation')"
+          class="order-last flex w-full gap-6 self-stretch sm:order-none sm:w-auto"
+        >
+          @for (link of links(); track link.path) {
+            <a
+              [routerLink]="link.path"
+              routerLinkActive
+              ariaCurrentWhenActive="page"
+              class="flex items-center border-y-3 border-transparent py-2 text-sm font-medium text-primary-200 hover:text-surface-0 aria-[current=page]:border-b-primary-400 aria-[current=page]:text-surface-0"
+              >{{ t(link.labelKey) }}</a
+            >
           }
-        </div>
-        <div class="flex items-center gap-4">
-          <app-language-switch />
-          <app-user-menu />
-        </div>
+        </nav>
+      }
+      <div class="ml-auto flex items-center gap-3 sm:gap-5">
+        <app-language-switch />
+        <app-user-menu />
       </div>
     </div>
   </header>
 
-  <main #main id="main" tabindex="-1" class="mx-auto max-w-5xl px-4 py-8 outline-none">
+  <main #main id="main" tabindex="-1" class="flex-1 outline-none">
     <ng-content />
   </main>
-</ng-container>
+
+  <footer class="border-t border-surface bg-surface-0 text-sm text-muted-color">
+    <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-2 px-4 py-6 sm:px-6">
+      <p>{{ t('layout.shell.footer') }}</p>
+      <a
+        href="https://github.com/AchZak/civicgrant-frontend"
+        class="font-medium text-primary hover:underline"
+        >{{ t('layout.shell.actions.sourceCode') }}</a
+      >
+    </div>
+  </footer>
+</div>
