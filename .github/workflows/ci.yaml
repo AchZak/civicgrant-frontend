@@ -112,3 +112,5 @@ jobs:
     with:
       environment: tst
       run-id: ${{ github.run_id }}
+    # Without it the environment's PRIMEUI_LICENSE_KEY is empty in the called workflow.
+    secrets: inherit

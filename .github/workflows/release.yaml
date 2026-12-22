@@ -111,3 +111,5 @@ jobs:
     with:
       environment: prd
       run-id: ${{ needs.resolve.outputs.run-id }}
+    # Without it the environment's PRIMEUI_LICENSE_KEY is empty in the called workflow.
+    secrets: inherit
