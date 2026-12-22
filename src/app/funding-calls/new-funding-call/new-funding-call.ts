@@ -10,7 +10,7 @@ import { FormRow } from '../../shared/form-row/form-row';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { Panel } from '../../shared/panel/panel';
-import { serverErrors } from '../../shared/server-errors';
+import { resubmittable, serverErrors } from '../../shared/server-errors';
 import {
   emptyFundingCallContent,
   fundingCallContentFields,
@@ -53,7 +53,7 @@ export class NewFundingCall {
       apply(path.content, fundingCallContentSchema);
     },
     {
-      submission: {
+      submission: resubmittable({
         action: async (fields) => {
           const request = openFundingCallRequestOf(fields().value());
           if (!request) {
@@ -71,7 +71,7 @@ export class NewFundingCall {
             );
           }
         },
-      },
+      }),
     },
   );
 }

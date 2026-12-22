@@ -21,7 +21,7 @@ import { FieldErrors } from '../../shared/field-errors/field-errors';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
 import { MoneyPipe } from '../../shared/money-pipe';
-import { serverErrors } from '../../shared/server-errors';
+import { resubmittable, serverErrors } from '../../shared/server-errors';
 import { Application, ApplicationsApi, decisionResource } from '../applications-api';
 import { confirmTexts } from '../confirm-texts';
 import {
@@ -93,7 +93,7 @@ export class ApplicationDecision {
     linkedSignal(() => emptyDecision(this.proposedAmount())),
     decisionSchema(() => this.application().proposal.requestedAmount),
     {
-      submission: {
+      submission: resubmittable({
         action: async (fields) => {
           const request = decisionRequestOf(fields().value());
           if (!request || !(await this.confirmed())) {
@@ -112,7 +112,7 @@ export class ApplicationDecision {
             this.recording.set(false);
           }
         },
-      },
+      }),
     },
   );
 

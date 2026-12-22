@@ -23,7 +23,7 @@ import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { PageSkeleton } from '../../shared/page-skeleton/page-skeleton';
 import { Panel } from '../../shared/panel/panel';
-import { serverErrors } from '../../shared/server-errors';
+import { resubmittable, serverErrors } from '../../shared/server-errors';
 import { ApplicationAssessment } from '../application-assessment/application-assessment';
 import { ApplicationDecision } from '../application-decision/application-decision';
 import { ApplicationStatusTag } from '../application-status-tag/application-status-tag';
@@ -147,7 +147,7 @@ export class ApplicationDetail {
   );
 
   protected readonly proposalForm = form(this.proposal, proposalSchema(this.cap), {
-    submission: {
+    submission: resubmittable({
       action: async (fields) => {
         const proposal = proposalOf(fields().value());
         if (!proposal) {
@@ -166,7 +166,7 @@ export class ApplicationDetail {
           return serverErrors(error, proposalFields(fields), proposalFieldOfCode());
         }
       },
-    },
+    }),
   });
 
   protected readonly localizedTextLang = inject(CurrentLanguage).localizedTextLang;

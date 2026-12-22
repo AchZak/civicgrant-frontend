@@ -11,7 +11,7 @@ import { translatedOptions } from '../../language/translated-options';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
-import { onceTouched, serverErrors } from '../../shared/server-errors';
+import { onceTouched, resubmittable, serverErrors } from '../../shared/server-errors';
 import { formatEnterpriseNumber, parseEnterpriseNumber } from '../enterprise-number';
 import { legalFormKey, legalForms } from '../legal-form';
 import { LegalForm, Organisation, OrganisationsApi } from '../organisations-api';
@@ -50,7 +50,7 @@ export class OrganisationPicker {
   protected readonly unregisteredNumber = signal<string | undefined>(undefined);
 
   protected readonly lookupForm = form(
-    signal({ enterpriseNumber: '' }),
+    signal<{ enterpriseNumber: string }>({ enterpriseNumber: '' }),
     (path) => {
       required(path.enterpriseNumber, {
         when: onceTouched,
@@ -58,7 +58,7 @@ export class OrganisationPicker {
       });
     },
     {
-      submission: {
+      submission: resubmittable({
         action: async (fields) => {
           const enterpriseNumber = parseEnterpriseNumber(fields.enterpriseNumber().value());
           if (enterpriseNumber === undefined) {
@@ -81,7 +81,7 @@ export class OrganisationPicker {
             );
           }
         },
-      },
+      }),
     },
   );
 
@@ -99,7 +99,7 @@ export class OrganisationPicker {
       });
     },
     {
-      submission: {
+      submission: resubmittable({
         action: async (fields) => {
           const { name, legalForm } = fields().value();
           const enterpriseNumber = this.unregisteredNumber();
@@ -121,7 +121,7 @@ export class OrganisationPicker {
             );
           }
         },
-      },
+      }),
     },
   );
 

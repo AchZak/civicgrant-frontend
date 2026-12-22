@@ -1,4 +1,5 @@
-import { ReadonlyFieldTree, ValidationError } from '@angular/forms/signals';
+import { WritableSignal } from '@angular/core';
+import { FormSubmitOptions, ReadonlyFieldTree, ValidationError } from '@angular/forms/signals';
 import { problemFrom } from '../api/http-problem';
 import { codeKey, problemKey } from '../api/problem-messages';
 
@@ -23,6 +24,25 @@ export function serverErrors(
   }
   const field = problem.code === undefined ? undefined : fieldOfCode[problem.code];
   return [{ kind: 'server', message, fieldTree: field === undefined ? undefined : fields[field] }];
+}
+
+// Angular keeps a server error until a value changes and counts it as invalid, so a second try
+// would never be sent. Only the form's own rules may block it.
+export function resubmittable<T extends object>({
+  action,
+}: Pick<FormSubmitOptions<T, unknown>, 'action'>): FormSubmitOptions<T, unknown> {
+  return {
+    ignoreValidators: 'all',
+    action: async (fields, detail) => {
+      const form = fields();
+      if (form.errorSummary().some((error) => error.kind !== 'server')) {
+        return undefined;
+      }
+      // A new object with the same values clears the errors above the form.
+      (form.value as WritableSignal<T>).update((value) => ({ ...value }));
+      return action(fields, detail);
+    },
+  };
 }
 
 export function onceTouched(context: { readonly state: { touched(): boolean } }): boolean {

@@ -20,7 +20,7 @@ import { MoneyPipe } from '../../shared/money-pipe';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { Panel } from '../../shared/panel/panel';
-import { serverErrors } from '../../shared/server-errors';
+import { resubmittable, serverErrors } from '../../shared/server-errors';
 import { ApplicationsApi } from '../applications-api';
 import {
   emptyProposal,
@@ -69,7 +69,7 @@ export class NewApplication {
   private readonly cap = computed(() => this.call.value()?.maxAmountPerApplication);
 
   protected readonly draftForm = form(signal(emptyProposal()), proposalSchema(this.cap), {
-    submission: {
+    submission: resubmittable({
       action: async (fields) => {
         const proposal = proposalOf(fields().value());
         const fundingCallId = this.fundingCallId();
@@ -89,6 +89,6 @@ export class NewApplication {
           );
         }
       },
-    },
+    }),
   });
 }

@@ -23,7 +23,7 @@ import { FormRow } from '../../shared/form-row/form-row';
 import { LoadError } from '../../shared/load-error/load-error';
 import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
-import { serverErrors } from '../../shared/server-errors';
+import { resubmittable, serverErrors } from '../../shared/server-errors';
 import { Application, ApplicationsApi, Assessment } from '../applications-api';
 import {
   assessmentFieldOfCode,
@@ -101,7 +101,7 @@ export class ApplicationAssessment {
     linkedSignal(() => emptyAssessment(this.conditions())),
     assessmentSchema(() => this.application().proposal.requestedAmount),
     {
-      submission: {
+      submission: resubmittable({
         action: async (fields) => {
           const request = assessmentRequestOf(fields().value());
           if (!request) {
@@ -117,7 +117,7 @@ export class ApplicationAssessment {
             return serverErrors(error, assessmentFields(fields), assessmentFieldOfCode);
           }
         },
-      },
+      }),
     },
   );
 

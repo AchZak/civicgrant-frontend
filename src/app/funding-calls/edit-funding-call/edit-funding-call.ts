@@ -11,7 +11,7 @@ import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { PageSkeleton } from '../../shared/page-skeleton/page-skeleton';
 import { Panel } from '../../shared/panel/panel';
-import { serverErrors } from '../../shared/server-errors';
+import { resubmittable, serverErrors } from '../../shared/server-errors';
 import {
   correctFundingCallRequestOf,
   emptyFundingCallContent,
@@ -59,7 +59,7 @@ export class EditFundingCall {
   );
 
   protected readonly contentForm = form(this.content, fundingCallContentSchema, {
-    submission: {
+    submission: resubmittable({
       action: async (fields) => {
         const request = correctFundingCallRequestOf(fields().value());
         if (!request) {
@@ -73,6 +73,6 @@ export class EditFundingCall {
           return serverErrors(error, fundingCallContentFields(fields), fundingCallFieldOfCode);
         }
       },
-    },
+    }),
   });
 }
