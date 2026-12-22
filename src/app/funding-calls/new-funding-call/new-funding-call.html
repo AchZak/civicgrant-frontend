@@ -1,9 +1,11 @@
 <ng-container *transloco="let t">
   <app-page-header
+    backLink="/funding-calls"
+    [backLabel]="t('fundingCalls.detail.actions.backToList')"
     [heading]="t('fundingCalls.new.heading')"
     [intro]="t('fundingCalls.new.intro')"
   /><app-page-body>
-    <p-card class="block max-w-2xl">
+    <app-panel class="max-w-3xl">
       <form [formRoot]="openingForm" class="flex flex-col gap-6">
         <app-form-row
           [label]="t('fundingCalls.fields.reference')"
@@ -142,6 +144,6 @@
           </button>
         </div>
       </form>
-    </p-card>
+    </app-panel>
   </app-page-body></ng-container
 >

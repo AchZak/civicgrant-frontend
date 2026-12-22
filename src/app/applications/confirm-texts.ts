@@ -12,12 +12,13 @@ interface ConfirmTexts {
 export function confirmTexts(
   transloco: TranslocoService,
   key: string,
-): Pick<Confirmation, 'header' | 'message' | 'acceptLabel' | 'rejectLabel'> {
+): Pick<Confirmation, 'header' | 'message' | 'acceptLabel' | 'rejectLabel' | 'rejectButtonProps'> {
   const texts = transloco.translateObject<ConfirmTexts>(key);
   return {
     header: texts.heading,
     message: texts.message,
     acceptLabel: texts.accept,
     rejectLabel: texts.reject,
+    rejectButtonProps: { outlined: true },
   };
 }

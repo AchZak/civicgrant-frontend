@@ -100,6 +100,6 @@
   } @else if (call.error(); as error) {
     <app-page-body><app-load-error [error]="error" /></app-page-body>
   } @else {
-    <app-page-body><p-skeleton width="24rem" height="2rem" /></app-page-body>
+    <app-page-skeleton />
   }
 </ng-container>

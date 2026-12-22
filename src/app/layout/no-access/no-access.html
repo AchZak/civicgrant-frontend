@@ -1,5 +1,7 @@
-<app-page-body *transloco="let t">
-  <h1 class="text-2xl font-semibold mb-4">{{ t('layout.noAccess.heading') }}</h1>
-  <p class="mb-6">{{ t('layout.noAccess.intro') }}</p>
-  <a routerLink="/" class="text-primary hover:underline">{{ t('common.actions.backToStart') }}</a>
-</app-page-body>
+<app-message-page
+  *transloco="let t"
+  [heading]="t('layout.noAccess.heading')"
+  [intro]="t('layout.noAccess.intro')"
+>
+  <svg data-p-icon="lock" [size]="28"></svg>
+</app-message-page>

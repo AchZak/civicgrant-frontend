@@ -19,6 +19,7 @@ import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
+import { PageSkeleton } from '../../shared/page-skeleton/page-skeleton';
 import { Panel } from '../../shared/panel/panel';
 import { serverErrors } from '../../shared/server-errors';
 import { ApplicationAssessment } from '../application-assessment/application-assessment';
@@ -65,6 +66,7 @@ const assessedStatuses: readonly ApplicationStatus[] = ['ASSESSED', 'APPROVED', 
     MoneyPipe,
     PageBody,
     PageHeader,
+    PageSkeleton,
     Panel,
     ApplicationStatusTag,
     ApplicationAssessment,

@@ -5,7 +5,7 @@
     @let items = calls.value().items;
     @if (items.length === 0) {
       <app-panel>
-        <p class="text-muted-color">{{ t(emptyKey()) }}</p>
+        <app-empty-state [message]="t(emptyKey())" />
       </app-panel>
     } @else {
       <ul class="grid gap-6 lg:grid-cols-2">

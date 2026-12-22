@@ -22,17 +22,19 @@
   } @else if (canDecide()) {
     <form [formRoot]="decisionForm" class="flex max-w-2xl flex-col gap-6">
       <fieldset aria-describedby="outcome-errors">
-        <legend class="mb-2 font-semibold">{{ t('applications.decision.fields.outcome') }}</legend>
-        <div class="flex flex-wrap gap-6">
+        <legend class="mb-2 text-sm font-semibold text-surface-900">
+          {{ t('applications.decision.fields.outcome') }}
+        </legend>
+        <div class="flex flex-wrap gap-3">
           @for (outcome of outcomes; track outcome) {
-            <div class="flex items-center gap-2">
+            <label app-choice [for]="'outcome-' + outcome">
               <p-radiobutton
                 [inputId]="'outcome-' + outcome"
                 [value]="outcome"
                 [formField]="decisionForm.outcome"
               />
-              <label [for]="'outcome-' + outcome">{{ t(outcomeKey(outcome)) }}</label>
-            </div>
+              {{ t(outcomeKey(outcome)) }}
+            </label>
           }
         </div>
         <app-field-errors id="outcome-errors" [errors]="decisionForm.outcome().errors()" />

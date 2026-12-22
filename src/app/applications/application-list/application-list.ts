@@ -11,6 +11,7 @@ import { FundingCall, fundingCallsResource } from '../../funding-calls/funding-c
 import { CurrentLanguage } from '../../language/current-language';
 import { Option, translatedOptions } from '../../language/translated-options';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
+import { EmptyState } from '../../shared/empty-state/empty-state';
 import { FormRow } from '../../shared/form-row/form-row';
 import { LoadError } from '../../shared/load-error/load-error';
 import { MoneyPipe } from '../../shared/money-pipe';
@@ -59,6 +60,7 @@ type StatusChoice = ApplicationStatus | typeof all;
     Select,
     TableModule,
     BrusselsDatePipe,
+    EmptyState,
     FormRow,
     LoadError,
     MoneyPipe,

@@ -267,10 +267,6 @@
     "new": {
       "title": "New application",
       "heading": "New application",
-      "forCall": {
-        "before": "For the funding call",
-        "after": "."
-      },
       "noCall": "Choose a funding call first.",
       "organisationFirst": "Choose your organisation first.",
       "afterSaving": "You can attach documents and submit once the draft is saved.",

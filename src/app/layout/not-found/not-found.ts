@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { PageBody } from '../../shared/page-body/page-body';
+import { Compass } from '@primeicons/angular/compass';
+import { MessagePage } from '../message-page/message-page';
 
 @Component({
-  imports: [PageBody, RouterLink, TranslocoDirective],
+  imports: [TranslocoDirective, Compass, MessagePage],
   selector: 'app-not-found',
   templateUrl: './not-found.html',
 })

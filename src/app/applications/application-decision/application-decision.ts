@@ -13,6 +13,7 @@ import { CurrentUser } from '../../auth/current-user';
 import { CurrentLanguage } from '../../language/current-language';
 import { translatedOptions } from '../../language/translated-options';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
+import { Choice } from '../../shared/choice/choice';
 import { Detail } from '../../shared/detail/detail';
 import { FieldErrors } from '../../shared/field-errors/field-errors';
 import { FormErrors } from '../../shared/form-errors/form-errors';
@@ -46,6 +47,7 @@ import { rejectionGroundKey, rejectionGrounds } from '../rejection-ground';
     Select,
     Textarea,
     BrusselsDatePipe,
+    Choice,
     Detail,
     FieldErrors,
     FormErrors,

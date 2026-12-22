@@ -5,6 +5,7 @@ import { Skeleton } from 'primeng/skeleton';
 import { CurrentLanguage } from '../../language/current-language';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
 import { Detail } from '../../shared/detail/detail';
+import { EmptyState } from '../../shared/empty-state/empty-state';
 import { LoadError } from '../../shared/load-error/load-error';
 import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
@@ -22,6 +23,7 @@ import { LastDayPipe } from '../last-day-pipe';
     Skeleton,
     BrusselsDatePipe,
     Detail,
+    EmptyState,
     FundingCallBudget,
     FundingCallTimeLeft,
     LastDayPipe,

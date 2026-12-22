@@ -103,12 +103,15 @@
           <ng-template #emptymessage>
             <tr class="*:border-b-0">
               <td colspan="4">
-                {{ t(texts().empty) }}
-                @if (!user.isStaff()) {
-                  <a routerLink="/funding-calls" class="ml-1 text-primary hover:underline">{{
-                    t('applications.actions.seeOpenCalls')
-                  }}</a>
-                }
+                <app-empty-state [message]="t(texts().empty)">
+                  @if (!user.isStaff()) {
+                    <a
+                      routerLink="/funding-calls"
+                      class="font-medium text-primary hover:underline"
+                      >{{ t('applications.actions.seeOpenCalls') }}</a
+                    >
+                  }
+                </app-empty-state>
               </td>
             </tr>
           </ng-template>

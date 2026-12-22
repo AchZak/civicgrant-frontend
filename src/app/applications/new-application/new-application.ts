@@ -3,17 +3,22 @@ import { form, FormRoot } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
-import { Card } from 'primeng/card';
 import { Skeleton } from 'primeng/skeleton';
 import { fundingCallResource } from '../../funding-calls/funding-calls-api';
+import { LastDayPipe } from '../../funding-calls/last-day-pipe';
 import { CurrentLanguage } from '../../language/current-language';
 import { OrganisationPicker } from '../../organisations/organisation-picker/organisation-picker';
 import { Organisation } from '../../organisations/organisations-api';
+import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
+import { Detail } from '../../shared/detail/detail';
+import { EmptyState } from '../../shared/empty-state/empty-state';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { LoadError } from '../../shared/load-error/load-error';
 import { LocalizedPipe } from '../../shared/localized-pipe';
+import { MoneyPipe } from '../../shared/money-pipe';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
+import { Panel } from '../../shared/panel/panel';
 import { serverErrors } from '../../shared/server-errors';
 import { ApplicationsApi } from '../applications-api';
 import {
@@ -32,14 +37,19 @@ import { ProposalForm } from '../proposal-form/proposal-form';
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,
-    Card,
     Skeleton,
+    LastDayPipe,
     OrganisationPicker,
+    BrusselsDatePipe,
+    Detail,
+    EmptyState,
     FormErrors,
     LoadError,
     LocalizedPipe,
+    MoneyPipe,
     PageBody,
     PageHeader,
+    Panel,
     ProposalForm,
   ],
   selector: 'app-new-application',

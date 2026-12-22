@@ -26,40 +26,38 @@
   } @else if (canAssess()) {
     <form [formRoot]="assessmentForm" class="flex max-w-2xl flex-col gap-6">
       <fieldset aria-describedby="eligible-errors">
-        <legend class="mb-2 font-semibold">
+        <legend class="mb-2 text-sm font-semibold text-surface-900">
           {{ t('applications.assessment.fields.eligible') }}
         </legend>
-        <div class="flex flex-wrap gap-6">
+        <div class="flex flex-wrap gap-3">
           @for (answer of answers; track answer.value) {
-            <div class="flex items-center gap-2">
+            <label app-choice [for]="'eligible-' + answer.value">
               <p-radiobutton
                 [inputId]="'eligible-' + answer.value"
                 [value]="answer.value"
                 [formField]="assessmentForm.eligible"
               />
-              <label [for]="'eligible-' + answer.value">{{ t(answer.key) }}</label>
-            </div>
+              {{ t(answer.key) }}
+            </label>
           }
         </div>
         <app-field-errors id="eligible-errors" [errors]="assessmentForm.eligible().errors()" />
       </fieldset>
 
       <fieldset aria-describedby="recommendation-errors">
-        <legend class="mb-2 font-semibold">
+        <legend class="mb-2 text-sm font-semibold text-surface-900">
           {{ t('applications.assessment.fields.recommendation') }}
         </legend>
-        <div class="flex flex-wrap gap-6">
+        <div class="flex flex-wrap gap-3">
           @for (recommendation of recommendations; track recommendation) {
-            <div class="flex items-center gap-2">
+            <label app-choice [for]="'recommendation-' + recommendation">
               <p-radiobutton
                 [inputId]="'recommendation-' + recommendation"
                 [value]="recommendation"
                 [formField]="assessmentForm.recommendation"
               />
-              <label [for]="'recommendation-' + recommendation">{{
-                t(recommendationKey(recommendation))
-              }}</label>
-            </div>
+              {{ t(recommendationKey(recommendation)) }}
+            </label>
           }
         </div>
         <app-field-errors

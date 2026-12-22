@@ -267,10 +267,6 @@
     "new": {
       "title": "Nouvelle demande",
       "heading": "Nouvelle demande",
-      "forCall": {
-        "before": "Pour l'appel à projets",
-        "after": "."
-      },
       "noCall": "Choisissez d'abord un appel à projets.",
       "organisationFirst": "Choisissez d'abord votre organisation.",
       "afterSaving": "Une fois le brouillon enregistré, vous pourrez joindre des documents et introduire la demande.",

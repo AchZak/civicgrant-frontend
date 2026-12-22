@@ -3,7 +3,6 @@ import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
-import { Card } from 'primeng/card';
 import { DatePicker } from 'primeng/datepicker';
 import { InputNumber } from 'primeng/inputnumber';
 import { InputText } from 'primeng/inputtext';
@@ -12,6 +11,7 @@ import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
+import { Panel } from '../../shared/panel/panel';
 import { serverErrors } from '../../shared/server-errors';
 import {
   emptyFundingCallOpening,
@@ -29,7 +29,6 @@ import { FundingCallsApi } from '../funding-calls-api';
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,
-    Card,
     DatePicker,
     InputNumber,
     InputText,
@@ -37,6 +36,7 @@ import { FundingCallsApi } from '../funding-calls-api';
     FormRow,
     PageBody,
     PageHeader,
+    Panel,
   ],
   selector: 'app-new-funding-call',
   templateUrl: './new-funding-call.html',

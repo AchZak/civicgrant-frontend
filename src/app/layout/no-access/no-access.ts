@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { PageBody } from '../../shared/page-body/page-body';
+import { Lock } from '@primeicons/angular/lock';
+import { MessagePage } from '../message-page/message-page';
 
 @Component({
-  imports: [PageBody, RouterLink, TranslocoDirective],
+  imports: [TranslocoDirective, Lock, MessagePage],
   selector: 'app-no-access',
   templateUrl: './no-access.html',
 })

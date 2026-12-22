@@ -10,6 +10,7 @@ import { problemFrom } from '../../api/http-problem';
 import { CurrentUser } from '../../auth/current-user';
 import { CurrentLanguage } from '../../language/current-language';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
+import { Choice } from '../../shared/choice/choice';
 import { Detail } from '../../shared/detail/detail';
 import { FieldErrors } from '../../shared/field-errors/field-errors';
 import { FormErrors } from '../../shared/form-errors/form-errors';
@@ -45,6 +46,7 @@ const answers = [
     RadioButton,
     Textarea,
     BrusselsDatePipe,
+    Choice,
     Detail,
     FieldErrors,
     FormErrors,

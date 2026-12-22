@@ -267,10 +267,6 @@
     "new": {
       "title": "Nieuwe aanvraag",
       "heading": "Nieuwe aanvraag",
-      "forCall": {
-        "before": "Voor de projectoproep",
-        "after": "."
-      },
       "noCall": "Kies eerst een projectoproep.",
       "organisationFirst": "Kies eerst uw organisatie.",
       "afterSaving": "Zodra het concept is opgeslagen, kunt u bijlagen toevoegen en de aanvraag indienen.",

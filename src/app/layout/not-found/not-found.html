@@ -1,5 +1,7 @@
-<app-page-body *transloco="let t">
-  <h1 class="text-2xl font-semibold mb-4">{{ t('layout.notFound.heading') }}</h1>
-  <p class="mb-6">{{ t('layout.notFound.intro') }}</p>
-  <a routerLink="/" class="text-primary hover:underline">{{ t('common.actions.backToStart') }}</a>
-</app-page-body>
+<app-message-page
+  *transloco="let t"
+  [heading]="t('layout.notFound.heading')"
+  [intro]="t('layout.notFound.intro')"
+>
+  <svg data-p-icon="compass" [size]="28"></svg>
+</app-message-page>

@@ -3,7 +3,6 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Message } from 'primeng/message';
-import { Skeleton } from 'primeng/skeleton';
 import { CurrentUser } from '../../auth/current-user';
 import { CurrentLanguage } from '../../language/current-language';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
@@ -13,6 +12,7 @@ import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
+import { PageSkeleton } from '../../shared/page-skeleton/page-skeleton';
 import { Panel } from '../../shared/panel/panel';
 import { FundingCallBudget } from '../funding-call-budget/funding-call-budget';
 import { FundingCallStatusTag } from '../funding-call-status-tag/funding-call-status-tag';
@@ -34,7 +34,6 @@ const steps = [
     ButtonDirective,
     ButtonLabel,
     Message,
-    Skeleton,
     BrusselsDatePipe,
     Detail,
     LastDayPipe,
@@ -43,6 +42,7 @@ const steps = [
     MoneyPipe,
     PageBody,
     PageHeader,
+    PageSkeleton,
     Panel,
     FundingCallBudget,
     FundingCallStatusTag,

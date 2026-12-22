@@ -1,31 +1,22 @@
 <ng-container *transloco="let t">
-  <app-page-header [heading]="t('applications.new.heading')" /><app-page-body>
+  <app-page-header
+    backLink="/funding-calls"
+    [backLabel]="t('fundingCalls.detail.actions.backToList')"
+    [heading]="t('applications.new.heading')"
+  />
+  <app-page-body>
     @if (call.hasValue()) {
       @let fundingCall = call.value();
-      <p class="mb-6 text-muted-color">
-        {{ t('applications.new.forCall.before') }}
-        <a
-          [routerLink]="['/funding-calls', fundingCall.id]"
-          [attr.lang]="localizedTextLang()"
-          class="text-primary hover:underline"
-          >{{ fundingCall.title | localized }}</a>{{ t('applications.new.forCall.after') }}
-      </p>
-
-      <div class="flex max-w-2xl flex-col gap-6">
-        <section aria-labelledby="organisation-heading">
-          <p-card>
-            <h2 id="organisation-heading" class="mb-4 text-lg font-semibold">
-              {{ t('applications.new.sections.organisation') }}
-            </h2>
+      <div class="grid items-start gap-6 lg:grid-cols-3">
+        <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
+          <app-panel
+            headingId="organisation-heading"
+            [heading]="t('applications.new.sections.organisation')"
+          >
             <app-organisation-picker [(organisation)]="organisation" />
-          </p-card>
-        </section>
+          </app-panel>
 
-        <section aria-labelledby="project-heading">
-          <p-card>
-            <h2 id="project-heading" class="mb-4 text-lg font-semibold">
-              {{ t('applications.new.sections.project') }}
-            </h2>
+          <app-panel headingId="project-heading" [heading]="t('applications.new.sections.project')">
             @if (organisation()) {
               <form [formRoot]="draftForm" class="flex flex-col gap-6">
                 <app-proposal-form
@@ -37,7 +28,7 @@
                   <button pButton type="submit" [disabled]="draftForm().submitting()">
                     <span pButtonLabel>{{ t('applications.new.actions.saveDraft') }}</span>
                   </button>
-                  <span class="text-sm text-muted-color">{{
+                  <span class="text-sm text-muted-color sm:flex-1">{{
                     t('applications.new.afterSaving')
                   }}</span>
                 </div>
@@ -45,19 +36,39 @@
             } @else {
               <p class="text-muted-color">{{ t('applications.new.organisationFirst') }}</p>
             }
-          </p-card>
-        </section>
+          </app-panel>
+        </div>
+
+        <app-panel headingId="call-heading" [heading]="t('applications.fields.fundingCall')">
+          <a
+            [routerLink]="['/funding-calls', fundingCall.id]"
+            [attr.lang]="localizedTextLang()"
+            class="font-semibold text-primary hover:underline"
+            >{{ fundingCall.title | localized }}</a
+          >
+          <p class="mt-0.5 text-sm text-muted-color">{{ fundingCall.reference }}</p>
+          <dl class="mt-4 flex flex-col gap-4">
+            <div app-detail [label]="t('fundingCalls.fields.lastDay')">
+              {{ fundingCall.closesAt | lastDay | brusselsDate: 'date' }}
+            </div>
+            <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
+              {{ fundingCall.maxAmountPerApplication | money }}
+            </div>
+          </dl>
+        </app-panel>
       </div>
     } @else if (call.error(); as error) {
       <app-load-error [error]="error" />
     } @else if (!fundingCallId()) {
-      <p>
-        {{ t('applications.new.noCall') }}
-        <a routerLink="/funding-calls" class="text-primary hover:underline">{{
-          t('applications.actions.seeOpenCalls')
-        }}</a>
-      </p>
+      <app-panel>
+        <app-empty-state [message]="t('applications.new.noCall')">
+          <a routerLink="/funding-calls" class="font-medium text-primary hover:underline">{{
+            t('applications.actions.seeOpenCalls')
+          }}</a>
+        </app-empty-state>
+      </app-panel>
     } @else {
-      <p-skeleton width="24rem" height="2rem" />
-    }</app-page-body
-></ng-container>
+      <p-skeleton height="20rem" />
+    }
+  </app-page-body>
+</ng-container>
