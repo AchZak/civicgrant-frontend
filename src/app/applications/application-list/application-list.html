@@ -66,11 +66,13 @@
           <ng-template #header>
             <tr class="text-sm">
               <th scope="col">{{ t('applications.fields.project') }}</th>
-              <th scope="col">{{ t('applications.fields.status') }}</th>
-              <th scope="col" class="hidden text-right sm:table-cell">
+              <th scope="col" class="hidden sm:table-cell">
+                {{ t('applications.fields.status') }}
+              </th>
+              <th scope="col" class="hidden text-right whitespace-nowrap sm:table-cell">
                 {{ t('applications.fields.requestedAmount') }}
               </th>
-              <th scope="col" class="hidden sm:table-cell">
+              <th scope="col" class="hidden whitespace-nowrap sm:table-cell">
                 {{
                   longestWaitingFirst()
                     ? t('applications.fields.submittedAt')
@@ -81,6 +83,18 @@
           </ng-template>
           <ng-template #body let-application>
             @let date = longestWaitingFirst() ? application.submittedAt : application.updatedAt;
+            <ng-template #status>
+              <app-application-status-tag [status]="application.status" />
+              @if (application.replyBy; as replyBy) {
+                <p class="mt-1 text-sm text-muted-color sm:whitespace-nowrap">
+                  {{
+                    t('applications.list.replyBy', {
+                      date: (replyBy | lastDay | brusselsDate: 'date'),
+                    })
+                  }}
+                </p>
+              }
+            </ng-template>
             <tr class="relative last:*:border-b-0">
               <td>
                 <!-- The link's after element covers the row, so the whole row opens it. -->
@@ -98,23 +112,15 @@
                     date | brusselsDate: 'date'
                   }}</span>
                 </p>
+                <div class="mt-2 sm:hidden"><ng-container [ngTemplateOutlet]="status" /></div>
               </td>
-              <td>
-                <app-application-status-tag [status]="application.status" />
-                @if (application.replyBy; as replyBy) {
-                  <p class="mt-1 text-sm text-muted-color">
-                    {{
-                      t('applications.list.replyBy', {
-                        date: (replyBy | lastDay | brusselsDate: 'date'),
-                      })
-                    }}
-                  </p>
-                }
-              </td>
-              <td class="hidden text-right font-medium tabular-nums sm:table-cell">
+              <td class="hidden sm:table-cell"><ng-container [ngTemplateOutlet]="status" /></td>
+              <td
+                class="hidden text-right font-medium whitespace-nowrap tabular-nums sm:table-cell"
+              >
                 {{ application.requestedAmount | money }}
               </td>
-              <td class="hidden text-muted-color sm:table-cell">
+              <td class="hidden whitespace-nowrap text-muted-color sm:table-cell">
                 {{ date | brusselsDate: 'date' }}
               </td>
             </tr>

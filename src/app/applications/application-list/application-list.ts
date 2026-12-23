@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { Params, Router, RouterLink } from '@angular/router';
@@ -37,6 +38,7 @@ const all = 'ALL';
 // One list for everyone, like the API's: applicants see their own, staff every submitted one.
 @Component({
   imports: [
+    NgTemplateOutlet,
     FormField,
     RouterLink,
     TranslocoDirective,
