@@ -141,7 +141,7 @@
       },
       "actions": {
         "apply": "Start an application",
-        "applications": "Applications to this call",
+        "applications": "View submitted applications",
         "edit": "Edit the funding call",
         "backToList": "Back to the funding calls"
       },

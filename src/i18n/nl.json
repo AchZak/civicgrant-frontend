@@ -141,7 +141,7 @@
       },
       "actions": {
         "apply": "Aanvraag starten",
-        "applications": "Aanvragen voor deze oproep",
+        "applications": "Ingediende aanvragen bekijken",
         "edit": "Projectoproep wijzigen",
         "backToList": "Terug naar de projectoproepen"
       },

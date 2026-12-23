@@ -141,7 +141,7 @@
       },
       "actions": {
         "apply": "Commencer une demande",
-        "applications": "Demandes pour cet appel",
+        "applications": "Voir les demandes introduites",
         "edit": "Modifier l'appel à projets",
         "backToList": "Retour aux appels à projets"
       },
