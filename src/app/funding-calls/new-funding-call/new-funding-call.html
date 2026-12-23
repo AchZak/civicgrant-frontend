@@ -31,6 +31,8 @@
           <button pButton type="submit" [disabled]="openingForm().submitting()">
             @if (openingForm().submitting()) {
               <app-busy-icon />
+            } @else {
+              <svg data-p-icon="megaphone" [size]="14"></svg>
             }
             <span pButtonLabel>{{ t('fundingCalls.new.actions.open') }}</span>
           </button>

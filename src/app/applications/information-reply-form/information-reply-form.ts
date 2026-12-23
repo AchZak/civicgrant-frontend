@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { Reply } from '@primeicons/angular/reply';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Textarea } from 'primeng/textarea';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
@@ -21,6 +22,7 @@ import {
     FormField,
     FormRoot,
     TranslocoDirective,
+    Reply,
     ButtonDirective,
     ButtonLabel,
     Textarea,

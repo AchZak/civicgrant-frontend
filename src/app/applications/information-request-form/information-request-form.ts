@@ -1,6 +1,7 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { Send } from '@primeicons/angular/send';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { DatePicker } from 'primeng/datepicker';
 import { Textarea } from 'primeng/textarea';
@@ -24,6 +25,7 @@ import {
     FormField,
     FormRoot,
     TranslocoDirective,
+    Send,
     ButtonDirective,
     ButtonLabel,
     DatePicker,

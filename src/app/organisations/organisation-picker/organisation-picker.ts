@@ -1,6 +1,8 @@
 import { Component, inject, model, signal } from '@angular/core';
 import { form, FormField, FormRoot, maxLength, required } from '@angular/forms/signals';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { ArrowRightArrowLeft } from '@primeicons/angular/arrow-right-arrow-left';
+import { Plus } from '@primeicons/angular/plus';
 import { Search } from '@primeicons/angular/search';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
@@ -26,6 +28,8 @@ const enterpriseNumberCodes = {
     FormField,
     FormRoot,
     TranslocoDirective,
+    ArrowRightArrowLeft,
+    Plus,
     Search,
     ButtonDirective,
     ButtonLabel,

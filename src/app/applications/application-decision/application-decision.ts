@@ -2,6 +2,7 @@ import { Component, computed, inject, input, linkedSignal, output, signal } from
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Refresh } from '@primeicons/angular/refresh';
+import { Stamp } from '@primeicons/angular/stamp';
 import { ConfirmationService } from 'primeng/api';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { ConfirmDialog } from 'primeng/confirmdialog';
@@ -42,6 +43,7 @@ import { rejectionGroundKey, rejectionGrounds } from '../rejection-ground';
     FormRoot,
     TranslocoDirective,
     Refresh,
+    Stamp,
     ButtonDirective,
     ButtonLabel,
     ConfirmDialog,

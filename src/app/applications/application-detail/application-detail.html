@@ -102,6 +102,8 @@
                   >
                     @if (proposalForm().submitting()) {
                       <app-busy-icon />
+                    } @else {
+                      <svg data-p-icon="save" [size]="14"></svg>
                     }
                     <span pButtonLabel>{{ t('applications.detail.actions.save') }}</span>
                   </button>

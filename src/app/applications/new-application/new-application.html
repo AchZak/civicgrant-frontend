@@ -28,6 +28,8 @@
                   <button pButton type="submit" [disabled]="draftForm().submitting()">
                     @if (draftForm().submitting()) {
                       <app-busy-icon />
+                    } @else {
+                      <svg data-p-icon="save" [size]="14"></svg>
                     }
                     <span pButtonLabel>{{ t('applications.new.actions.saveDraft') }}</span>
                   </button>

@@ -2,6 +2,7 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { form, FormRoot } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { Save } from '@primeicons/angular/save';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Skeleton } from 'primeng/skeleton';
 import { fundingCallResource } from '../../funding-calls/funding-calls-api';
@@ -36,6 +37,7 @@ import { ProposalForm } from '../proposal-form/proposal-form';
     FormRoot,
     RouterLink,
     TranslocoDirective,
+    Save,
     ButtonDirective,
     ButtonLabel,
     Skeleton,

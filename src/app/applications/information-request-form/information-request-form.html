@@ -48,6 +48,8 @@
     <button pButton outlined type="submit" [disabled]="questionForm().submitting()">
       @if (questionForm().submitting()) {
         <app-busy-icon />
+      } @else {
+        <svg data-p-icon="send" [size]="14"></svg>
       }
       <span pButtonLabel>{{ t('applications.informationRequest.actions.ask') }}</span>
     </button>

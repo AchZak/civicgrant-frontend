@@ -3,6 +3,7 @@ import { Component, computed, inject, input, linkedSignal, output, signal } from
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Check } from '@primeicons/angular/check';
+import { Clipboard } from '@primeicons/angular/clipboard';
 import { Refresh } from '@primeicons/angular/refresh';
 import { Times } from '@primeicons/angular/times';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
@@ -48,6 +49,7 @@ const answers = [
     FormRoot,
     TranslocoDirective,
     Check,
+    Clipboard,
     Refresh,
     Times,
     ButtonDirective,

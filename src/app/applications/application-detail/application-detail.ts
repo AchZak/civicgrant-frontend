@@ -3,6 +3,7 @@ import { form, FormRoot } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Refresh } from '@primeicons/angular/refresh';
+import { Save } from '@primeicons/angular/save';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Message } from 'primeng/message';
 import { Skeleton } from 'primeng/skeleton';
@@ -61,6 +62,7 @@ const assessedStatuses: readonly ApplicationStatus[] = ['ASSESSED', 'APPROVED', 
     RouterLink,
     TranslocoDirective,
     Refresh,
+    Save,
     ButtonDirective,
     ButtonLabel,
     Message,

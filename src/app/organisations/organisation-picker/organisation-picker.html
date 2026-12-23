@@ -9,6 +9,7 @@
           </p>
         </div>
         <button pButton type="button" text (click)="chooseAnother()">
+          <svg data-p-icon="arrow-right-arrow-left" [size]="14"></svg>
           <span pButtonLabel>{{ t('organisations.picker.actions.chooseAnother') }}</span>
         </button>
       </div>
@@ -82,6 +83,8 @@
           <button pButton type="submit" [disabled]="registerForm().submitting()">
             @if (registerForm().submitting()) {
               <app-busy-icon />
+            } @else {
+              <svg data-p-icon="plus" [size]="14"></svg>
             }
             <span pButtonLabel>{{ t('organisations.picker.actions.register') }}</span>
           </button>

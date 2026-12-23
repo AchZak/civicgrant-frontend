@@ -158,6 +158,8 @@
         <button pButton type="submit" [disabled]="assessmentForm().submitting()">
           @if (assessmentForm().submitting()) {
             <app-busy-icon />
+          } @else {
+            <svg data-p-icon="clipboard" [size]="14"></svg>
           }
           <span pButtonLabel>{{ t('applications.assessment.actions.record') }}</span>
         </button>

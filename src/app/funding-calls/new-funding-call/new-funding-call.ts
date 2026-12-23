@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { apply, form, FormField, FormRoot } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { Megaphone } from '@primeicons/angular/megaphone';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
@@ -28,6 +29,7 @@ import { FundingCallsApi } from '../funding-calls-api';
     FormField,
     FormRoot,
     TranslocoDirective,
+    Megaphone,
     ButtonDirective,
     ButtonLabel,
     InputText,

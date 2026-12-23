@@ -116,6 +116,8 @@
         <button pButton type="submit" [disabled]="decisionForm().submitting()">
           @if (recording()) {
             <app-busy-icon />
+          } @else {
+            <svg data-p-icon="stamp" [size]="14"></svg>
           }
           <span pButtonLabel>{{ t('applications.decision.actions.decide') }}</span>
         </button>

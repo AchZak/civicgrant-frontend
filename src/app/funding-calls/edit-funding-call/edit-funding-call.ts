@@ -2,6 +2,7 @@ import { Component, computed, inject, input, linkedSignal } from '@angular/core'
 import { form, FormRoot } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { Save } from '@primeicons/angular/save';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Message } from 'primeng/message';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
@@ -28,6 +29,7 @@ import { fundingCallStatus } from '../submission-period';
   imports: [
     FormRoot,
     TranslocoDirective,
+    Save,
     ButtonDirective,
     ButtonLabel,
     Message,
