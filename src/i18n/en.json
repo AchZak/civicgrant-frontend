@@ -65,9 +65,8 @@
     "hints": {
       "reference": "Capitals, digits and hyphens, for example GRN-2027. Each reference can be used once.",
       "purpose": "What the call funds, and why. Applicants read this first.",
-      "conditions": "Up to ten conditions. A case officer checks each one as met or not met. The page always says that only non-profits can apply, so you don't have to.",
-      "firstDay": "From midnight at the start of this day, Brussels time.",
-      "lastDay": "Until midnight at the end of this day, Brussels time."
+      "conditions": "Up to ten conditions, each in one short sentence: what does the applicant or the project have to meet? Applicants read them on the call's page, and a case officer checks whether each one is met. You don't have to say that only non-profits can apply.",
+      "submissionPeriod": "From midnight at the start of the first day until midnight at the end of the last day, Brussels time."
     },
     "validation": {
       "referenceRequired": "Enter the reference.",
@@ -152,6 +151,7 @@
       }
     },
     "form": {
+      "conditions": "Conditions of the funding call",
       "condition": "Condition {{ number }}",
       "actions": {
         "addCondition": "Add a condition",

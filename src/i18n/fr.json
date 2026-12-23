@@ -65,9 +65,8 @@
     "hints": {
       "reference": "Majuscules, chiffres et traits d'union, par exemple GRN-2027. Chaque référence ne peut servir qu'une fois.",
       "purpose": "Ce que l'appel soutient, et pourquoi. Les demandeurs lisent ceci en premier.",
-      "conditions": "Dix conditions au maximum. Un agent traitant vérifie si chacune est remplie. La page indique toujours que seules les organisations sans but lucratif peuvent introduire une demande : inutile de l'ajouter.",
-      "firstDay": "À partir de minuit au début de ce jour, heure de Bruxelles.",
-      "lastDay": "Jusqu'à minuit à la fin de ce jour, heure de Bruxelles."
+      "conditions": "Dix conditions au maximum, chacune en une phrase courte : à quoi le demandeur ou le projet doit-il satisfaire ? Les demandeurs les lisent sur la page de l'appel, et un agent traitant vérifie si chacune est remplie. Inutile de préciser que seules les organisations sans but lucratif peuvent introduire une demande.",
+      "submissionPeriod": "De minuit au début du premier jour à minuit à la fin du dernier jour, heure de Bruxelles."
     },
     "validation": {
       "referenceRequired": "Indiquez la référence.",
@@ -152,6 +151,7 @@
       }
     },
     "form": {
+      "conditions": "Conditions de l'appel à projets",
       "condition": "Condition {{ number }}",
       "actions": {
         "addCondition": "Ajouter une condition",

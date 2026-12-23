@@ -70,7 +70,7 @@
 
   <fieldset aria-describedby="conditions-hint">
     <legend class="text-sm font-semibold text-surface-900">
-      {{ t('fundingCalls.detail.sections.conditions') }}
+      {{ t('fundingCalls.form.conditions') }}
     </legend>
     <small id="conditions-hint" class="mt-1 block text-muted-color">{{
       t('fundingCalls.hints.conditions')
@@ -117,6 +117,7 @@
                 autoResize
                 rows="2"
                 lang="nl"
+                [placeholder]="conditionExample.nl"
                 [id]="'condition-nl-' + $index"
                 [attr.aria-describedby]="'condition-nl-' + $index + '-errors'"
                 [attr.aria-invalid]="condition.nl().invalid()"
@@ -134,6 +135,7 @@
                 autoResize
                 rows="2"
                 lang="fr"
+                [placeholder]="conditionExample.fr"
                 [id]="'condition-fr-' + $index"
                 [attr.aria-describedby]="'condition-fr-' + $index + '-errors'"
                 [attr.aria-invalid]="condition.fr().invalid()"
@@ -160,50 +162,53 @@
   </fieldset>
 
   <!-- DatePicker has no ariaDescribedBy: its pass-through options reach the inner input. -->
-  <div class="grid gap-6 sm:grid-cols-2">
-    <app-form-row
-      [label]="t('fundingCalls.fields.opensAt')"
-      controlId="first-day"
-      [hint]="t('fundingCalls.hints.firstDay')"
-      [errors]="fields().firstDay().errors()"
-    >
-      <p-datepicker
-        inputId="first-day"
-        showIcon
-        fluid
-        [pt]="{
-          pcInputText: {
-            root: {
-              'aria-describedby': 'first-day-hint first-day-errors',
-              'aria-invalid': fields().firstDay().invalid(),
+  <div>
+    <div class="grid gap-6 sm:grid-cols-2">
+      <app-form-row
+        [label]="t('fundingCalls.fields.opensAt')"
+        controlId="first-day"
+        [errors]="fields().firstDay().errors()"
+      >
+        <p-datepicker
+          inputId="first-day"
+          showIcon
+          fluid
+          [pt]="{
+            pcInputText: {
+              root: {
+                'aria-describedby': 'submission-period-hint first-day-errors',
+                'aria-invalid': fields().firstDay().invalid(),
+              },
             },
-          },
-        }"
-        [formField]="fields().firstDay"
-      />
-    </app-form-row>
+          }"
+          [formField]="fields().firstDay"
+        />
+      </app-form-row>
 
-    <app-form-row
-      [label]="t('fundingCalls.fields.lastDay')"
-      controlId="last-day"
-      [hint]="t('fundingCalls.hints.lastDay')"
-      [errors]="fields().lastDay().errors()"
-    >
-      <p-datepicker
-        inputId="last-day"
-        showIcon
-        fluid
-        [pt]="{
-          pcInputText: {
-            root: {
-              'aria-describedby': 'last-day-hint last-day-errors',
-              'aria-invalid': fields().lastDay().invalid(),
+      <app-form-row
+        [label]="t('fundingCalls.fields.lastDay')"
+        controlId="last-day"
+        [errors]="fields().lastDay().errors()"
+      >
+        <p-datepicker
+          inputId="last-day"
+          showIcon
+          fluid
+          [pt]="{
+            pcInputText: {
+              root: {
+                'aria-describedby': 'submission-period-hint last-day-errors',
+                'aria-invalid': fields().lastDay().invalid(),
+              },
             },
-          },
-        }"
-        [formField]="fields().lastDay"
-      />
-    </app-form-row>
+          }"
+          [formField]="fields().lastDay"
+        />
+      </app-form-row>
+    </div>
+    <small id="submission-period-hint" class="mt-2 block text-muted-color">{{
+      t('fundingCalls.hints.submissionPeriod')
+    }}</small>
   </div>
 
   <div class="grid gap-6 sm:grid-cols-2">

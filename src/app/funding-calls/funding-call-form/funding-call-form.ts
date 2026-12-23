@@ -12,6 +12,12 @@ import { CurrentLanguage } from '../../language/current-language';
 import { FormRow } from '../../shared/form-row/form-row';
 import { emptyText, FundingCallContentModel, maxConditions } from '../funding-call-content';
 
+// In the language of the field, whatever language the screen is in.
+const conditionExample = {
+  nl: 'Bijvoorbeeld: Het project vindt plaats in België.',
+  fr: 'Par exemple : Le projet se déroule en Belgique.',
+};
+
 @Component({
   imports: [
     FormField,
@@ -34,6 +40,7 @@ export class FundingCallForm {
 
   protected readonly locale = inject(CurrentLanguage).locale;
   protected readonly maxConditions = maxConditions;
+  protected readonly conditionExample = conditionExample;
 
   protected addCondition(): void {
     this.fields()

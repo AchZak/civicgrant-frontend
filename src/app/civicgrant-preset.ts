@@ -23,6 +23,8 @@ export const civicGrantPreset = definePreset(Aura, {
     formField: {
       paddingX: '0.75rem',
       paddingY: '0.5rem',
+      // Aura's red makes an example in an empty field look like a wrong answer.
+      invalidPlaceholderColor: '{form.field.placeholder.color}',
     },
   },
   components: {

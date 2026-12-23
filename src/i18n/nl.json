@@ -65,9 +65,8 @@
     "hints": {
       "reference": "Hoofdletters, cijfers en koppeltekens, bijvoorbeeld GRN-2027. Elke referentie kan maar één keer gebruikt worden.",
       "purpose": "Wat de oproep steunt, en waarom. Aanvragers lezen dit eerst.",
-      "conditions": "Hoogstens tien voorwaarden. Een dossierbehandelaar gaat voor elke voorwaarde na of eraan voldaan is. De pagina vermeldt altijd dat alleen organisaties zonder winstoogmerk kunnen indienen, dus dat hoeft u niet te doen.",
-      "firstDay": "Vanaf middernacht bij het begin van deze dag, Brusselse tijd.",
-      "lastDay": "Tot middernacht aan het einde van deze dag, Brusselse tijd."
+      "conditions": "Hoogstens tien voorwaarden, elk in één korte zin: waaraan moet de aanvrager of het project voldoen? Aanvragers lezen ze op de pagina van de oproep, en een dossierbehandelaar gaat voor elke voorwaarde na of eraan voldaan is. Dat alleen organisaties zonder winstoogmerk kunnen indienen, hoeft u niet te vermelden.",
+      "submissionPeriod": "Van middernacht bij het begin van de eerste dag tot middernacht aan het einde van de laatste dag, Brusselse tijd."
     },
     "validation": {
       "referenceRequired": "Vul de referentie in.",
@@ -152,6 +151,7 @@
       }
     },
     "form": {
+      "conditions": "Voorwaarden van de projectoproep",
       "condition": "Voorwaarde {{ number }}",
       "actions": {
         "addCondition": "Voorwaarde toevoegen",
