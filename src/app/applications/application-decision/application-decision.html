@@ -60,7 +60,8 @@
             [locale]="locale()"
             [formField]="decisionForm.grantedAmount"
           />
-          @if (remainingBudget(); as remaining) {
+          @let remaining = remainingBudget();
+          @if (remaining !== undefined) {
             <small id="granted-amount-budget" class="text-muted-color">{{
               t('applications.decision.hints.remainingBudget', { amount: (remaining | money) })
             }}</small>
