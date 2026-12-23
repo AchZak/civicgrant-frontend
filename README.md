@@ -23,7 +23,7 @@ A programme manager's funding calls, in Dutch, open, not open yet and closed, ea
 
 The applications waiting for an assessor, in Dutch, in the order they were submitted:
 
-![The applications to assess, the longest waiting first, with each organisation's name and, for the two waiting for information, the last day to answer, in Dutch](docs/screenshots/staff-applications.png)
+![The applications to assess, the longest waiting first, with each organisation's name and, for the one waiting for information, the last day to answer, in Dutch](docs/screenshots/staff-applications.png)
 
 A decision maker about to approve a French application, under the assessor's assessment, with the application's history next to it:
 
