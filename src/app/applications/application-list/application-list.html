@@ -71,11 +71,16 @@
                 {{ t('applications.fields.requestedAmount') }}
               </th>
               <th scope="col" class="hidden sm:table-cell">
-                {{ t('applications.fields.updatedAt') }}
+                {{
+                  longestWaitingFirst()
+                    ? t('applications.fields.submittedAt')
+                    : t('applications.fields.updatedAt')
+                }}
               </th>
             </tr>
           </ng-template>
           <ng-template #body let-application>
+            @let date = longestWaitingFirst() ? application.submittedAt : application.updatedAt;
             <tr class="relative last:*:border-b-0">
               <td>
                 <!-- The link's after element covers the row, so the whole row opens it. -->
@@ -84,19 +89,33 @@
                   class="font-semibold text-primary after:absolute after:inset-0 hover:underline"
                   >{{ application.projectTitle }}</a
                 >
-                <p class="mt-0.5 text-muted-color">{{ application.reference }}</p>
+                <p class="mt-0.5 flex flex-wrap gap-x-3 text-muted-color">
+                  <span class="whitespace-nowrap">{{ application.reference }}</span>
+                  <span>{{ application.organisationName }}</span>
+                </p>
                 <p class="mt-0.5 flex flex-wrap gap-x-3 text-muted-color sm:hidden">
                   <span>{{ application.requestedAmount | money }}</span><span>{{
-                    application.updatedAt | brusselsDate: 'date'
+                    date | brusselsDate: 'date'
                   }}</span>
                 </p>
               </td>
-              <td><app-application-status-tag [status]="application.status" /></td>
+              <td>
+                <app-application-status-tag [status]="application.status" />
+                @if (application.replyBy; as replyBy) {
+                  <p class="mt-1 text-sm text-muted-color">
+                    {{
+                      t('applications.list.replyBy', {
+                        date: (replyBy | lastDay | brusselsDate: 'date'),
+                      })
+                    }}
+                  </p>
+                }
+              </td>
               <td class="hidden text-right font-medium tabular-nums sm:table-cell">
                 {{ application.requestedAmount | money }}
               </td>
               <td class="hidden text-muted-color sm:table-cell">
-                {{ application.updatedAt | brusselsDate: 'date' }}
+                {{ date | brusselsDate: 'date' }}
               </td>
             </tr>
           </ng-template>

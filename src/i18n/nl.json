@@ -288,15 +288,19 @@
       "all": {
         "title": "Aanvragen",
         "heading": "Aanvragen",
+        "introWaiting": "Aanvragen worden behandeld in de volgorde waarin ze zijn ingediend: de langst wachtende eerst.",
         "intro": "Ingediende aanvragen, de laatst gewijzigde eerst.",
-        "empty": "Er zijn nog geen ingediende aanvragen."
+        "empty": "Er zijn nog geen ingediende aanvragen.",
+        "emptyFilter": "Er zijn geen aanvragen die aan deze filters voldoen."
       },
       "filter": {
         "status": "Status",
         "allStatuses": "Alle statussen",
+        "toAssess": "Te beoordelen",
         "fundingCall": "Projectoproep",
         "allFundingCalls": "Alle projectoproepen"
       },
+      "replyBy": "Antwoorden tot en met {{ date }}",
       "actions": {
         "newApplication": "Nieuwe aanvraag"
       }

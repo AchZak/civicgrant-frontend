@@ -288,15 +288,19 @@
       "all": {
         "title": "Demandes",
         "heading": "Demandes",
+        "introWaiting": "Les demandes sont traitées dans l'ordre de leur introduction : celles qui attendent depuis le plus longtemps d'abord.",
         "intro": "Demandes introduites, les plus récemment modifiées d'abord.",
-        "empty": "Il n'y a pas encore de demande introduite."
+        "empty": "Il n'y a pas encore de demande introduite.",
+        "emptyFilter": "Aucune demande ne correspond à ces filtres."
       },
       "filter": {
         "status": "Statut",
         "allStatuses": "Tous les statuts",
+        "toAssess": "À évaluer",
         "fundingCall": "Appel à projets",
         "allFundingCalls": "Tous les appels à projets"
       },
+      "replyBy": "Réponse au plus tard le {{ date }}",
       "actions": {
         "newApplication": "Nouvelle demande"
       }

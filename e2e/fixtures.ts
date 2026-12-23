@@ -159,6 +159,17 @@ export function aPageOf(...items: ApplicationPage['items']): ApplicationPage {
   };
 }
 
+// Keeps to the statuses asked for, like the API.
+export function listOf(applications: () => Application[]): Handler {
+  return (route) => {
+    const statuses = new URL(route.request().url()).searchParams.getAll('status');
+    const matching = applications().filter(
+      ({ status }) => statuses.length === 0 || statuses.includes(status),
+    );
+    return route.fulfill({ json: aPageOf(...matching.map(aSummaryOf)) });
+  };
+}
+
 export type Handler = (route: Route) => Promise<void>;
 
 export function signedInAs(...roles: Role[]): Record<string, Handler> {

@@ -1,19 +1,18 @@
 import type { Locator, Page } from '@playwright/test';
 import {
-  aPageOf,
   aProblem,
   anApprovalAssessment,
   Application,
   Assessment,
   AssessmentRequest,
   aSubmittedApplication,
-  aSummaryOf,
   Decision,
   expect,
   FundingCall,
   fundingCall,
   InformationRequest,
   json,
+  listOf,
   mockApi,
   problem,
   referenceData,
@@ -142,8 +141,7 @@ test('a decision maker approves with a motivation and the list shows it approved
   await mockApi(page, {
     ...signedInAs('DECISION_MAKER'),
     ...referenceData(),
-    'GET /api/v1/applications': (route) =>
-      route.fulfill({ json: aPageOf(aSummaryOf(application)) }),
+    'GET /api/v1/applications': listOf(() => [application]),
     [`GET /api/v1/applications/${application.id}`]: (route) => route.fulfill({ json: application }),
     [`GET /api/v1/applications/${application.id}/assessment`]: json(anApprovalAssessment()),
     [`GET /api/v1/applications/${application.id}/decision`]: (route) =>
@@ -167,6 +165,8 @@ test('a decision maker approves with a motivation and the list shows it approved
     .click();
   await expect(page.getByText('Het project versterkt de buurt.')).toBeVisible();
   await page.getByRole('link', { name: 'Aanvragen', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Status' }).click();
+  await page.getByRole('option', { name: 'Alle statussen' }).click();
 
   // then
   await expect(page.getByRole('row', { name: application.reference })).toContainText('Goedgekeurd');

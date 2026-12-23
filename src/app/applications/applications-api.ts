@@ -6,6 +6,7 @@ import { components } from '../api/schema';
 export type Application = components['schemas']['Application'];
 export type ApplicationSummary = components['schemas']['ApplicationSummary'];
 export type ApplicationStatus = components['schemas']['ApplicationStatus'];
+export type ApplicationSort = components['schemas']['ApplicationSort'];
 export type ProjectProposal = components['schemas']['ProjectProposal'];
 export type Assessment = components['schemas']['Assessment'];
 export type AssessmentRequest = components['schemas']['AssessmentRequest'];
@@ -27,7 +28,8 @@ type CreateApplicationRequest = components['schemas']['CreateApplicationRequest'
 export interface ApplicationsQuery {
   readonly page: number;
   readonly pageSize: number;
-  readonly status?: ApplicationStatus;
+  readonly sort: ApplicationSort;
+  readonly statuses: readonly ApplicationStatus[];
   readonly fundingCallId?: string;
 }
 
@@ -35,11 +37,13 @@ const applicationsUrl = '/api/v1/applications';
 
 export function applicationPageResource(query: () => ApplicationsQuery) {
   return httpResource<ApplicationPage>(() => {
-    const { page, pageSize, status, fundingCallId } = query();
-    const params: Record<string, string | number> = { page, pageSize };
-    if (status !== undefined) {
-      params['status'] = status;
-    }
+    const { page, pageSize, sort, statuses, fundingCallId } = query();
+    const params: Record<string, string | number | readonly string[]> = {
+      status: statuses,
+      sort,
+      page,
+      pageSize,
+    };
     if (fundingCallId !== undefined) {
       params['fundingCallId'] = fundingCallId;
     }

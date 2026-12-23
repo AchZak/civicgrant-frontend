@@ -288,15 +288,19 @@
       "all": {
         "title": "Applications",
         "heading": "Applications",
+        "introWaiting": "Applications are handled in the order they were submitted: the longest waiting first.",
         "intro": "Submitted applications, the most recently changed first.",
-        "empty": "There are no submitted applications yet."
+        "empty": "There are no submitted applications yet.",
+        "emptyFilter": "No applications match these filters."
       },
       "filter": {
         "status": "Status",
         "allStatuses": "All statuses",
+        "toAssess": "To assess",
         "fundingCall": "Funding call",
         "allFundingCalls": "All funding calls"
       },
+      "replyBy": "Answer by {{ date }}",
       "actions": {
         "newApplication": "New application"
       }

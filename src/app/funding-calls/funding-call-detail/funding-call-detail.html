@@ -25,7 +25,7 @@
           pButton
           outlined
           routerLink="/applications"
-          [queryParams]="{ fundingCallId: fundingCall.id }"
+          [queryParams]="{ fundingCallId: fundingCall.id, status: 'ALL' }"
         >
           <span pButtonLabel>{{ t('fundingCalls.detail.actions.applications') }}</span><svg
             data-p-icon="arrow-right"

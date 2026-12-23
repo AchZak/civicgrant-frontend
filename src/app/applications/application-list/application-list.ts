@@ -8,6 +8,7 @@ import { Select } from 'primeng/select';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { CurrentUser } from '../../auth/current-user';
 import { FundingCall, fundingCallsResource } from '../../funding-calls/funding-calls-api';
+import { LastDayPipe } from '../../funding-calls/last-day-pipe';
 import { CurrentLanguage } from '../../language/current-language';
 import { Option, translatedOptions } from '../../language/translated-options';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
@@ -18,36 +19,20 @@ import { MoneyPipe } from '../../shared/money-pipe';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { Panel } from '../../shared/panel/panel';
-import { applicationStatusKey } from '../application-status';
 import { ApplicationStatusTag } from '../application-status-tag/application-status-tag';
-import { applicationPageResource, ApplicationsQuery, ApplicationStatus } from '../applications-api';
+import { applicationPageResource, ApplicationsQuery } from '../applications-api';
+import {
+  isWaiting,
+  StatusChoice,
+  statusChoiceKey,
+  statusChoiceOf,
+  statusChoices,
+  statusesOf,
+} from '../status-choice';
 
 const pageSize = 20;
 
-const applicantTexts = {
-  heading: 'applications.list.mine.heading',
-  intro: 'applications.list.mine.intro',
-  empty: 'applications.list.mine.empty',
-};
-
-const staffTexts = {
-  heading: 'applications.list.all.heading',
-  intro: 'applications.list.all.intro',
-  empty: 'applications.list.all.empty',
-};
-
-// Staff never see drafts, so those are the statuses they can filter on.
-const staffStatuses: readonly ApplicationStatus[] = [
-  'SUBMITTED',
-  'INFORMATION_REQUESTED',
-  'ASSESSED',
-  'APPROVED',
-  'REJECTED',
-];
-
 const all = 'ALL';
-
-type StatusChoice = ApplicationStatus | typeof all;
 
 // One list for everyone, like the API's: applicants see their own, staff every submitted one.
 @Component({
@@ -63,6 +48,7 @@ type StatusChoice = ApplicationStatus | typeof all;
     BrusselsDatePipe,
     EmptyState,
     FormRow,
+    LastDayPipe,
     LoadError,
     MoneyPipe,
     PageBody,
@@ -83,16 +69,22 @@ export class ApplicationList {
   protected readonly user = inject(CurrentUser);
   protected readonly pageSize = pageSize;
 
-  private readonly statusFilter = computed(() =>
-    staffStatuses.find((status) => status === this.status()),
-  );
+  // Staff start on the work that waits for them.
+  private readonly statusChoice = computed<StatusChoice>(() => {
+    if (!this.user.isStaff()) {
+      return all;
+    }
+    return statusChoiceOf(this.status()) ?? (this.user.isAssessor() ? 'TO_ASSESS' : 'ASSESSED');
+  });
   private readonly fundingCallFilter = computed(() =>
     this.user.isStaff() ? this.fundingCallId() || undefined : undefined,
   );
+  protected readonly longestWaitingFirst = computed(() => isWaiting(this.statusChoice()));
   private readonly query = linkedSignal<ApplicationsQuery>(() => ({
     page: 1,
     pageSize,
-    status: this.statusFilter(),
+    sort: this.longestWaitingFirst() ? 'submittedAt' : '-updatedAt',
+    statuses: statusesOf(this.statusChoice()),
     fundingCallId: this.fundingCallFilter(),
   }));
 
@@ -100,19 +92,31 @@ export class ApplicationList {
   protected readonly items = computed(() => this.applications.value()?.items ?? []);
   protected readonly total = computed(() => this.applications.value()?.total ?? 0);
   protected readonly first = computed(() => (this.query().page - 1) * this.query().pageSize);
-  protected readonly texts = computed(() => (this.user.isStaff() ? staffTexts : applicantTexts));
+  protected readonly texts = computed(() => {
+    if (!this.user.isStaff()) {
+      return {
+        heading: 'applications.list.mine.heading',
+        intro: 'applications.list.mine.intro',
+        empty: 'applications.list.mine.empty',
+      };
+    }
+    const unfiltered = this.statusChoice() === all && this.fundingCallFilter() === undefined;
+    return {
+      heading: 'applications.list.all.heading',
+      intro: this.longestWaitingFirst()
+        ? 'applications.list.all.introWaiting'
+        : 'applications.list.all.intro',
+      empty: unfiltered ? 'applications.list.all.empty' : 'applications.list.all.emptyFilter',
+    };
+  });
 
   protected readonly filter = form(
     linkedSignal(() => ({
-      status: (this.statusFilter() ?? all) as StatusChoice,
+      status: this.statusChoice(),
       fundingCallId: this.fundingCallFilter() ?? all,
     })),
   );
-  protected readonly statusOptions = translatedOptions<StatusChoice>(
-    [all, ...staffStatuses],
-    (choice) =>
-      choice === all ? 'applications.list.filter.allStatuses' : applicationStatusKey(choice),
-  );
+  protected readonly statusOptions = translatedOptions(statusChoices, statusChoiceKey);
 
   // Nobody can apply to a call before it opens, so upcoming calls have no applications.
   private readonly openCalls = fundingCallsResource(() =>
@@ -136,7 +140,7 @@ export class ApplicationList {
   });
 
   protected filterByStatus(choice: StatusChoice): void {
-    this.filterBy({ status: choice === all ? null : choice });
+    this.filterBy({ status: choice });
   }
 
   protected filterByFundingCall(choice: string): void {

@@ -24,7 +24,7 @@ test('an applicant lands on their own applications', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Nieuwe aanvraag' })).toBeVisible();
 });
 
-test('an assessor lands on the submitted applications', async ({ page }) => {
+test('an assessor lands on the applications to assess', async ({ page }) => {
   // given
   await mockApi(page, {
     ...signedInAs('ASSESSOR'),
@@ -36,7 +36,10 @@ test('an assessor lands on the submitted applications', async ({ page }) => {
 
   // then
   await expect(page.getByRole('heading', { name: 'Aanvragen', exact: true })).toBeVisible();
-  await expect(page.getByText('Er zijn nog geen ingediende aanvragen.')).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Status' })).toContainText('Te beoordelen');
+  await expect(
+    page.getByText('Er zijn geen aanvragen die aan deze filters voldoen.'),
+  ).toBeVisible();
   await expect(page.getByRole('link', { name: 'Nieuwe aanvraag' })).toBeHidden();
 });
 
