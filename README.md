@@ -21,9 +21,9 @@ A programme manager's funding calls, in Dutch, open, not open yet and closed, ea
 
 ![The funding calls as cards in three sections, each with its deadline, its maximum per application and a budget meter, in Dutch](docs/screenshots/funding-calls.png)
 
-The applications waiting for an assessor, in Dutch, in the order they were submitted:
+All submitted applications as staff see them, in Dutch, the last changed first. An assessor starts on the ones to assess, the longest waiting first:
 
-![The applications to assess, the longest waiting first, with each organisation's name and, for the one waiting for information, the last day to answer, in Dutch](docs/screenshots/staff-applications.png)
+![Eighteen applications with their organisation, amount and date, each status in its own colour: submitted, information requested with the last day to answer, assessed, approved and rejected, in Dutch](docs/screenshots/staff-applications.png)
 
 A decision maker about to approve a French application, under the assessor's assessment, with the application's history next to it:
 
