@@ -90,6 +90,15 @@ Use Belgian Dutch and Belgian French throughout. English follows UK spelling (fo
 | motivation             | reasons for the decision | motivering            | motivation           | English is a plain-language label for the formal motivation required by the Belgian law of 29 July 1991 on the formal motivation of administrative acts.                                                                                                                                          |
 | decided on             | decided on               | beslist op            | date de la décision  | French uses a noun-based date label; English and Dutch retain the “on / op” construction.                                                                                                                                                                                                         |
 
+## Appeal
+
+| Concept (code)   | English          | Dutch          | French         | Note                                                                                                                 |
+| ---------------- | ---------------- | -------------- | -------------- | -------------------------------------------------------------------------------------------------------------------- |
+| appeal           | appeal           | beroep         | recours        | Verb: “submit an appeal / een beroep instellen / introduire un recours”. Only a rejected applicant sees these texts. |
+| Council of State | Council of State | Raad van State | Conseil d’État | Annuls an unlawful decision, never decides on the application itself.                                                |
+| annul            | annul            | vernietigen    | annuler        |                                                                                                                      |
+| notification     | being notified   | kennisgeving   | notification   | The 60 days start here.                                                                                              |
+
 ## Application history
 
 | Concept (code)              | English                                      | Dutch                                             | French                                      | Note                                                                                                                                                       |

@@ -331,6 +331,7 @@
         "submission": "Introduire",
         "assessment": "Évaluation",
         "decision": "Décision",
+        "appeal": "Pas d'accord avec la décision ?",
         "overview": "Aperçu",
         "history": "Historique"
       },
@@ -464,6 +465,15 @@
         "message": "Une décision est définitive : elle ne peut plus être modifiée ensuite, et une approbation est prélevée sur le budget de l'appel à projets.",
         "accept": "Enregistrer la décision",
         "reject": "Pas encore"
+      }
+    },
+    "appeal": {
+      "deadline": "Vous pouvez demander au Conseil d'État d'annuler cette décision. Introduisez votre recours dans les 60 jours suivant la notification de la décision, de l'une de ces manières :",
+      "byPost": "par lettre recommandée au Conseil d'État, Greffe de la section du contentieux administratif, Rue de la Science 33, 1040 Bruxelles ;",
+      "online": "par voie électronique, via",
+      "scope": "Le Conseil d'État vérifie si la décision est légale. Il ne se prononce pas lui-même sur votre demande.",
+      "actions": {
+        "howItWorks": "Comment introduire un recours"
       }
     }
   },

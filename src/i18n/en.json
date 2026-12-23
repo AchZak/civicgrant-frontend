@@ -331,6 +331,7 @@
         "submission": "Submit",
         "assessment": "Assessment",
         "decision": "Decision",
+        "appeal": "If you disagree with the decision",
         "overview": "Overview",
         "history": "History"
       },
@@ -464,6 +465,15 @@
         "message": "A decision is final: it can't be changed afterwards, and an approval is taken from the funding call's budget.",
         "accept": "Record the decision",
         "reject": "Not yet"
+      }
+    },
+    "appeal": {
+      "deadline": "You can ask the Council of State to annul this decision. Submit your appeal within 60 days of being notified of it, in one of these ways:",
+      "byPost": "by registered letter to the Council of State, Registry of the Administrative Litigation Section, Rue de la Science 33, 1040 Brussels;",
+      "online": "online, through",
+      "scope": "The Council of State checks whether the decision is lawful. It doesn't decide on your application itself.",
+      "actions": {
+        "howItWorks": "How to submit an appeal (in Dutch)"
       }
     }
   },

@@ -24,6 +24,7 @@ import { PageHeader } from '../../shared/page-header/page-header';
 import { PageSkeleton } from '../../shared/page-skeleton/page-skeleton';
 import { Panel } from '../../shared/panel/panel';
 import { resubmittable, serverErrors } from '../../shared/server-errors';
+import { ApplicationAppeal } from '../application-appeal/application-appeal';
 import { ApplicationAssessment } from '../application-assessment/application-assessment';
 import { ApplicationDecision } from '../application-decision/application-decision';
 import { ApplicationStatusTag } from '../application-status-tag/application-status-tag';
@@ -76,6 +77,7 @@ const assessedStatuses: readonly ApplicationStatus[] = ['ASSESSED', 'APPROVED', 
     PageSkeleton,
     Panel,
     ApplicationStatusTag,
+    ApplicationAppeal,
     ApplicationAssessment,
     ApplicationDecision,
     ApplicationDocuments,
@@ -136,6 +138,10 @@ export class ApplicationDetail {
       this.status() === 'APPROVED' ||
       this.status() === 'REJECTED' ||
       (this.user.isDecisionMaker() && this.status() === 'ASSESSED'),
+  );
+
+  protected readonly showsAppeal = computed(
+    () => this.user.isApplicant() && this.status() === 'REJECTED',
   );
 
   protected readonly isDraft = computed(() => this.status() === 'DRAFT');

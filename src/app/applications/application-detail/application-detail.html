@@ -193,6 +193,15 @@
               />
             </app-panel>
           }
+
+          @if (showsAppeal()) {
+            <app-panel
+              headingId="appeal-heading"
+              [heading]="t('applications.detail.sections.appeal')"
+            >
+              <app-application-appeal />
+            </app-panel>
+          }
         </div>
 
         <div class="flex min-w-0 flex-col gap-6">

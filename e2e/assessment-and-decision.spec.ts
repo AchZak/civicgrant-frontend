@@ -132,6 +132,31 @@ test('an assessor can assess without an answer once the date has passed', async 
   await expect(page.getByRole('button', { name: 'Beoordeling registreren' })).toBeVisible();
 });
 
+test('a rejected applicant reads why and how to appeal', async ({ page }) => {
+  // given
+  const application = aSubmittedApplication({ status: 'REJECTED' });
+  const decision: Decision = {
+    outcome: 'REJECTED',
+    rejectionGround: 'INSUFFICIENT_QUALITY',
+    motivation: 'De begroting is niet onderbouwd.',
+    decidedAt: '2026-11-24T16:00:00Z',
+  };
+  await mockApi(page, {
+    ...referenceData(),
+    [`GET /api/v1/applications/${application.id}`]: json(application),
+    [`GET /api/v1/applications/${application.id}/decision`]: json(decision),
+  });
+
+  // when
+  await page.goto(`/applications/${application.id}`);
+
+  // then
+  await expect(page.getByText('De begroting is niet onderbouwd.')).toBeVisible();
+  const appeal = page.getByRole('region', { name: 'Niet akkoord met de beslissing?' });
+  await expect(appeal).toContainText('binnen 60 dagen');
+  await expect(appeal.getByRole('link', { name: 'Hoe u een beroep instelt' })).toBeVisible();
+});
+
 test('a decision maker approves with a motivation and the list shows it approved', async ({
   page,
 }) => {

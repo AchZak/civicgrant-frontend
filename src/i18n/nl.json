@@ -331,6 +331,7 @@
         "submission": "Indienen",
         "assessment": "Beoordeling",
         "decision": "Beslissing",
+        "appeal": "Niet akkoord met de beslissing?",
         "overview": "Overzicht",
         "history": "Historiek"
       },
@@ -464,6 +465,15 @@
         "message": "Een beslissing is definitief: ze kan achteraf niet meer gewijzigd worden, en een goedkeuring gaat af van het budget van de projectoproep.",
         "accept": "Beslissing registreren",
         "reject": "Nog niet"
+      }
+    },
+    "appeal": {
+      "deadline": "U kunt de Raad van State vragen deze beslissing te vernietigen. Dien uw beroep in binnen 60 dagen na de kennisgeving van de beslissing, op een van deze manieren:",
+      "byPost": "per aangetekende brief aan de Raad van State, Griffie van de afdeling Bestuursrechtspraak, Wetenschapsstraat 33, 1040 Brussel;",
+      "online": "elektronisch, via",
+      "scope": "De Raad van State gaat na of de beslissing wettig is. Hij beslist niet zelf over uw aanvraag.",
+      "actions": {
+        "howItWorks": "Hoe u een beroep instelt"
       }
     }
   },
