@@ -14,7 +14,7 @@ const severities: Readonly<Record<ApplicationStatus, StatusSeverity>> = {
   DRAFT: 'secondary',
   SUBMITTED: 'info',
   INFORMATION_REQUESTED: 'warn',
-  ASSESSED: 'warn',
+  ASSESSED: 'contrast',
   APPROVED: 'success',
   REJECTED: 'danger',
 };

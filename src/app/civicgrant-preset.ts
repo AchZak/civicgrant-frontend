@@ -50,6 +50,7 @@ export const civicGrantPreset = definePreset(Aura, {
     },
     tag: {
       root: { fontWeight: '600', padding: '0.1875rem 0.625rem', gap: '0.375rem' },
+      contrast: { background: '{violet.100}', color: '{violet.700}' },
     },
     timeline: {
       event: { minHeight: '0' },
