@@ -81,6 +81,7 @@
     },
     "status": {
       "open": "Open for applications",
+      "budgetUsedUp": "Budget used up",
       "upcoming": "Not open yet",
       "closed": "Closed"
     },
@@ -117,6 +118,7 @@
     "detail": {
       "title": "Funding call",
       "notOpen": "This funding call doesn't accept applications right now.",
+      "budgetUsedUp": "This funding call's budget is used up, so it no longer accepts applications.",
       "nonProfitsOnly": "Only non-profits can apply: associations and foundations. The conditions of this call:",
       "sections": {
         "purpose": "What it's for",
@@ -315,6 +317,7 @@
     },
     "detail": {
       "title": "Application",
+      "budgetUsedUp": "The funding call's budget is used up. You can still read this draft, but you can no longer change or submit it.",
       "submitted": "Your application is submitted. You'll find its status and the decision here.",
       "saved": "Your changes are saved.",
       "sections": {
@@ -468,6 +471,7 @@
       "notTheApplicant": "Only the person who created this application can change it.",
       "applicationNotDraft": "This application has been submitted and can no longer be changed.",
       "fundingCallClosed": "This funding call is closed.",
+      "fundingCallBudgetExhausted": "This funding call's budget is used up, so it no longer accepts applications.",
       "submissionBeforeOpeningDate": "This funding call isn't open for applications yet.",
       "submissionAfterClosingDate": "This funding call has closed and no longer accepts applications.",
       "supportingDocumentRequired": "Attach at least one PDF document before you submit.",

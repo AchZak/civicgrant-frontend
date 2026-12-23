@@ -81,6 +81,7 @@
     },
     "status": {
       "open": "Ouvert aux demandes",
+      "budgetUsedUp": "Budget épuisé",
       "upcoming": "Pas encore ouvert",
       "closed": "Clôturé"
     },
@@ -117,6 +118,7 @@
     "detail": {
       "title": "Appel à projets",
       "notOpen": "Cet appel à projets n'accepte pas de demandes pour le moment.",
+      "budgetUsedUp": "Le budget de cet appel à projets est épuisé. L'appel n'accepte plus de demandes.",
       "nonProfitsOnly": "Seules les organisations sans but lucratif peuvent introduire une demande : associations et fondations. Les conditions de cet appel :",
       "sections": {
         "purpose": "À quoi sert cet appel",
@@ -315,6 +317,7 @@
     },
     "detail": {
       "title": "Demande",
+      "budgetUsedUp": "Le budget de l'appel à projets est épuisé. Vous pouvez encore lire ce brouillon, mais vous ne pouvez plus le modifier ni l'introduire.",
       "submitted": "Votre demande est introduite. Vous trouverez ici son statut et, plus tard, la décision.",
       "saved": "Vos modifications sont enregistrées.",
       "sections": {
@@ -468,6 +471,7 @@
       "notTheApplicant": "Seule la personne qui a créé cette demande peut la modifier.",
       "applicationNotDraft": "Cette demande a été introduite et ne peut plus être modifiée.",
       "fundingCallClosed": "Cet appel à projets est clôturé.",
+      "fundingCallBudgetExhausted": "Le budget de cet appel à projets est épuisé. L'appel n'accepte plus de demandes.",
       "submissionBeforeOpeningDate": "Cet appel à projets n'est pas encore ouvert.",
       "submissionAfterClosingDate": "Cet appel à projets est clôturé et n'accepte plus de demandes.",
       "supportingDocumentRequired": "Joignez au moins un document PDF avant d'introduire votre demande.",

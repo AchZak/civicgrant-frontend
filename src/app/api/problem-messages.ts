@@ -7,6 +7,7 @@ const translatedCodes: ReadonlySet<string> = new Set([
   'notTheApplicant',
   'applicationNotDraft',
   'fundingCallClosed',
+  'fundingCallBudgetExhausted',
   'submissionBeforeOpeningDate',
   'submissionAfterClosingDate',
   'supportingDocumentRequired',

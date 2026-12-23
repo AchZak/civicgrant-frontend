@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ArrowRight } from '@primeicons/angular/arrow-right';
@@ -20,7 +20,7 @@ import { FundingCallStatusTag } from '../funding-call-status-tag/funding-call-st
 import { FundingCallTimeLeft } from '../funding-call-time-left/funding-call-time-left';
 import { fundingCallResource } from '../funding-calls-api';
 import { LastDayPipe } from '../last-day-pipe';
-import { acceptsApplications, fundingCallStatus } from '../submission-period';
+import { fundingCallState } from '../submission-period';
 
 const steps = [
   'fundingCalls.detail.steps.draft',
@@ -59,15 +59,10 @@ export class FundingCallDetail {
   protected readonly user = inject(CurrentUser);
   protected readonly call = fundingCallResource(this.fundingCallId);
   protected readonly localizedTextLang = inject(CurrentLanguage).localizedTextLang;
-  protected readonly status = fundingCallStatus;
+  protected readonly stateOf = fundingCallState;
   protected readonly steps = steps;
 
   private readonly router = inject(Router);
-
-  protected readonly acceptsApplications = computed(() => {
-    const call = this.call.value();
-    return call !== undefined && acceptsApplications(call);
-  });
 
   protected apply(fundingCallId: string): void {
     void this.router.navigate(['/applications/new'], { queryParams: { fundingCallId } });

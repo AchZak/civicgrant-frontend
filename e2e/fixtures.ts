@@ -123,10 +123,15 @@ export function aSummaryOf(application: Application): ApplicationPage['items'][n
     reference: application.reference,
     fundingCallId: application.fundingCallId,
     organisationId: application.organisationId,
+    organisationName: organisation.name,
     status: application.status,
     projectTitle: application.proposal.title,
     requestedAmount: application.proposal.requestedAmount,
     submittedAt: application.submittedAt,
+    replyBy:
+      application.status === 'INFORMATION_REQUESTED'
+        ? application.informationRequest?.replyBy
+        : undefined,
     updatedAt: application.updatedAt,
   };
 }

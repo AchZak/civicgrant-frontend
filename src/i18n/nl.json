@@ -81,6 +81,7 @@
     },
     "status": {
       "open": "Open voor aanvragen",
+      "budgetUsedUp": "Budget uitgeput",
       "upcoming": "Nog niet open",
       "closed": "Afgesloten"
     },
@@ -117,6 +118,7 @@
     "detail": {
       "title": "Projectoproep",
       "notOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
+      "budgetUsedUp": "Het budget van deze projectoproep is uitgeput. De oproep aanvaardt geen aanvragen meer.",
       "nonProfitsOnly": "Alleen organisaties zonder winstoogmerk kunnen een aanvraag indienen: verenigingen en stichtingen. De voorwaarden van deze oproep:",
       "sections": {
         "purpose": "Waarvoor dient deze oproep",
@@ -315,6 +317,7 @@
     },
     "detail": {
       "title": "Aanvraag",
+      "budgetUsedUp": "Het budget van de projectoproep is uitgeput. U kunt dit concept nog lezen, maar niet meer wijzigen of indienen.",
       "submitted": "Uw aanvraag is ingediend. U vindt hier haar status en later de beslissing.",
       "saved": "Uw wijzigingen zijn opgeslagen.",
       "sections": {
@@ -468,6 +471,7 @@
       "notTheApplicant": "Alleen wie deze aanvraag heeft aangemaakt, kan ze wijzigen.",
       "applicationNotDraft": "Deze aanvraag is ingediend en kan niet meer gewijzigd worden.",
       "fundingCallClosed": "Deze projectoproep is afgesloten.",
+      "fundingCallBudgetExhausted": "Het budget van deze projectoproep is uitgeput. De oproep aanvaardt geen aanvragen meer.",
       "submissionBeforeOpeningDate": "Deze projectoproep staat nog niet open voor aanvragen.",
       "submissionAfterClosingDate": "Deze projectoproep is afgesloten en aanvaardt geen aanvragen meer.",
       "supportingDocumentRequired": "Voeg minstens één pdf-document toe voor u indient.",

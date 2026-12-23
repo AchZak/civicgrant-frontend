@@ -1,6 +1,7 @@
 <ng-container *transloco="let t">
   @if (call.hasValue()) {
     @let fundingCall = call.value();
+    @let state = stateOf(fundingCall);
     <app-page-header
       backLink="/funding-calls"
       [backLabel]="t('fundingCalls.detail.actions.backToList')"
@@ -12,8 +13,8 @@
         <button
           pButton
           type="button"
-          [disabled]="!acceptsApplications()"
-          [attr.aria-describedby]="acceptsApplications() ? null : 'call-not-open'"
+          [disabled]="state !== 'OPEN'"
+          [attr.aria-describedby]="state === 'OPEN' ? null : 'call-not-open'"
           (click)="apply(fundingCall.id)"
         >
           <span pButtonLabel>{{ t('fundingCalls.detail.actions.apply') }}</span>
@@ -32,20 +33,22 @@
           ></svg>
         </a>
       }
-      @if (user.isProgrammeManager() && status(fundingCall) === 'UPCOMING') {
+      @if (user.isProgrammeManager() && state === 'UPCOMING') {
         <a pButton outlined routerLink="edit">
           <span pButtonLabel>{{ t('fundingCalls.detail.actions.edit') }}</span>
         </a>
       }
       <div slot="below" class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <app-funding-call-status-tag [status]="status(fundingCall)" />
+        <app-funding-call-status-tag [state]="state" />
         <app-funding-call-time-left [call]="fundingCall" />
       </div>
     </app-page-header>
     <app-page-body>
-      @if (user.isApplicant() && !acceptsApplications()) {
+      @if (user.isApplicant() && state !== 'OPEN') {
         <p-message id="call-not-open" severity="info" class="mb-6">{{
-          t('fundingCalls.detail.notOpen')
+          state === 'BUDGET_USED_UP'
+            ? t('fundingCalls.detail.budgetUsedUp')
+            : t('fundingCalls.detail.notOpen')
         }}</p-message>
       }
 

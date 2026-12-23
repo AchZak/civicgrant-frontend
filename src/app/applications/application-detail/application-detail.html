@@ -21,7 +21,13 @@
         }}</p-message>
       }
 
-      @if (!isDraft()) {
+      @if (isDraft() && budgetUsedUp()) {
+        <p-message severity="info" class="mb-6">{{
+          t('applications.detail.budgetUsedUp')
+        }}</p-message>
+      }
+
+      @if (!editable()) {
         <app-panel flush class="mb-6">
           <dl class="grid gap-px bg-surface-200 sm:auto-cols-fr sm:grid-flow-col">
             <div
@@ -71,7 +77,7 @@
             </app-panel>
           }
 
-          @if (isDraft()) {
+          @if (editable()) {
             <app-panel
               headingId="proposal-heading"
               [heading]="t('applications.detail.sections.proposal')"
@@ -123,12 +129,12 @@
             <app-application-documents
               [applicationId]="current.id"
               [documents]="documents()"
-              [editable]="isDraft()"
+              [editable]="editable()"
               (changed)="application.reload()"
             />
           </app-panel>
 
-          @if (isDraft()) {
+          @if (editable()) {
             <app-panel
               headingId="submit-heading"
               [heading]="t('applications.detail.sections.submission')"
@@ -214,7 +220,7 @@
                   <p-skeleton width="12rem" />
                 }
               </div>
-              @if (!isDraft()) {
+              @if (!editable()) {
                 <div app-detail [label]="t('applications.fields.language')">
                   {{ t(languageKey(current.proposal.language)) }}
                 </div>

@@ -5,7 +5,7 @@ import { CurrentLanguage } from '../../language/current-language';
 import { brusselsDaysUntil } from '../brussels-day';
 import { FundingCall } from '../funding-calls-api';
 import { lastMomentOf } from '../last-day-pipe';
-import { fundingCallStatus } from '../submission-period';
+import { fundingCallState } from '../submission-period';
 
 @Component({
   imports: [TranslocoDirective, Clock],
@@ -19,7 +19,7 @@ export class FundingCallTimeLeft {
 
   protected readonly timeLeft = computed(() => {
     const call = this.call();
-    switch (fundingCallStatus(call)) {
+    switch (fundingCallState(call)) {
       case 'UPCOMING':
         return { key: 'fundingCalls.timeLeft.opens', when: this.daysUntil(call.opensAt) };
       case 'OPEN':

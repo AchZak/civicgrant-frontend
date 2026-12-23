@@ -9,7 +9,7 @@ import { Skeleton } from 'primeng/skeleton';
 import { problemFrom } from '../../api/http-problem';
 import { CurrentUser } from '../../auth/current-user';
 import { fundingCallResource } from '../../funding-calls/funding-calls-api';
-import { acceptsApplications } from '../../funding-calls/submission-period';
+import { acceptsApplications, fundingCallState } from '../../funding-calls/submission-period';
 import { CurrentLanguage } from '../../language/current-language';
 import { organisationResource } from '../../organisations/organisations-api';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
@@ -162,6 +162,12 @@ export class ApplicationDetail {
   protected readonly callOpen = computed(
     () => !this.fundingCall.hasValue() || acceptsApplications(this.fundingCall.value()),
   );
+  protected readonly budgetUsedUp = computed(
+    () =>
+      this.fundingCall.hasValue() &&
+      fundingCallState(this.fundingCall.value()) === 'BUDGET_USED_UP',
+  );
+  protected readonly editable = computed(() => this.isDraft() && !this.budgetUsedUp());
   protected readonly saved = signal(false);
   protected readonly concurrentUpdate = signal(false);
   protected readonly justSubmitted = signal(false);

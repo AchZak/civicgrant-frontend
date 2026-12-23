@@ -16,7 +16,11 @@
           >
             <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
               <p class="text-sm text-muted-color">{{ call.reference }}</p>
-              <app-funding-call-time-left [call]="call" />
+              @if (stateOf(call) === 'BUDGET_USED_UP') {
+                <app-funding-call-status-tag state="BUDGET_USED_UP" />
+              } @else {
+                <app-funding-call-time-left [call]="call" />
+              }
             </div>
             <h3 class="mt-1 text-lg font-semibold">
               <a

@@ -136,7 +136,7 @@ export interface paths {
          * List the applications the caller may see
          * @description Roles: APPLICANT, ASSESSOR, DECISION_MAKER. Applicants see their own
          *     applications; assessors and decision makers see every application except
-         *     drafts. Most recently changed first.
+         *     drafts.
          */
         get: operations["listApplications"];
         put?: never;
@@ -146,9 +146,9 @@ export interface paths {
          *
          *     Problems: 400 `urn:problem-type:belgif:badRequest` with a
          *     `referencedResourceNotFound` issue when the funding call or the organisation
-         *     doesn't exist, `fundingCallClosed`, `legalFormNotEligible`,
-         *     `requestedAmountExceedsCap`, and the proposal problems listed on
-         *     `ProjectProposal`.
+         *     doesn't exist, `fundingCallClosed`, `fundingCallBudgetExhausted`,
+         *     `legalFormNotEligible`, `requestedAmountExceedsCap`, and the proposal
+         *     problems listed on `ProjectProposal`.
          */
         post: operations["createApplication"];
         delete?: never;
@@ -195,9 +195,9 @@ export interface paths {
          * Replace the project proposal of a draft
          * @description Role: APPLICANT, the application's own applicant.
          *
-         *     Problems: 400 `fundingCallClosed`, `requestedAmountExceedsCap`, and the
-         *     proposal problems listed on `ProjectProposal`; 403 `notTheApplicant`;
-         *     409 `applicationNotDraft`.
+         *     Problems: 400 `fundingCallClosed`, `fundingCallBudgetExhausted`,
+         *     `requestedAmountExceedsCap`, and the proposal problems listed on
+         *     `ProjectProposal`; 403 `notTheApplicant`; 409 `applicationNotDraft`.
          */
         put: operations["editApplication"];
         post?: never;
@@ -230,7 +230,8 @@ export interface paths {
          *     for missing information can still add documents.
          *
          *     Problems: 400 `submissionBeforeOpeningDate`, `submissionAfterClosingDate`,
-         *     `supportingDocumentRequired`, `requestedAmountExceedsCap`;
+         *     `fundingCallBudgetExhausted`, `supportingDocumentRequired`,
+         *     `requestedAmountExceedsCap`;
          *     403 `notTheApplicant`; 409 `applicationNotDraft`.
          */
         post: operations["submitApplication"];
@@ -259,7 +260,8 @@ export interface paths {
          *     most 10 MiB per request.
          *
          *     Problems: 400 `documentNotPdf`, `documentEmpty`, `documentTooLarge`,
-         *     `documentNameInvalid`, `fundingCallClosed`; 403 `notTheApplicant`;
+         *     `documentNameInvalid`, `fundingCallClosed`,
+         *     `fundingCallBudgetExhausted`; 403 `notTheApplicant`;
          *     409 `applicationNotDraft`; 413 `urn:problem-type:belgif:payloadTooLarge`
          *     when the request exceeds the upload limit.
          */
@@ -542,6 +544,7 @@ export interface components {
         /**
          * @description A time-boxed call for projects with a fixed budget. The committed budget is the
          *     sum of the amounts granted so far; the remaining budget is the total minus it.
+         *     Once nothing remains the call takes no more applications, even while it's OPEN.
          */
         FundingCall: {
             /** Format: uuid */
@@ -741,6 +744,11 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
         };
+        /**
+         * @default -updatedAt
+         * @enum {string}
+         */
+        ApplicationSort: "-updatedAt" | "submittedAt";
         /** @description The main facts of an application, for lists */
         ApplicationSummary: {
             /** Format: uuid */
@@ -751,6 +759,8 @@ export interface components {
             fundingCallId: string;
             /** Format: uuid */
             organisationId: string;
+            /** @example Buurtwerk vzw */
+            organisationName: string;
             status: components["schemas"]["ApplicationStatus"];
             /** @example Samen tuinieren in de wijk */
             projectTitle: string;
@@ -760,6 +770,12 @@ export interface components {
              * @description Absent while the application is a draft
              */
             submittedAt?: string;
+            /**
+             * Format: date-time
+             * @description Present while the application is INFORMATION_REQUESTED: from this moment on it
+             *     can be assessed without a reply
+             */
+            replyBy?: string;
             /** Format: date-time */
             updatedAt: string;
         };
@@ -1150,12 +1166,18 @@ export interface components {
          *     are accepted.
          */
         EnterpriseNumber: string;
-        /** @description Only applications in this status */
-        StatusFilter: components["schemas"]["ApplicationStatus"];
+        /** @description Only applications in one of these statuses */
+        StatusFilter: components["schemas"]["ApplicationStatus"][];
         /** @description Only funding calls in this status; the open calls when left out */
         FundingCallStatusFilter: components["schemas"]["FundingCallStatus"];
         /** @description Only applications to this funding call */
         FundingCallFilter: string;
+        /**
+         * @description `-updatedAt` lists the last changed first. `submittedAt` lists the first
+         *     submitted first: the order in which applications are handled. Drafts, which
+         *     have no submission date, then come last.
+         */
+        ApplicationSort: components["schemas"]["ApplicationSort"];
         /** @description The page to return, starting at 1 */
         Page: number;
         /** @description The maximum number of items per page */
@@ -1377,10 +1399,16 @@ export interface operations {
     listApplications: {
         parameters: {
             query?: {
-                /** @description Only applications in this status */
+                /** @description Only applications in one of these statuses */
                 status?: components["parameters"]["StatusFilter"];
                 /** @description Only applications to this funding call */
                 fundingCallId?: components["parameters"]["FundingCallFilter"];
+                /**
+                 * @description `-updatedAt` lists the last changed first. `submittedAt` lists the first
+                 *     submitted first: the order in which applications are handled. Drafts, which
+                 *     have no submission date, then come last.
+                 */
+                sort?: components["parameters"]["ApplicationSort"];
                 /** @description The page to return, starting at 1 */
                 page?: components["parameters"]["Page"];
                 /** @description The maximum number of items per page */

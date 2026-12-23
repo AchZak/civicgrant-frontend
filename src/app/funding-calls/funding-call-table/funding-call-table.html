@@ -27,6 +27,9 @@
               >{{ call.title | localized }}</a
             >
             <p class="mt-0.5 text-muted-color">{{ call.reference }}</p>
+            @if (stateOf(call) === 'BUDGET_USED_UP') {
+              <app-funding-call-status-tag class="mt-1 block" state="BUDGET_USED_UP" />
+            }
           </td>
           <td>
             @if (upcoming()) {
