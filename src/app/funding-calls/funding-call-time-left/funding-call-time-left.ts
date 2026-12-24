@@ -7,6 +7,9 @@ import { FundingCallSummary } from '../funding-calls-api';
 import { lastMomentOf } from '../last-day-pipe';
 import { fundingCallState } from '../submission-period';
 
+// Further away, the date next to it says enough.
+const daysWorthCounting = 30;
+
 @Component({
   imports: [TranslocoDirective, Clock],
   selector: 'app-funding-call-time-left',
@@ -21,19 +24,20 @@ export class FundingCallTimeLeft {
     const call = this.call();
     switch (fundingCallState(call)) {
       case 'UPCOMING':
-        return { key: 'fundingCalls.timeLeft.opens', when: this.daysUntil(call.opensAt) };
+        return this.countdown('fundingCalls.timeLeft.opens', call.opensAt);
       case 'OPEN':
-        return {
-          key: 'fundingCalls.timeLeft.closes',
-          when: this.daysUntil(lastMomentOf(call.closesAt)),
-        };
+        return this.countdown('fundingCalls.timeLeft.closes', lastMomentOf(call.closesAt));
       default:
         return undefined;
     }
   });
 
-  private daysUntil(instant: string): string {
+  private countdown(key: string, instant: string): { key: string; when: string } | undefined {
+    const days = brusselsDaysUntil(instant);
+    if (days > daysWorthCounting) {
+      return undefined;
+    }
     const relativeTime = new Intl.RelativeTimeFormat(this.locale(), { numeric: 'auto' });
-    return relativeTime.format(brusselsDaysUntil(instant), 'day');
+    return { key, when: relativeTime.format(days, 'day') };
   }
 }
