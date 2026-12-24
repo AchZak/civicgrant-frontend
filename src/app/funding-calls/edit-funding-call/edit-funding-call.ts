@@ -4,10 +4,10 @@ import { Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Save } from '@primeicons/angular/save';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
-import { Message } from 'primeng/message';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { LoadError } from '../../shared/load-error/load-error';
+import { Notice } from '../../shared/notice/notice';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { PageSkeleton } from '../../shared/page-skeleton/page-skeleton';
@@ -32,7 +32,7 @@ import { fundingCallStatus } from '../submission-period';
     Save,
     ButtonDirective,
     ButtonLabel,
-    Message,
+    Notice,
     BusyIcon,
     FormErrors,
     LoadError,

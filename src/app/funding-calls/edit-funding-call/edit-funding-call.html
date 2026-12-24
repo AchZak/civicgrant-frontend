@@ -26,7 +26,7 @@
           </form>
         </app-panel>
       } @else {
-        <p-message severity="info">{{ t('problems.code.fundingCallAlreadyOpen') }}</p-message>
+        <app-notice>{{ t('problems.code.fundingCallAlreadyOpen') }}</app-notice>
       }
     </app-page-body>
   } @else if (call.error(); as error) {

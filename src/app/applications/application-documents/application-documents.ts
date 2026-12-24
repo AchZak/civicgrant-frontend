@@ -4,11 +4,11 @@ import { FilePdf } from '@primeicons/angular/file-pdf';
 import { Trash } from '@primeicons/angular/trash';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { FileUpload, FileUploadHandlerEvent } from 'primeng/fileupload';
-import { Message } from 'primeng/message';
 import { ProgressBar } from 'primeng/progressbar';
 import { problemFrom } from '../../api/http-problem';
 import { problemKey } from '../../api/problem-messages';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
+import { Notice } from '../../shared/notice/notice';
 import { ApplicationsApi, SupportingDocument } from '../applications-api';
 import { FileSizePipe } from '../file-size-pipe';
 import { saveFile } from '../save-file';
@@ -23,7 +23,7 @@ const tenMegabytes = 10 * 1024 * 1024;
     ButtonDirective,
     ButtonLabel,
     FileUpload,
-    Message,
+    Notice,
     ProgressBar,
     BrusselsDatePipe,
     FileSizePipe,

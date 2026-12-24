@@ -44,11 +44,11 @@
     </app-page-header>
     <app-page-body>
       @if (user.isApplicant() && state !== 'OPEN') {
-        <p-message severity="info" class="mb-6">{{
+        <app-notice class="mb-6">{{
           state === 'BUDGET_USED_UP'
             ? t('fundingCalls.detail.budgetUsedUp')
             : t('fundingCalls.detail.notOpen')
-        }}</p-message>
+        }}</app-notice>
       }
 
       <app-panel flush>

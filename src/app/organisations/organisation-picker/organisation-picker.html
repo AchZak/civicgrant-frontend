@@ -46,9 +46,9 @@
 
     @if (unregisteredNumber(); as enterpriseNumber) {
       <form [formRoot]="registerForm" class="mt-6 flex flex-col gap-4">
-        <p-message severity="info">{{
+        <app-notice>{{
           t('organisations.picker.notRegistered', { enterpriseNumber: format(enterpriseNumber) })
-        }}</p-message>
+        }}</app-notice>
         <app-form-row
           [label]="t('organisations.fields.name')"
           controlId="organisation-name"

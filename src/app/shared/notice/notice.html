@@ -1,0 +1,16 @@
+<p-message [severity]="severity()">
+  <ng-template #icon>
+    @switch (severity()) {
+      @case ('info') {
+        <svg data-p-icon="info-circle" [size]="16" class="mt-0.5 shrink-0 self-start"></svg>
+      }
+      @case ('success') {
+        <svg data-p-icon="check-circle" [size]="16" class="mt-0.5 shrink-0 self-start"></svg>
+      }
+      @case ('error') {
+        <svg data-p-icon="exclamation-circle" [size]="16" class="mt-0.5 shrink-0 self-start"></svg>
+      }
+    }
+  </ng-template>
+  <ng-content />
+</p-message>

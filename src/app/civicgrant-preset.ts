@@ -45,6 +45,14 @@ export const civicGrantPreset = definePreset(Aura, {
       row: { hoverBackground: '{surface.50}' },
       bodyCell: { padding: '0.875rem 1.25rem' },
     },
+    // Aura's 600 on its own light background is under WCAG AA for green and red.
+    message: {
+      root: { borderRadius: '{border.radius.lg}' },
+      content: { padding: '0.75rem 1rem', gap: '0.625rem' },
+      info: { background: '{primary.50}', borderColor: '{primary.200}', color: '{primary.800}' },
+      success: { color: '{green.700}' },
+      error: { color: '{red.700}' },
+    },
     metergroup: {
       meters: { background: '{surface.200}', size: '0.5rem' },
     },

@@ -6,7 +6,6 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { Refresh } from '@primeicons/angular/refresh';
 import { Save } from '@primeicons/angular/save';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
-import { Message } from 'primeng/message';
 import { Skeleton } from 'primeng/skeleton';
 import { problemFrom } from '../../api/http-problem';
 import { CurrentUser } from '../../auth/current-user';
@@ -21,6 +20,7 @@ import { FormErrors } from '../../shared/form-errors/form-errors';
 import { LoadError } from '../../shared/load-error/load-error';
 import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
+import { Notice } from '../../shared/notice/notice';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { PageSkeleton } from '../../shared/page-skeleton/page-skeleton';
@@ -73,7 +73,7 @@ const statusesStaffWorkOn: readonly ApplicationStatus[] = [
     Save,
     ButtonDirective,
     ButtonLabel,
-    Message,
+    Notice,
     Skeleton,
     BrusselsDatePipe,
     BusyIcon,

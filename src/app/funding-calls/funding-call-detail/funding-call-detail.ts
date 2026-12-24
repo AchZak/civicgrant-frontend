@@ -6,7 +6,6 @@ import { Language } from '@primeicons/angular/language';
 import { List } from '@primeicons/angular/list';
 import { Pencil } from '@primeicons/angular/pencil';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
-import { Message } from 'primeng/message';
 import { CurrentUser } from '../../auth/current-user';
 import { CurrentLanguage } from '../../language/current-language';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
@@ -14,6 +13,7 @@ import { Detail } from '../../shared/detail/detail';
 import { LoadError } from '../../shared/load-error/load-error';
 import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
+import { Notice } from '../../shared/notice/notice';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { PageSkeleton } from '../../shared/page-skeleton/page-skeleton';
@@ -41,7 +41,7 @@ const steps = [
     Pencil,
     ButtonDirective,
     ButtonLabel,
-    Message,
+    Notice,
     BrusselsDatePipe,
     Detail,
     LastDayPipe,

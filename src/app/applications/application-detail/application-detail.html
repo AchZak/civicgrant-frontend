@@ -17,21 +17,17 @@
     </app-page-header>
     <app-page-body>
       @if (justSubmitted()) {
-        <p-message severity="success" class="mb-6">{{
+        <app-notice severity="success" class="mb-6">{{
           t('applications.detail.submitted')
-        }}</p-message>
+        }}</app-notice>
       }
 
       @if (conflictOfInterest()) {
-        <p-message severity="info" class="mb-6">{{
-          t('problems.code.conflictOfInterest')
-        }}</p-message>
+        <app-notice class="mb-6">{{ t('problems.code.conflictOfInterest') }}</app-notice>
       }
 
       @if (isDraft() && budgetUsedUp()) {
-        <p-message severity="info" class="mb-6">{{
-          t('applications.detail.budgetUsedUp')
-        }}</p-message>
+        <app-notice class="mb-6">{{ t('applications.detail.budgetUsedUp') }}</app-notice>
       }
 
       @if (!editable()) {

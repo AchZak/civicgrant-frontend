@@ -6,13 +6,13 @@ import { Plus } from '@primeicons/angular/plus';
 import { Search } from '@primeicons/angular/search';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
-import { Message } from 'primeng/message';
 import { Select } from 'primeng/select';
 import { codeKey } from '../../api/problem-messages';
 import { translatedOptions } from '../../language/translated-options';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
+import { Notice } from '../../shared/notice/notice';
 import { onceTouched, resubmittable, serverErrors } from '../../shared/server-errors';
 import { formatEnterpriseNumber, parseEnterpriseNumber } from '../enterprise-number';
 import { legalFormKey, legalForms } from '../legal-form';
@@ -34,7 +34,7 @@ const enterpriseNumberCodes = {
     ButtonDirective,
     ButtonLabel,
     InputText,
-    Message,
+    Notice,
     Select,
     BusyIcon,
     FormErrors,
