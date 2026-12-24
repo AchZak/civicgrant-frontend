@@ -35,14 +35,27 @@ export function resubmittable<T extends object>({
     ignoreValidators: 'all',
     action: async (fields, detail) => {
       const form = fields();
-      if (form.errorSummary().some((error) => error.kind !== 'server')) {
+      const firstBroken = form.errorSummary().find((error) => error.kind !== 'server');
+      if (firstBroken) {
+        focusOn(firstBroken.fieldTree);
         return undefined;
       }
       // A new object with the same values clears the errors above the form.
       (form.value as WritableSignal<T>).update((value) => ({ ...value }));
-      return action(fields, detail);
+      const result = await action(fields, detail);
+      const refused = [result ?? []].flat().find((error) => error.fieldTree !== undefined);
+      focusOn(refused?.fieldTree);
+      return result;
     },
   };
+}
+
+// Angular's focusBoundControl() does nothing on a PrimeNG element: only the input inside it takes focus.
+function focusOn(field: ReadonlyFieldTree<unknown> | undefined): void {
+  const element = field?.().formFieldBindings()[0]?.element;
+  const control = element?.querySelector<HTMLElement>('input, [role=combobox]') ?? element;
+  control?.focus({ preventScroll: true });
+  control?.scrollIntoView({ block: 'center' });
 }
 
 export function onceTouched(context: { readonly state: { touched(): boolean } }): boolean {
