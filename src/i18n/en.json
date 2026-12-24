@@ -133,6 +133,7 @@
       "title": "Funding call",
       "notOpen": "This funding call doesn't accept applications right now.",
       "budgetUsedUp": "This funding call's budget is used up, so it no longer accepts applications.",
+      "publishedLanguages": "Published in Dutch and French only",
       "nonProfitsOnly": "Only non-profits can apply: associations and foundations. The conditions of this call:",
       "sections": {
         "purpose": "What it's for",
@@ -426,6 +427,7 @@
         "lastDayRequired": "Choose the last day to answer."
       },
       "actions": {
+        "request": "Ask for information",
         "ask": "Send the question",
         "reply": "Send the answer"
       }

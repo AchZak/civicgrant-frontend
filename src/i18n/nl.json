@@ -133,6 +133,7 @@
       "title": "Projectoproep",
       "notOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
       "budgetUsedUp": "Het budget van deze projectoproep is uitgeput. De oproep aanvaardt geen aanvragen meer.",
+      "publishedLanguages": "Alleen gepubliceerd in het Nederlands en het Frans",
       "nonProfitsOnly": "Alleen organisaties zonder winstoogmerk kunnen een aanvraag indienen: verenigingen en stichtingen. De voorwaarden van deze oproep:",
       "sections": {
         "purpose": "Waarvoor dient deze oproep",
@@ -426,6 +427,7 @@
         "lastDayRequired": "Kies de laatste dag om te antwoorden."
       },
       "actions": {
+        "request": "Informatie vragen",
         "ask": "Vraag versturen",
         "reply": "Antwoord versturen"
       }

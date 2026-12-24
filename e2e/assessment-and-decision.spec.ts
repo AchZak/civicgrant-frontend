@@ -101,6 +101,7 @@ test('an assessor asks for missing information and has to wait for the answer', 
   await openAsAssessor(page, aSubmittedApplicationOfSomeoneElse());
 
   // when
+  await page.getByRole('button', { name: 'Informatie vragen' }).click();
   await page.getByLabel('Vraag', { exact: true }).fill('Waar zijn de statuten van de vzw?');
   await page.getByRole('button', { name: 'Kies een datum' }).click();
   await page.getByRole('gridcell', { name: 'woensdag, december 16, 2026' }).click();
@@ -140,7 +141,7 @@ test('an assessor reads why they cannot assess their own application', async ({ 
 
   // then
   await expect(page.getByText('die u zelf hebt ingediend', { exact: false })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Vraag versturen' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Informatie vragen' })).toBeHidden();
   await expect(page.getByRole('button', { name: 'Beoordeling registreren' })).toBeHidden();
 });
 

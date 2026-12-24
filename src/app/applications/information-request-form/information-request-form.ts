@@ -1,6 +1,8 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { ChevronDown } from '@primeicons/angular/chevron-down';
+import { ChevronUp } from '@primeicons/angular/chevron-up';
 import { Send } from '@primeicons/angular/send';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { DatePicker } from 'primeng/datepicker';
@@ -25,6 +27,8 @@ import {
     FormField,
     FormRoot,
     TranslocoDirective,
+    ChevronDown,
+    ChevronUp,
     Send,
     ButtonDirective,
     ButtonLabel,
@@ -43,6 +47,7 @@ export class InformationRequestForm {
 
   private readonly api = inject(ApplicationsApi);
 
+  protected readonly asking = signal(false);
   protected readonly firstDay = firstDayToReplyBy();
   protected readonly lastDay = lastDayToReplyBy();
 

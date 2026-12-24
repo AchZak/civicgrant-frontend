@@ -50,21 +50,28 @@
   } @else if (resource.error(); as error) {
     <app-load-error [error]="error" />
   } @else if (canAssess()) {
-    <form [formRoot]="assessmentForm" class="flex max-w-2xl flex-col gap-6">
+    <form [formRoot]="assessmentForm" class="flex max-w-3xl flex-col gap-6">
       <fieldset>
-        <legend class="mb-3 text-sm font-semibold text-surface-900">
+        <legend class="mb-1 text-sm font-semibold text-surface-900">
           {{ t('applications.assessment.fields.conditions') }}
         </legend>
-        <div class="flex flex-col gap-5">
+        <div class="flex flex-col divide-y divide-surface-200">
           @for (condition of conditions(); track condition.id; let position = $index) {
             @let met = assessmentForm.conditionChecks[position].met;
-            <fieldset [attr.aria-describedby]="'condition-' + position + '-errors'">
-              <legend class="mb-2 text-sm" [attr.lang]="localizedTextLang()">
+            <!-- Only a floated legend takes part in the fieldset's flex row. -->
+            <fieldset
+              class="flex flex-wrap items-center gap-x-6 gap-y-2 py-3"
+              [attr.aria-describedby]="'condition-' + position + '-errors'"
+            >
+              <legend
+                class="float-left w-full text-sm sm:w-auto sm:flex-1"
+                [attr.lang]="localizedTextLang()"
+              >
                 {{ condition.text | localized }}
               </legend>
-              <div class="flex flex-wrap gap-3">
+              <div class="flex gap-2">
                 @for (answer of answers; track answer.value) {
-                  <label app-choice [for]="'condition-' + position + '-' + answer.value">
+                  <label app-choice compact [for]="'condition-' + position + '-' + answer.value">
                     <p-radiobutton
                       [inputId]="'condition-' + position + '-' + answer.value"
                       [value]="answer.value"
@@ -75,6 +82,7 @@
                 }
               </div>
               <app-field-errors
+                class="w-full empty:hidden"
                 [id]="'condition-' + position + '-errors'"
                 [errors]="met().errors()"
               />

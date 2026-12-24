@@ -133,6 +133,7 @@
       "title": "Appel à projets",
       "notOpen": "Cet appel à projets n'accepte pas de demandes pour le moment.",
       "budgetUsedUp": "Le budget de cet appel à projets est épuisé. L'appel n'accepte plus de demandes.",
+      "publishedLanguages": "Publié en néerlandais et en français uniquement",
       "nonProfitsOnly": "Seules les organisations sans but lucratif peuvent introduire une demande : associations et fondations. Les conditions de cet appel :",
       "sections": {
         "purpose": "À quoi sert cet appel",
@@ -426,6 +427,7 @@
         "lastDayRequired": "Choisissez le dernier jour pour répondre."
       },
       "actions": {
+        "request": "Demander des informations",
         "ask": "Envoyer la question",
         "reply": "Envoyer la réponse"
       }
