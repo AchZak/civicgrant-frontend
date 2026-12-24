@@ -27,6 +27,7 @@ import { PageHeader } from '../../shared/page-header/page-header';
 import { PageSkeleton } from '../../shared/page-skeleton/page-skeleton';
 import { Panel } from '../../shared/panel/panel';
 import { resubmittable, serverErrors } from '../../shared/server-errors';
+import { warnIfUnsaved } from '../../shared/unsaved-changes';
 import { ApplicationAppeal } from '../application-appeal/application-appeal';
 import { ApplicationAssessment } from '../application-assessment/application-assessment';
 import { ApplicationDecision } from '../application-decision/application-decision';
@@ -241,6 +242,10 @@ export class ApplicationDetail {
       },
     }),
   });
+
+  constructor() {
+    warnIfUnsaved(this.proposalForm);
+  }
 
   protected readonly localizedTextLang = inject(CurrentLanguage).localizedTextLang;
   protected readonly languageKey = languageKey;

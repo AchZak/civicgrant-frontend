@@ -15,13 +15,14 @@ import { CurrentLanguage } from '../../language/current-language';
 import { translatedOptions } from '../../language/translated-options';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { Choice } from '../../shared/choice/choice';
+import { confirmed, confirmTexts } from '../../shared/confirm';
 import { FieldErrors } from '../../shared/field-errors/field-errors';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
 import { MoneyPipe } from '../../shared/money-pipe';
 import { resubmittable, serverErrors } from '../../shared/server-errors';
+import { warnIfUnsaved } from '../../shared/unsaved-changes';
 import { Application, ApplicationsApi } from '../applications-api';
-import { confirmTexts } from '../confirm-texts';
 import {
   decisionFieldOfCode,
   decisionFields,
@@ -89,6 +90,7 @@ export class DecisionForm {
           this.recording.set(true);
           try {
             await this.api.decide(this.application().id, request);
+            fields().reset();
             this.changed.emit();
             return undefined;
           } catch (error) {
@@ -102,19 +104,20 @@ export class DecisionForm {
     },
   );
 
+  constructor() {
+    warnIfUnsaved(this.decisionForm);
+  }
+
   protected reload(): void {
     this.conflict.set(false);
     this.changed.emit();
   }
 
-  // A decision is final, so it's confirmed first; closing the dialog counts as "not yet".
+  // A decision is final, so it's confirmed first.
   private confirmed(): Promise<boolean> {
-    return new Promise((resolve) =>
-      this.confirmation.confirm({
-        ...confirmTexts(this.transloco, 'applications.decision.confirm'),
-        accept: () => resolve(true),
-        reject: () => resolve(false),
-      }),
+    return confirmed(
+      this.confirmation,
+      confirmTexts(this.transloco, 'applications.decision.confirm'),
     );
   }
 }

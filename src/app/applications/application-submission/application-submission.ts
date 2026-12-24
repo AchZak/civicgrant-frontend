@@ -7,9 +7,9 @@ import { ConfirmDialog } from 'primeng/confirmdialog';
 import { problemFrom } from '../../api/http-problem';
 import { codeKey, problemKey } from '../../api/problem-messages';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
+import { confirmTexts } from '../../shared/confirm';
 import { Notice } from '../../shared/notice/notice';
 import { Application, ApplicationsApi } from '../applications-api';
-import { confirmTexts } from '../confirm-texts';
 
 @Component({
   imports: [

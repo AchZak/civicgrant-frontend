@@ -8,6 +8,7 @@ import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
 import { resubmittable, serverErrors } from '../../shared/server-errors';
+import { warnIfUnsaved } from '../../shared/unsaved-changes';
 import { ApplicationDocuments } from '../application-documents/application-documents';
 import { Application, ApplicationsApi } from '../applications-api';
 import {
@@ -49,6 +50,7 @@ export class InformationReplyForm {
       action: async (fields) => {
         try {
           await this.api.replyToInformationRequest(this.application().id, fields().value());
+          fields().reset();
           this.replied.emit();
           return undefined;
         } catch (error) {
@@ -57,4 +59,8 @@ export class InformationReplyForm {
       },
     }),
   });
+
+  constructor() {
+    warnIfUnsaved(this.answerForm);
+  }
 }

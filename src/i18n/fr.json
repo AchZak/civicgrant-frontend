@@ -41,6 +41,14 @@
         "signOut": "Se déconnecter"
       }
     },
+    "unsavedChanges": {
+      "confirm": {
+        "heading": "Quitter sans enregistrer ?",
+        "message": "Vos modifications sur cette page ne sont pas encore enregistrées. Si vous quittez la page, elles seront perdues.",
+        "accept": "Quitter la page",
+        "reject": "Rester sur la page"
+      }
+    },
     "notFound": {
       "title": "Page introuvable",
       "heading": "Page introuvable",

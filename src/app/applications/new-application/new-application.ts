@@ -22,6 +22,7 @@ import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { Panel } from '../../shared/panel/panel';
 import { resubmittable, serverErrors } from '../../shared/server-errors';
+import { warnIfUnsaved } from '../../shared/unsaved-changes';
 import { ApplicationsApi } from '../applications-api';
 import {
   emptyProposal,
@@ -93,4 +94,8 @@ export class NewApplication {
       },
     }),
   });
+
+  constructor() {
+    warnIfUnsaved(this.draftForm);
+  }
 }

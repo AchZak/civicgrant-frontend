@@ -11,6 +11,7 @@ import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
 import { resubmittable, serverErrors } from '../../shared/server-errors';
+import { warnIfUnsaved } from '../../shared/unsaved-changes';
 import { ApplicationsApi } from '../applications-api';
 import {
   emptyQuestion,
@@ -60,6 +61,7 @@ export class InformationRequestForm {
         }
         try {
           await this.api.requestInformation(this.applicationId(), request);
+          fields().reset();
           this.requested.emit();
           return undefined;
         } catch (error) {
@@ -68,4 +70,8 @@ export class InformationRequestForm {
       },
     }),
   });
+
+  constructor() {
+    warnIfUnsaved(this.questionForm);
+  }
 }

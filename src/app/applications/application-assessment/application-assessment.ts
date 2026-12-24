@@ -25,6 +25,7 @@ import { LoadError } from '../../shared/load-error/load-error';
 import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
 import { resubmittable, serverErrors } from '../../shared/server-errors';
+import { warnIfUnsaved } from '../../shared/unsaved-changes';
 import { Application, ApplicationsApi, Assessment } from '../applications-api';
 import {
   assessmentFieldOfCode,
@@ -113,6 +114,7 @@ export class ApplicationAssessment {
           this.conflict.set(false);
           try {
             await this.api.recordAssessment(this.application().id, request);
+            fields().reset();
             this.changed.emit();
             return undefined;
           } catch (error) {
@@ -123,6 +125,10 @@ export class ApplicationAssessment {
       }),
     },
   );
+
+  constructor() {
+    warnIfUnsaved(this.assessmentForm);
+  }
 
   protected reload(): void {
     this.conflict.set(false);

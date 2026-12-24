@@ -12,6 +12,7 @@ import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { PageSkeleton } from '../../shared/page-skeleton/page-skeleton';
 import { resubmittable, serverErrors } from '../../shared/server-errors';
+import { warnIfUnsaved } from '../../shared/unsaved-changes';
 import {
   correctFundingCallRequestOf,
   emptyFundingCallContent,
@@ -75,4 +76,8 @@ export class EditFundingCall {
       },
     }),
   });
+
+  constructor() {
+    warnIfUnsaved(this.contentForm);
+  }
 }

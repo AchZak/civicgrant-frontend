@@ -41,6 +41,14 @@
         "signOut": "Afmelden"
       }
     },
+    "unsavedChanges": {
+      "confirm": {
+        "heading": "Weggaan zonder op te slaan?",
+        "message": "Uw wijzigingen op deze pagina zijn nog niet opgeslagen. Als u weggaat, gaan ze verloren.",
+        "accept": "Pagina verlaten",
+        "reject": "Op deze pagina blijven"
+      }
+    },
     "notFound": {
       "title": "Pagina niet gevonden",
       "heading": "Pagina niet gevonden",

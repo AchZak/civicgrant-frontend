@@ -11,8 +11,10 @@ import {
   TitleStrategy,
   withComponentInputBinding,
   withInMemoryScrolling,
+  withRouterConfig,
 } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
+import { ConfirmationService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
 import { API_BASE_URL, apiBaseUrlInterceptor } from './api/api-base-url';
 import { routes } from './app.routes';
@@ -38,6 +40,8 @@ export function appConfig(
         routes,
         withComponentInputBinding(),
         withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+        // Staying on a page after the browser's back button keeps the history as it was.
+        withRouterConfig({ canceledNavigationResolution: 'computed' }),
       ),
       { provide: TitleStrategy, useExisting: TranslatedTitleStrategy },
       provideHttpClient(
@@ -59,6 +63,7 @@ export function appConfig(
       }),
       provideAppInitializer(() => inject(CurrentLanguage).use(language)),
       provideAppInitializer(() => inject(CurrentUser).load()),
+      ConfirmationService,
       providePrimeNG({
         license: config.primeUiLicenseKey,
         // A panel clips what sticks out of it, so menus and calendars open on the body.

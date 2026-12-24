@@ -41,6 +41,14 @@
         "signOut": "Sign out"
       }
     },
+    "unsavedChanges": {
+      "confirm": {
+        "heading": "Leave without saving?",
+        "message": "Your changes on this page aren't saved yet. If you leave, they're lost.",
+        "accept": "Leave the page",
+        "reject": "Stay on the page"
+      }
+    },
     "notFound": {
       "title": "Page not found",
       "heading": "Page not found",

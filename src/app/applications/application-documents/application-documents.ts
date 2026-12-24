@@ -11,9 +11,9 @@ import { problemFrom } from '../../api/http-problem';
 import { problemKey } from '../../api/problem-messages';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
+import { confirmTexts } from '../../shared/confirm';
 import { Notice } from '../../shared/notice/notice';
 import { ApplicationsApi, SupportingDocument } from '../applications-api';
-import { confirmTexts } from '../confirm-texts';
 import { FileSizePipe } from '../file-size-pipe';
 import { saveFile } from '../save-file';
 

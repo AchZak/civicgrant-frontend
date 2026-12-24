@@ -11,6 +11,7 @@ import { FormRow } from '../../shared/form-row/form-row';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { resubmittable, serverErrors } from '../../shared/server-errors';
+import { warnIfUnsaved } from '../../shared/unsaved-changes';
 import {
   emptyFundingCallContent,
   fundingCallContentFields,
@@ -74,4 +75,8 @@ export class NewFundingCall {
       }),
     },
   );
+
+  constructor() {
+    warnIfUnsaved(this.openingForm);
+  }
 }

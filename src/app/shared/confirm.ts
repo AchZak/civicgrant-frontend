@@ -1,5 +1,5 @@
 import { TranslocoService } from '@jsverse/transloco';
-import { Confirmation } from 'primeng/api';
+import { Confirmation, ConfirmationService } from 'primeng/api';
 
 interface ConfirmTexts {
   readonly heading: string;
@@ -22,4 +22,18 @@ export function confirmTexts(
     rejectLabel: texts.reject,
     rejectButtonProps: { outlined: true },
   };
+}
+
+// Closing the dialog counts as a no.
+export function confirmed(
+  confirmation: ConfirmationService,
+  options: Confirmation,
+): Promise<boolean> {
+  return new Promise((resolve) =>
+    confirmation.confirm({
+      ...options,
+      accept: () => resolve(true),
+      reject: () => resolve(false),
+    }),
+  );
 }
