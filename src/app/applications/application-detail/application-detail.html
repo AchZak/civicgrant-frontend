@@ -7,12 +7,13 @@
       [heading]="current.proposal.title"
       [intro]="current.reference"
     >
-      <app-application-status-tag [status]="current.status" />
-      <app-application-progress
-        slot="below"
-        [application]="current"
-        [history]="history.hasValue() ? history.value().items : []"
-      />
+      <div slot="below" class="mt-4">
+        <app-application-status-tag [status]="current.status" />
+        <app-application-progress
+          [application]="current"
+          [history]="history.hasValue() ? history.value().items : []"
+        />
+      </div>
     </app-page-header>
     <app-page-body>
       @if (justSubmitted()) {

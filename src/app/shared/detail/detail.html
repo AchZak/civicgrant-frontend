@@ -1,8 +1,7 @@
 <dt class="text-sm text-muted-color">{{ label() }}</dt>
 <dd
-  class="mt-0.5 font-semibold text-surface-900"
-  [class.text-xl]="prominent()"
-  [class.tracking-tight]="prominent()"
+  class="mt-0.5 text-surface-900"
+  [class]="prominent() ? 'text-xl font-semibold tracking-tight' : 'font-medium'"
 >
   <ng-content />
 </dd>
