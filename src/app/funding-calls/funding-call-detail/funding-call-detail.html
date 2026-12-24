@@ -9,7 +9,7 @@
       [headingLang]="localizedTextLang()"
       [intro]="fundingCall.reference"
     >
-      @if (user.isApplicant() && state === 'OPEN') {
+      @if (canApply()) {
         <button pButton type="button" (click)="apply(fundingCall.id)">
           <svg data-p-icon="file-plus" [size]="14"></svg>
           <span pButtonLabel>{{ t('fundingCalls.detail.actions.apply') }}</span>
@@ -33,6 +33,12 @@
             <svg data-p-icon="list" [size]="14"></svg>
             {{ t('fundingCalls.detail.actions.applications') }}
           </a>
+        }
+        @if (localizedTextLang()) {
+          <p class="flex items-center gap-1.5 text-sm text-muted-color">
+            <svg data-p-icon="language" [size]="14"></svg>
+            {{ t('fundingCalls.detail.publishedLanguages') }}
+          </p>
         }
       </div>
     </app-page-header>
@@ -74,63 +80,75 @@
         </dl>
       </app-panel>
 
-      <app-panel
-        class="mt-6"
-        headingId="purpose-heading"
-        [heading]="t('fundingCalls.detail.sections.purpose')"
-      >
-        <p class="max-w-3xl leading-relaxed whitespace-pre-line" [attr.lang]="localizedTextLang()">
-          {{ fundingCall.purpose | localized }}
-        </p>
-      </app-panel>
+      <div class="mt-6 grid items-start gap-6 lg:grid-cols-3">
+        <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
+          <app-panel
+            headingId="purpose-heading"
+            [heading]="t('fundingCalls.detail.sections.purpose')"
+          >
+            <p class="leading-relaxed whitespace-pre-line" [attr.lang]="localizedTextLang()">
+              {{ fundingCall.purpose | localized }}
+            </p>
+          </app-panel>
 
-      <app-panel
-        class="mt-6"
-        headingId="conditions-heading"
-        [heading]="t('fundingCalls.detail.sections.conditions')"
-      >
-        <p>{{ t('fundingCalls.detail.nonProfitsOnly') }}</p>
-        <ul
-          class="mt-3 flex max-w-3xl list-disc flex-col gap-2 pl-5"
-          [attr.lang]="localizedTextLang()"
-        >
-          @for (condition of fundingCall.conditions; track condition.id) {
-            <li>{{ condition.text | localized }}</li>
+          <app-panel
+            headingId="conditions-heading"
+            [heading]="t('fundingCalls.detail.sections.conditions')"
+          >
+            <p>{{ t('fundingCalls.detail.nonProfitsOnly') }}</p>
+            <ul class="mt-3 flex list-disc flex-col gap-2 pl-5" [attr.lang]="localizedTextLang()">
+              @for (condition of fundingCall.conditions; track condition.id) {
+                <li>{{ condition.text | localized }}</li>
+              }
+            </ul>
+          </app-panel>
+        </div>
+
+        <div class="flex min-w-0 flex-col gap-6">
+          <app-panel
+            headingId="budget-heading"
+            [heading]="t('fundingCalls.detail.sections.budget')"
+          >
+            <app-funding-call-budget-meter [call]="fundingCall" />
+            <dl class="mt-6 grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+              <div app-detail [label]="t('fundingCalls.fields.committedBudget')">
+                {{ fundingCall.committedBudget | money }}
+              </div>
+              <div app-detail [label]="t('fundingCalls.fields.remainingBudget')">
+                {{ fundingCall.remainingBudget | money }}
+              </div>
+              <div app-detail [label]="t('fundingCalls.fields.totalBudget')">
+                {{ fundingCall.totalBudget | money }}
+              </div>
+            </dl>
+          </app-panel>
+
+          @if (canApply()) {
+            <app-panel
+              headingId="steps-heading"
+              [heading]="t('fundingCalls.detail.sections.steps')"
+            >
+              <ol class="grid gap-6 sm:grid-cols-3 lg:grid-cols-1">
+                @for (step of steps; track step) {
+                  <li class="flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      class="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary-50 text-sm font-semibold text-primary"
+                      >{{ $index + 1 }}</span
+                    >
+                    <div class="text-sm">
+                      <h3 class="mt-1 font-semibold text-surface-900">
+                        {{ t(step + '.heading') }}
+                      </h3>
+                      <p class="mt-1 text-muted-color">{{ t(step + '.text') }}</p>
+                    </div>
+                  </li>
+                }
+              </ol>
+            </app-panel>
           }
-        </ul>
-      </app-panel>
-
-      <app-panel
-        class="mt-6"
-        headingId="budget-heading"
-        [heading]="t('fundingCalls.detail.sections.budget')"
-      >
-        <app-funding-call-budget [call]="fundingCall" />
-      </app-panel>
-
-      @if (user.isApplicant()) {
-        <app-panel
-          class="mt-6"
-          headingId="steps-heading"
-          [heading]="t('fundingCalls.detail.sections.steps')"
-        >
-          <ol class="grid gap-6 sm:grid-cols-3">
-            @for (step of steps; track step) {
-              <li class="flex gap-3">
-                <span
-                  aria-hidden="true"
-                  class="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary-50 text-sm font-semibold text-primary"
-                  >{{ $index + 1 }}</span
-                >
-                <div class="text-sm">
-                  <h3 class="mt-1 font-semibold text-surface-900">{{ t(step + '.heading') }}</h3>
-                  <p class="mt-1 text-muted-color">{{ t(step + '.text') }}</p>
-                </div>
-              </li>
-            }
-          </ol>
-        </app-panel>
-      }
+        </div>
+      </div>
     </app-page-body>
   } @else if (call.error(); as error) {
     <app-page-body><app-load-error [error]="error" /></app-page-body>

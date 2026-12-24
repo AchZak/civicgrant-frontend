@@ -1,7 +1,8 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { FilePlus } from '@primeicons/angular/file-plus';
+import { Language } from '@primeicons/angular/language';
 import { List } from '@primeicons/angular/list';
 import { Pencil } from '@primeicons/angular/pencil';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
@@ -17,12 +18,12 @@ import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { PageSkeleton } from '../../shared/page-skeleton/page-skeleton';
 import { Panel } from '../../shared/panel/panel';
-import { FundingCallBudget } from '../funding-call-budget/funding-call-budget';
+import { FundingCallBudgetMeter } from '../funding-call-budget-meter/funding-call-budget-meter';
 import { FundingCallStatusTag } from '../funding-call-status-tag/funding-call-status-tag';
 import { FundingCallTimeLeft } from '../funding-call-time-left/funding-call-time-left';
 import { fundingCallResource } from '../funding-calls-api';
 import { LastDayPipe } from '../last-day-pipe';
-import { fundingCallState } from '../submission-period';
+import { acceptsApplications, fundingCallState } from '../submission-period';
 
 const steps = [
   'fundingCalls.detail.steps.draft',
@@ -35,6 +36,7 @@ const steps = [
     RouterLink,
     TranslocoDirective,
     FilePlus,
+    Language,
     List,
     Pencil,
     ButtonDirective,
@@ -50,7 +52,7 @@ const steps = [
     PageHeader,
     PageSkeleton,
     Panel,
-    FundingCallBudget,
+    FundingCallBudgetMeter,
     FundingCallStatusTag,
     FundingCallTimeLeft,
   ],
@@ -63,6 +65,9 @@ export class FundingCallDetail {
   protected readonly user = inject(CurrentUser);
   protected readonly call = fundingCallResource(this.fundingCallId);
   protected readonly localizedTextLang = inject(CurrentLanguage).localizedTextLang;
+  protected readonly canApply = computed(
+    () => this.user.isApplicant() && this.call.hasValue() && acceptsApplications(this.call.value()),
+  );
   protected readonly stateOf = fundingCallState;
   protected readonly steps = steps;
 

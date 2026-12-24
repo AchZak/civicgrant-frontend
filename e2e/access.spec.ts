@@ -67,7 +67,7 @@ test('a programme manager lands on every funding call and filters them by status
   await expect(page.getByRole('heading', { name: 'Projectoproepen', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Projectoproep lanceren' })).toBeVisible();
   await expect(page.getByRole('row')).toContainText([
-    'Resterend budget',
+    'Reeds toegekend',
     /Buurtprojecten 2026.*Open voor aanvragen/,
     /Groene daken 2025.*Afgesloten/,
   ]);
@@ -78,7 +78,7 @@ test('a programme manager lands on every funding call and filters them by status
 
   // then
   await expect(page).toHaveURL(/\/funding-calls\?status=CLOSED$/);
-  await expect(page.getByRole('row')).toContainText(['Resterend budget', 'Groene daken 2025']);
+  await expect(page.getByRole('row')).toContainText(['Reeds toegekend', 'Groene daken 2025']);
 });
 
 test('an assessor who opens a page for applicants is refused', async ({ page }) => {

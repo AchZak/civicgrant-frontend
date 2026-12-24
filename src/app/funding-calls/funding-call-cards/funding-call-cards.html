@@ -2,14 +2,13 @@
   @if (calls.error(); as error) {
     <app-load-error [error]="error" />
   } @else if (calls.hasValue()) {
-    @let items = calls.value().items;
-    @if (items.length === 0) {
+    @if (cards().length === 0) {
       <app-panel>
         <app-empty-state [message]="t('fundingCalls.list.empty.open')" />
       </app-panel>
     } @else {
       <ul class="grid gap-6 lg:grid-cols-2">
-        @for (call of items; track call.id) {
+        @for (call of cards(); track call.id) {
           <!-- The link's after element covers the card, so the whole card opens the call. -->
           <li
             class="relative rounded-lg border border-surface bg-surface-0 p-5 shadow-xs transition-shadow hover:border-primary-300 hover:shadow-md sm:p-6"
@@ -38,7 +37,8 @@
                 {{ call.maxAmountPerApplication | money }}
               </div>
             </dl>
-            <app-funding-call-budget [call]="call" />
+            <p class="text-sm text-muted-color">{{ t('fundingCalls.fields.committedBudget') }}</p>
+            <app-funding-call-budget class="mt-0.5 block" [call]="call" />
           </li>
         }
       </ul>

@@ -14,7 +14,7 @@ import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
 import { latestValue } from '../../shared/paged-list/latest-value';
 import { PagedList } from '../../shared/paged-list/paged-list';
-import { FundingCallBudgetMeter } from '../funding-call-budget-meter/funding-call-budget-meter';
+import { FundingCallBudget } from '../funding-call-budget/funding-call-budget';
 import { FundingCallStatusTag } from '../funding-call-status-tag/funding-call-status-tag';
 import { FundingCallTimeLeft } from '../funding-call-time-left/funding-call-time-left';
 import { fundingCallPageResource, FundingCallsQuery } from '../funding-calls-api';
@@ -46,7 +46,7 @@ const emptyKeys: Readonly<Record<StatusChoice, string>> = {
     BrusselsDatePipe,
     EmptyState,
     FormRow,
-    FundingCallBudgetMeter,
+    FundingCallBudget,
     FundingCallStatusTag,
     FundingCallTimeLeft,
     LastDayPipe,
