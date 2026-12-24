@@ -32,10 +32,16 @@
     ></textarea>
   </app-form-row>
 
+  @let cap = capPerApplication();
   <div class="grid gap-6 sm:grid-cols-2">
     <app-form-row
       [label]="t('applications.fields.requestedAmount')"
       controlId="requested-amount"
+      [hint]="
+        cap === undefined
+          ? undefined
+          : t('applications.hints.requestedAmount', { amount: (cap | money) })
+      "
       [errors]="fields().requestedAmount().errors()"
     >
       <p-inputnumber
@@ -43,15 +49,10 @@
         mode="currency"
         currency="EUR"
         fluid
-        ariaDescribedBy="requested-amount-cap requested-amount-errors"
+        ariaDescribedBy="requested-amount-hint requested-amount-errors"
         [locale]="locale()"
         [formField]="fields().requestedAmount"
       />
-      @if (capPerApplication(); as cap) {
-        <small id="requested-amount-cap" class="text-muted-color">{{
-          t('applications.hints.requestedAmount', { amount: (cap | money) })
-        }}</small>
-      }
     </app-form-row>
 
     <app-form-row
@@ -71,19 +72,21 @@
     </app-form-row>
   </div>
 
-  <app-form-row
-    [label]="t('applications.fields.language')"
-    controlId="project-language"
-    [errors]="fields().language().errors()"
-  >
-    <p-select
-      inputId="project-language"
-      ariaLabelledBy="project-language-label"
-      optionLabel="label"
-      optionValue="value"
-      class="sm:w-1/2"
-      [options]="languages()"
-      [formField]="fields().language"
-    />
-  </app-form-row>
+  <div class="grid gap-6 sm:grid-cols-2">
+    <app-form-row
+      [label]="t('applications.fields.language')"
+      controlId="project-language"
+      [errors]="fields().language().errors()"
+    >
+      <p-select
+        inputId="project-language"
+        ariaLabelledBy="project-language-label"
+        optionLabel="label"
+        optionValue="value"
+        fluid
+        [options]="languages()"
+        [formField]="fields().language"
+      />
+    </app-form-row>
+  </div>
 </div>

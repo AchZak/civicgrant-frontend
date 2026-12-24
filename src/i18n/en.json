@@ -167,7 +167,11 @@
       }
     },
     "form": {
-      "conditions": "Conditions of the funding call",
+      "sections": {
+        "content": "Title and purpose",
+        "conditions": "Conditions",
+        "periodAndBudget": "Period and budget"
+      },
       "condition": "Condition {{ number }}",
       "actions": {
         "addCondition": "Add a condition",

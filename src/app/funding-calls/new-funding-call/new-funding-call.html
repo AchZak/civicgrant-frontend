@@ -4,40 +4,41 @@
     [backLabel]="t('fundingCalls.detail.actions.backToList')"
     [heading]="t('fundingCalls.new.heading')"
     [intro]="t('fundingCalls.new.intro')"
-  /><app-page-body>
-    <app-panel class="max-w-3xl">
-      <form [formRoot]="openingForm" class="flex flex-col gap-6">
-        <app-form-row
-          [label]="t('fundingCalls.fields.reference')"
-          controlId="reference"
-          [hint]="t('fundingCalls.hints.reference')"
-          [errors]="openingForm.reference().errors()"
-        >
-          <input
-            pInputText
-            id="reference"
-            class="sm:w-1/2"
-            autocomplete="off"
-            aria-describedby="reference-hint reference-errors"
-            [attr.aria-invalid]="openingForm.reference().invalid()"
-            [formField]="openingForm.reference"
-          />
-        </app-form-row>
-
-        <app-funding-call-form [fields]="openingForm.content" />
-
-        <app-form-errors [errors]="openingForm().errors()" />
-        <div>
-          <button pButton type="submit" [disabled]="openingForm().submitting()">
-            @if (openingForm().submitting()) {
-              <app-busy-icon />
-            } @else {
-              <svg data-p-icon="megaphone" [size]="14"></svg>
-            }
-            <span pButtonLabel>{{ t('fundingCalls.new.actions.open') }}</span>
-          </button>
+  />
+  <app-page-body>
+    <form [formRoot]="openingForm" class="flex max-w-4xl flex-col gap-6">
+      <app-funding-call-form [fields]="openingForm.content">
+        <div class="grid gap-6 sm:grid-cols-2">
+          <app-form-row
+            [label]="t('fundingCalls.fields.reference')"
+            controlId="reference"
+            [hint]="t('fundingCalls.hints.reference')"
+            [errors]="openingForm.reference().errors()"
+          >
+            <input
+              pInputText
+              fluid
+              id="reference"
+              autocomplete="off"
+              aria-describedby="reference-hint reference-errors"
+              [attr.aria-invalid]="openingForm.reference().invalid()"
+              [formField]="openingForm.reference"
+            />
+          </app-form-row>
         </div>
-      </form>
-    </app-panel>
+      </app-funding-call-form>
+
+      <app-form-errors [errors]="openingForm().errors()" />
+      <div>
+        <button pButton type="submit" [disabled]="openingForm().submitting()">
+          @if (openingForm().submitting()) {
+            <app-busy-icon />
+          } @else {
+            <svg data-p-icon="megaphone" [size]="14"></svg>
+          }
+          <span pButtonLabel>{{ t('fundingCalls.new.actions.open') }}</span>
+        </button>
+      </div>
+    </form>
   </app-page-body></ng-container
 >

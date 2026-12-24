@@ -11,7 +11,6 @@ import { Notice } from '../../shared/notice/notice';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { PageSkeleton } from '../../shared/page-skeleton/page-skeleton';
-import { Panel } from '../../shared/panel/panel';
 import { resubmittable, serverErrors } from '../../shared/server-errors';
 import {
   correctFundingCallRequestOf,
@@ -39,7 +38,6 @@ import { fundingCallStatus } from '../submission-period';
     PageBody,
     PageHeader,
     PageSkeleton,
-    Panel,
     FundingCallForm,
   ],
   selector: 'app-edit-funding-call',

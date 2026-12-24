@@ -8,23 +8,21 @@
     />
     <app-page-body>
       @if (editable()) {
-        <app-panel class="max-w-3xl">
-          <form [formRoot]="contentForm" class="flex flex-col gap-6">
-            <app-funding-call-form [fields]="contentForm" />
+        <form [formRoot]="contentForm" class="flex max-w-4xl flex-col gap-6">
+          <app-funding-call-form [fields]="contentForm" />
 
-            <app-form-errors [errors]="contentForm().errors()" />
-            <div>
-              <button pButton type="submit" [disabled]="contentForm().submitting()">
-                @if (contentForm().submitting()) {
-                  <app-busy-icon />
-                } @else {
-                  <svg data-p-icon="save" [size]="14"></svg>
-                }
-                <span pButtonLabel>{{ t('fundingCalls.edit.actions.save') }}</span>
-              </button>
-            </div>
-          </form>
-        </app-panel>
+          <app-form-errors [errors]="contentForm().errors()" />
+          <div>
+            <button pButton type="submit" [disabled]="contentForm().submitting()">
+              @if (contentForm().submitting()) {
+                <app-busy-icon />
+              } @else {
+                <svg data-p-icon="save" [size]="14"></svg>
+              }
+              <span pButtonLabel>{{ t('fundingCalls.edit.actions.save') }}</span>
+            </button>
+          </div>
+        </form>
       } @else {
         <app-notice>{{ t('problems.code.fundingCallAlreadyOpen') }}</app-notice>
       }

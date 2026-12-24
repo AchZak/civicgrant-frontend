@@ -167,7 +167,11 @@
       }
     },
     "form": {
-      "conditions": "Voorwaarden van de projectoproep",
+      "sections": {
+        "content": "Titel en doel",
+        "conditions": "Voorwaarden",
+        "periodAndBudget": "Periode en budget"
+      },
       "condition": "Voorwaarde {{ number }}",
       "actions": {
         "addCondition": "Voorwaarde toevoegen",

@@ -10,7 +10,6 @@ import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
-import { Panel } from '../../shared/panel/panel';
 import { resubmittable, serverErrors } from '../../shared/server-errors';
 import {
   emptyFundingCallContent,
@@ -38,7 +37,6 @@ import { FundingCallsApi } from '../funding-calls-api';
     FormRow,
     PageBody,
     PageHeader,
-    Panel,
     FundingCallForm,
   ],
   selector: 'app-new-funding-call',

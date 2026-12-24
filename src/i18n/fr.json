@@ -167,7 +167,11 @@
       }
     },
     "form": {
-      "conditions": "Conditions de l'appel à projets",
+      "sections": {
+        "content": "Titre et objectif",
+        "conditions": "Conditions",
+        "periodAndBudget": "Période et budget"
+      },
       "condition": "Condition {{ number }}",
       "actions": {
         "addCondition": "Ajouter une condition",

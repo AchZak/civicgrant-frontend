@@ -10,6 +10,7 @@ import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';
 import { CurrentLanguage } from '../../language/current-language';
 import { FormRow } from '../../shared/form-row/form-row';
+import { Panel } from '../../shared/panel/panel';
 import { emptyText, FundingCallContentModel, maxConditions } from '../funding-call-content';
 
 // In the language of the field, whatever language the screen is in.
@@ -31,6 +32,7 @@ const conditionExample = {
     InputText,
     Textarea,
     FormRow,
+    Panel,
   ],
   selector: 'app-funding-call-form',
   templateUrl: './funding-call-form.html',

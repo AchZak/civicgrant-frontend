@@ -41,7 +41,7 @@
     </ng-template>
     <ng-template #content let-entry>
       <div class="pt-1 pb-5 text-sm">
-        <p class="font-medium text-surface-900">{{ t(stepKey(entry.step)) }}</p>
+        <p class="font-medium text-balance text-surface-900">{{ t(stepKey(entry.step)) }}</p>
         <p class="mt-0.5 text-muted-color">
           <time [attr.datetime]="entry.occurredAt">{{ entry.occurredAt | brusselsDate }}</time>
         </p>

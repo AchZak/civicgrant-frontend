@@ -5,9 +5,9 @@
     class="text-sm font-semibold text-surface-900"
     >{{ label() }}</label
   >
-  @if (hint(); as hint) {
-    <small [id]="controlId() + '-hint'" class="-mt-1 text-muted-color">{{ hint }}</small>
-  }
   <ng-content />
+  @if (hint(); as hint) {
+    <small [id]="controlId() + '-hint'" class="text-muted-color">{{ hint }}</small>
+  }
   <app-field-errors [id]="controlId() + '-errors'" [errors]="errors()" />
 </div>
