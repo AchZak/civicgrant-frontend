@@ -1,10 +1,12 @@
 import { Component, computed, input } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { CheckCircle } from '@primeicons/angular/check-circle';
+import { Clock } from '@primeicons/angular/clock';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
-import { ApplicationStatus, HistoryEntry, HistoryStep } from '../applications-api';
+import { Application, ApplicationStatus, HistoryEntry, HistoryStep } from '../applications-api';
+import { isReplyAwaited } from '../information-request';
 
-type StageState = 'done' | 'current' | 'upcoming';
+type StageState = 'done' | 'current' | 'waiting' | 'upcoming';
 
 interface Stage {
   readonly labelKey: string;
@@ -29,19 +31,20 @@ const stagesDone: Readonly<Record<ApplicationStatus, number>> = {
 };
 
 @Component({
-  imports: [TranslocoDirective, CheckCircle, BrusselsDatePipe],
+  imports: [TranslocoDirective, CheckCircle, Clock, BrusselsDatePipe],
   selector: 'app-application-progress',
   templateUrl: './application-progress.html',
 })
 export class ApplicationProgress {
-  readonly status = input.required<ApplicationStatus>();
+  readonly application = input.required<Application>();
   readonly history = input.required<readonly HistoryEntry[]>();
 
   protected readonly stages = computed<Stage[]>(() => {
-    const done = stagesDone[this.status()];
+    const done = stagesDone[this.application().status];
+    const underway = isReplyAwaited(this.application()) ? 'waiting' : 'current';
     return stages.map(({ labelKey, doneBy }, index) => ({
       labelKey,
-      state: index < done ? 'done' : index === done ? 'current' : 'upcoming',
+      state: index < done ? 'done' : index === done ? underway : 'upcoming',
       doneAt: this.history().find(({ step }) => doneBy.includes(step))?.occurredAt,
     }));
   });

@@ -364,6 +364,7 @@
         "decision": "Beslissing"
       },
       "current": "Bezig",
+      "waiting": "Wacht op antwoord",
       "upcoming": "Nog niet gestart",
       "ariaLabels": {
         "stages": "Voortgang van de aanvraag"

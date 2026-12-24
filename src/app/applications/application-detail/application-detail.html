@@ -10,7 +10,7 @@
       <app-application-status-tag [status]="current.status" />
       <app-application-progress
         slot="below"
-        [status]="current.status"
+        [application]="current"
         [history]="history.hasValue() ? history.value().items : []"
       />
     </app-page-header>

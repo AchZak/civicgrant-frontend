@@ -364,6 +364,7 @@
         "decision": "Decision"
       },
       "current": "In progress",
+      "waiting": "Waiting for an answer",
       "upcoming": "Not started yet",
       "ariaLabels": {
         "stages": "Progress of the application"

@@ -364,6 +364,7 @@
         "decision": "Décision"
       },
       "current": "En cours",
+      "waiting": "En attente de réponse",
       "upcoming": "Pas encore commencé",
       "ariaLabels": {
         "stages": "Avancement de la demande"
