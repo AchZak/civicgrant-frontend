@@ -89,6 +89,7 @@ export function aDraft(changes: Partial<Application> = {}): Application {
     reference: 'CG-2026-000042',
     fundingCallId: fundingCall.id,
     organisationId: organisation.id,
+    ownApplication: true,
     status: 'DRAFT',
     proposal,
     documents: [],
@@ -105,6 +106,12 @@ export function aSubmittedApplication(changes: Partial<Application> = {}): Appli
     submittedAt: '2026-11-24T11:00:00Z',
     ...changes,
   });
+}
+
+export function aSubmittedApplicationOfSomeoneElse(
+  changes: Partial<Application> = {},
+): Application {
+  return aSubmittedApplication({ ownApplication: false, ...changes });
 }
 
 export function anApprovalAssessment(): Assessment {

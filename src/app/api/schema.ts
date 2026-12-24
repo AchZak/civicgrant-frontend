@@ -782,6 +782,11 @@ export interface components {
             fundingCallId: string;
             /** Format: uuid */
             organisationId: string;
+            /**
+             * @description Whether the caller is its applicant: the only one who may change it, and never
+             *     the one who assesses it or decides on it
+             */
+            ownApplication: boolean;
             status: components["schemas"]["ApplicationStatus"];
             proposal: components["schemas"]["ProjectProposal"];
             documents: components["schemas"]["SupportingDocument"][];

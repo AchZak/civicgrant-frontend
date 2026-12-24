@@ -55,6 +55,11 @@ import {
 import { ProposalForm } from '../proposal-form/proposal-form';
 
 const assessedStatuses: readonly ApplicationStatus[] = ['ASSESSED', 'APPROVED', 'REJECTED'];
+const statusesStaffWorkOn: readonly ApplicationStatus[] = [
+  'SUBMITTED',
+  'INFORMATION_REQUESTED',
+  'ASSESSED',
+];
 
 @Component({
   imports: [
@@ -116,14 +121,32 @@ export class ApplicationDetail {
     return status !== undefined && assessedStatuses.includes(status);
   });
 
+  // Someone can be staff and apply too, so what they may do here depends on whose application it is.
+  private readonly ownApplication = computed(
+    () => this.application.hasValue() && this.application.value().ownApplication,
+  );
+  protected readonly conflictOfInterest = computed(() => {
+    const status = this.status();
+    return (
+      this.user.isStaff() &&
+      this.ownApplication() &&
+      status !== undefined &&
+      statusesStaffWorkOn.includes(status)
+    );
+  });
+
   // Applicants never see the assessment; the API refuses it to them.
+  private readonly seesAssessment = computed(
+    () => this.user.isStaff() && !this.ownApplication() && this.assessed(),
+  );
   protected readonly assessment = assessmentResource(() =>
-    this.user.isStaff() && this.assessed() ? this.applicationId() : undefined,
+    this.seesAssessment() ? this.applicationId() : undefined,
   );
   protected readonly showsAssessment = computed(
     () =>
-      (this.user.isStaff() && this.assessed()) ||
+      this.seesAssessment() ||
       (this.user.isAssessor() &&
+        !this.ownApplication() &&
         this.application.hasValue() &&
         isReadyToAssess(this.application.value())),
   );
@@ -131,6 +154,7 @@ export class ApplicationDetail {
   protected readonly canRequestInformation = computed(
     () =>
       this.user.isAssessor() &&
+      !this.ownApplication() &&
       this.application.hasValue() &&
       this.application.value().status === 'SUBMITTED' &&
       this.application.value().informationRequest === undefined,
@@ -139,16 +163,16 @@ export class ApplicationDetail {
     () =>
       this.status() === 'APPROVED' ||
       this.status() === 'REJECTED' ||
-      (this.user.isDecisionMaker() && this.status() === 'ASSESSED'),
+      (this.user.isDecisionMaker() && !this.ownApplication() && this.status() === 'ASSESSED'),
   );
 
   protected readonly showsAppeal = computed(
-    () => this.user.isApplicant() && this.status() === 'REJECTED',
+    () => this.ownApplication() && this.status() === 'REJECTED',
   );
 
   protected readonly isDraft = computed(() => this.status() === 'DRAFT');
   protected readonly canReply = computed(
-    () => this.user.isApplicant() && this.status() === 'INFORMATION_REQUESTED',
+    () => this.ownApplication() && this.status() === 'INFORMATION_REQUESTED',
   );
   // While the applicant replies, the panel with the question shows what they add.
   protected readonly documents = computed(() => {

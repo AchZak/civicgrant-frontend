@@ -21,6 +21,12 @@
         }}</p-message>
       }
 
+      @if (conflictOfInterest()) {
+        <p-message severity="info" class="mb-6">{{
+          t('problems.code.conflictOfInterest')
+        }}</p-message>
+      }
+
       @if (isDraft() && budgetUsedUp()) {
         <p-message severity="info" class="mb-6">{{
           t('applications.detail.budgetUsedUp')

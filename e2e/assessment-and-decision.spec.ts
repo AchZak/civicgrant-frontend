@@ -6,6 +6,7 @@ import {
   Assessment,
   AssessmentRequest,
   aSubmittedApplication,
+  aSubmittedApplicationOfSomeoneElse,
   Decision,
   expect,
   FundingCall,
@@ -25,7 +26,7 @@ const notFound = aProblem('belgif:resourceNotFound', 404);
 async function openAsAssessor(page: Page, application: Application): Promise<void> {
   let assessment: Assessment | undefined;
   await mockApi(page, {
-    ...signedInAs('ASSESSOR'),
+    ...signedInAs('APPLICANT', 'ASSESSOR'),
     ...referenceData(),
     [`GET /api/v1/applications/${application.id}`]: (route) => route.fulfill({ json: application }),
     [`GET /api/v1/applications/${application.id}/assessment`]: (route) =>
@@ -55,7 +56,7 @@ function conditionGroup(page: Page, condition: FundingCall['conditions'][number]
 
 test('an assessor records an assessment and sees the application assessed', async ({ page }) => {
   // given
-  await openAsAssessor(page, aSubmittedApplication());
+  await openAsAssessor(page, aSubmittedApplicationOfSomeoneElse());
 
   // when
   for (const condition of fundingCall.conditions) {
@@ -76,7 +77,7 @@ test('an assessor records that an application misses a condition and is not elig
   page,
 }) => {
   // given
-  await openAsAssessor(page, aSubmittedApplication());
+  await openAsAssessor(page, aSubmittedApplicationOfSomeoneElse());
 
   // when
   const [first, second] = fundingCall.conditions;
@@ -97,7 +98,7 @@ test('an assessor asks for missing information and has to wait for the answer', 
 }) => {
   // given
   await page.clock.setFixedTime('2026-11-25T09:00:00Z');
-  await openAsAssessor(page, aSubmittedApplication());
+  await openAsAssessor(page, aSubmittedApplicationOfSomeoneElse());
 
   // when
   await page.getByLabel('Vraag', { exact: true }).fill('Waar zijn de statuten van de vzw?');
@@ -110,6 +111,7 @@ test('an assessor asks for missing information and has to wait for the answer', 
   await expect(page.getByText('Waar zijn de statuten van de vzw?')).toBeVisible();
   await expect(page.getByText('16 december 2026', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Vraag versturen' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Antwoord versturen' })).toBeHidden();
   await expect(page.getByRole('button', { name: 'Beoordeling registreren' })).toBeHidden();
 });
 
@@ -117,7 +119,7 @@ test('an assessor can assess without an answer once the date has passed', async 
   // when
   await openAsAssessor(
     page,
-    aSubmittedApplication({
+    aSubmittedApplicationOfSomeoneElse({
       status: 'INFORMATION_REQUESTED',
       informationRequest: {
         question: 'Waar zijn de statuten van de vzw?',
@@ -130,6 +132,16 @@ test('an assessor can assess without an answer once the date has passed', async 
   // then
   await expect(page.getByText('Er is geen antwoord ontvangen.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Beoordeling registreren' })).toBeVisible();
+});
+
+test('an assessor reads why they cannot assess their own application', async ({ page }) => {
+  // when
+  await openAsAssessor(page, aSubmittedApplication());
+
+  // then
+  await expect(page.getByText('die u zelf hebt ingediend', { exact: false })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Vraag versturen' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Beoordeling registreren' })).toBeHidden();
 });
 
 test('a rejected applicant reads why and how to appeal', async ({ page }) => {
@@ -161,7 +173,7 @@ test('a decision maker approves with a motivation and the list shows it approved
   page,
 }) => {
   // given
-  let application: Application = aSubmittedApplication({ status: 'ASSESSED' });
+  let application: Application = aSubmittedApplicationOfSomeoneElse({ status: 'ASSESSED' });
   let decision: Decision | undefined;
   await mockApi(page, {
     ...signedInAs('DECISION_MAKER'),
