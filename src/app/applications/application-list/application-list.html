@@ -58,13 +58,13 @@
           <ng-template #header>
             <tr class="text-sm">
               <th scope="col">{{ t('applications.fields.project') }}</th>
-              <th scope="col" class="hidden sm:table-cell">
+              <th scope="col" class="hidden lg:table-cell">
                 {{ t('applications.fields.status') }}
               </th>
-              <th scope="col" class="hidden text-right whitespace-nowrap sm:table-cell">
+              <th scope="col" class="hidden text-right whitespace-nowrap md:table-cell">
                 {{ t('applications.fields.requestedAmount') }}
               </th>
-              <th scope="col" class="hidden whitespace-nowrap sm:table-cell">
+              <th scope="col" class="hidden whitespace-nowrap md:table-cell">
                 {{
                   longestWaitingFirst()
                     ? t('applications.fields.submittedAt')
@@ -99,20 +99,20 @@
                   <span class="whitespace-nowrap">{{ application.reference }}</span>
                   <span>{{ application.organisationName }}</span>
                 </p>
-                <p class="mt-0.5 flex flex-wrap gap-x-3 text-muted-color sm:hidden">
+                <p class="mt-0.5 flex flex-wrap gap-x-3 text-muted-color md:hidden">
                   <span>{{ application.requestedAmount | money }}</span><span>{{
                     date | brusselsDate: 'date'
                   }}</span>
                 </p>
-                <div class="mt-2 sm:hidden"><ng-container [ngTemplateOutlet]="status" /></div>
+                <div class="mt-2 lg:hidden"><ng-container [ngTemplateOutlet]="status" /></div>
               </td>
-              <td class="hidden sm:table-cell"><ng-container [ngTemplateOutlet]="status" /></td>
+              <td class="hidden lg:table-cell"><ng-container [ngTemplateOutlet]="status" /></td>
               <td
-                class="hidden text-right font-medium whitespace-nowrap tabular-nums sm:table-cell"
+                class="hidden text-right font-medium whitespace-nowrap tabular-nums md:table-cell"
               >
                 {{ application.requestedAmount | money }}
               </td>
-              <td class="hidden whitespace-nowrap text-muted-color sm:table-cell">
+              <td class="hidden whitespace-nowrap text-muted-color md:table-cell">
                 {{ date | brusselsDate: 'date' }}
               </td>
             </tr>
