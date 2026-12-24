@@ -265,18 +265,17 @@
                   <p-skeleton width="12rem" />
                 }
               </div>
+              @if (organisation.hasValue()) {
+                <div app-detail [label]="t('organisations.fields.enterpriseNumber')">
+                  {{ formatEnterpriseNumber(organisation.value().enterpriseNumber) }}
+                </div>
+                <div app-detail [label]="t('organisations.fields.legalForm')">
+                  {{ t(legalFormKey(organisation.value().legalForm)) }}
+                </div>
+              }
               @if (!editable()) {
                 <div app-detail [label]="t('applications.fields.language')">
                   {{ t(languageKey(current.proposal.language)) }}
-                </div>
-              }
-              @if (current.submittedAt; as submittedAt) {
-                <div app-detail [label]="t('applications.fields.submittedAt')">
-                  {{ submittedAt | brusselsDate }}
-                </div>
-              } @else {
-                <div app-detail [label]="t('applications.fields.createdAt')">
-                  {{ current.createdAt | brusselsDate }}
                 </div>
               }
             </dl>

@@ -237,7 +237,6 @@
       "totalProjectBudget": "Budget total du projet",
       "language": "Langue du projet",
       "status": "Statut",
-      "createdAt": "Date de création",
       "submittedAt": "Date d'introduction",
       "updatedAt": "Dernière mise à jour"
     },

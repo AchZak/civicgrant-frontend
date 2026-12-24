@@ -12,8 +12,9 @@ import { CurrentUser } from '../../auth/current-user';
 import { fundingCallResource } from '../../funding-calls/funding-calls-api';
 import { acceptsApplications, fundingCallState } from '../../funding-calls/submission-period';
 import { CurrentLanguage } from '../../language/current-language';
+import { formatEnterpriseNumber } from '../../organisations/enterprise-number';
+import { legalFormKey } from '../../organisations/legal-form';
 import { organisationResource } from '../../organisations/organisations-api';
-import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { Detail } from '../../shared/detail/detail';
 import { FormErrors } from '../../shared/form-errors/form-errors';
@@ -75,7 +76,6 @@ const statusesStaffWorkOn: readonly ApplicationStatus[] = [
     ButtonLabel,
     Notice,
     Skeleton,
-    BrusselsDatePipe,
     BusyIcon,
     Detail,
     FormErrors,
@@ -244,6 +244,8 @@ export class ApplicationDetail {
 
   protected readonly localizedTextLang = inject(CurrentLanguage).localizedTextLang;
   protected readonly languageKey = languageKey;
+  protected readonly legalFormKey = legalFormKey;
+  protected readonly formatEnterpriseNumber = formatEnterpriseNumber;
 
   // The e-mail step comes a few seconds after the step itself, so it shows on a later visit.
   protected onSubmitted(): void {
