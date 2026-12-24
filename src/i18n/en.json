@@ -49,6 +49,7 @@
     "fields": {
       "title": "Funding call",
       "reference": "Reference",
+      "status": "Status",
       "titleNl": "Title in Dutch",
       "titleFr": "Title in French",
       "purposeNl": "Purpose in Dutch",
@@ -98,18 +99,25 @@
         "title": "Funding calls",
         "heading": "Funding calls",
         "intro": "All funding calls: open, not open yet and closed.",
-        "managerIntro": "All funding calls: open, not open yet and closed. A call you launch is listed under Not open yet until its first day."
+        "managerIntro": "All funding calls: open, not open yet and closed. A call you launch shows as Not open yet until its first day."
       },
       "sections": {
-        "open": "Open for applications",
-        "upcoming": "Not open yet",
-        "closed": "Closed"
+        "open": "Open for applications"
       },
       "empty": {
+        "all": "There are no funding calls yet.",
         "open": "There are no open funding calls right now.",
         "upcoming": "No funding call is due to open.",
         "closed": "No funding call has closed yet."
       },
+      "filter": {
+        "allStatuses": "All statuses"
+      },
+      "applicationPeriod": "Applications accepted",
+      "fromDay": "From {{ day }}",
+      "untilDay": "Until {{ day }}",
+      "maxPerApplication": "Max. per application",
+      "ofTotalBudget": "of {{ total }}",
       "actions": {
         "openCall": "Launch a funding call"
       }

@@ -1,0 +1,14 @@
+<p-metergroup
+  *transloco="let t"
+  [value]="meter()"
+  [attr.aria-label]="t('fundingCalls.detail.ariaLabels.budgetMeter')"
+  [attr.aria-valuetext]="
+    t('fundingCalls.detail.ariaLabels.budgetMeterValue', {
+      committed: (call().committedBudget | money),
+      total: (call().totalBudget | money),
+    })
+  "
+>
+  <!-- A meter's content is hidden from screen readers, so the amounts sit next to it. -->
+  <ng-template #label />
+</p-metergroup>

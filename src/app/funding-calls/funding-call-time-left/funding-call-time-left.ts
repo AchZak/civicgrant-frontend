@@ -3,7 +3,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { Clock } from '@primeicons/angular/clock';
 import { CurrentLanguage } from '../../language/current-language';
 import { brusselsDaysUntil } from '../brussels-day';
-import { FundingCall } from '../funding-calls-api';
+import { FundingCallSummary } from '../funding-calls-api';
 import { lastMomentOf } from '../last-day-pipe';
 import { fundingCallState } from '../submission-period';
 
@@ -13,7 +13,7 @@ import { fundingCallState } from '../submission-period';
   templateUrl: './funding-call-time-left.html',
 })
 export class FundingCallTimeLeft {
-  readonly call = input.required<FundingCall>();
+  readonly call = input.required<FundingCallSummary>();
 
   private readonly locale = inject(CurrentLanguage).locale;
 

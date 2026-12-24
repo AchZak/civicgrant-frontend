@@ -8,7 +8,12 @@ import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Select } from 'primeng/select';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { CurrentUser } from '../../auth/current-user';
-import { FundingCall, fundingCallsResource } from '../../funding-calls/funding-calls-api';
+import {
+  fundingCallPageResource,
+  fundingCallResource,
+  FundingCallSummary,
+  maxPageSize,
+} from '../../funding-calls/funding-calls-api';
 import { LastDayPipe } from '../../funding-calls/last-day-pipe';
 import { CurrentLanguage } from '../../language/current-language';
 import { Option, translatedOptions } from '../../language/translated-options';
@@ -121,19 +126,25 @@ export class ApplicationList {
   protected readonly statusOptions = translatedOptions(statusChoices, statusChoiceKey);
 
   // Nobody can apply to a call before it opens, so upcoming calls have no applications.
-  private readonly openCalls = fundingCallsResource(() =>
-    this.user.isStaff() ? 'OPEN' : undefined,
+  private readonly firstCalls = fundingCallPageResource(() =>
+    this.user.isStaff()
+      ? { page: 1, pageSize: maxPageSize, statuses: ['OPEN', 'CLOSED'] }
+      : undefined,
   );
-  private readonly closedCalls = fundingCallsResource(() =>
-    this.user.isStaff() ? 'CLOSED' : undefined,
-  );
+  // The URL can name a call that isn't among those first hundred.
+  private readonly otherCall = fundingCallResource(() => {
+    const id = this.fundingCallFilter();
+    const missing =
+      this.firstCalls.hasValue() && !this.firstCalls.value().items.some((call) => call.id === id);
+    return missing ? id : undefined;
+  });
   private readonly allFundingCallsLabel = translateSignal(
     'applications.list.filter.allFundingCalls',
   );
   protected readonly fundingCallOptions = computed<Option<string>[]>(() => {
     const calls = [
-      ...(this.openCalls.hasValue() ? this.openCalls.value().items : []),
-      ...(this.closedCalls.hasValue() ? this.closedCalls.value().items : []),
+      ...(this.firstCalls.hasValue() ? this.firstCalls.value().items : []),
+      ...(this.otherCall.hasValue() ? [this.otherCall.value()] : []),
     ];
     return [
       { label: this.allFundingCallsLabel(), value: all },
@@ -162,7 +173,7 @@ export class ApplicationList {
     void this.router.navigate([], { queryParams, queryParamsHandling: 'merge' });
   }
 
-  private fundingCallLabel(call: FundingCall): string {
+  private fundingCallLabel(call: FundingCallSummary): string {
     return `${call.reference} – ${call.title[this.titleLanguage()]}`;
   }
 }

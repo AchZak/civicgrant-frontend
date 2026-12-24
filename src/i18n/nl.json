@@ -49,6 +49,7 @@
     "fields": {
       "title": "Projectoproep",
       "reference": "Referentie",
+      "status": "Status",
       "titleNl": "Titel in het Nederlands",
       "titleFr": "Titel in het Frans",
       "purposeNl": "Doel in het Nederlands",
@@ -98,18 +99,25 @@
         "title": "Projectoproepen",
         "heading": "Projectoproepen",
         "intro": "Alle projectoproepen: open, nog niet open en afgesloten.",
-        "managerIntro": "Alle projectoproepen: open, nog niet open en afgesloten. Een oproep die u lanceert, staat bij Nog niet open tot de eerste dag."
+        "managerIntro": "Alle projectoproepen: open, nog niet open en afgesloten. Een oproep die u lanceert, staat op Nog niet open tot de eerste dag."
       },
       "sections": {
-        "open": "Open voor aanvragen",
-        "upcoming": "Nog niet open",
-        "closed": "Afgesloten"
+        "open": "Open voor aanvragen"
       },
       "empty": {
+        "all": "Er zijn nog geen projectoproepen.",
         "open": "Er zijn momenteel geen open projectoproepen.",
         "upcoming": "Er staat geen projectoproep gepland.",
         "closed": "Er is nog geen projectoproep afgesloten."
       },
+      "filter": {
+        "allStatuses": "Alle statussen"
+      },
+      "applicationPeriod": "Aanvragen mogelijk",
+      "fromDay": "Vanaf {{ day }}",
+      "untilDay": "Tot en met {{ day }}",
+      "maxPerApplication": "Max. per aanvraag",
+      "ofTotalBudget": "van {{ total }}",
       "actions": {
         "openCall": "Projectoproep lanceren"
       }

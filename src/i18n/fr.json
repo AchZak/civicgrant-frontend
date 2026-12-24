@@ -49,6 +49,7 @@
     "fields": {
       "title": "Appel à projets",
       "reference": "Référence",
+      "status": "Statut",
       "titleNl": "Titre en néerlandais",
       "titleFr": "Titre en français",
       "purposeNl": "Objectif en néerlandais",
@@ -101,15 +102,22 @@
         "managerIntro": "Tous les appels à projets : ouverts, pas encore ouverts et clôturés. Un appel que vous lancez figure parmi les appels pas encore ouverts jusqu'à son premier jour."
       },
       "sections": {
-        "open": "Ouverts aux demandes",
-        "upcoming": "Pas encore ouverts",
-        "closed": "Clôturés"
+        "open": "Ouverts aux demandes"
       },
       "empty": {
+        "all": "Il n'y a pas encore d'appel à projets.",
         "open": "Il n'y a pas d'appel à projets ouvert pour le moment.",
         "upcoming": "Aucun appel à projets n'est prévu.",
         "closed": "Aucun appel à projets n'est encore clôturé."
       },
+      "filter": {
+        "allStatuses": "Tous les statuts"
+      },
+      "applicationPeriod": "Introduction des demandes",
+      "fromDay": "À partir du {{ day }}",
+      "untilDay": "Jusqu'au {{ day }}",
+      "maxPerApplication": "Max. par demande",
+      "ofTotalBudget": "sur {{ total }}",
       "actions": {
         "openCall": "Lancer un appel à projets"
       }

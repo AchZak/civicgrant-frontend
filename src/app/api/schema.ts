@@ -12,10 +12,10 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * List the funding calls in one status
-         * @description Roles: any. The calls in the given status at the moment of the request, the
-         *     open calls when `status` is left out. Open calls come closing soonest first,
-         *     upcoming calls opening soonest first, closed calls most recently closed first.
+         * List the funding calls
+         * @description Roles: any. Every call, or only those in the given statuses at the moment of the
+         *     request. Open calls come first, closing soonest first, then upcoming calls,
+         *     opening soonest first, then closed calls, most recently closed first.
          */
         get: operations["listFundingCalls"];
         put?: never;
@@ -619,9 +619,61 @@ export interface components {
             totalBudget: components["schemas"]["Amount"];
             maxAmountPerApplication: components["schemas"]["Amount"];
         };
-        /** @description A list of funding calls */
-        FundingCallCollection: {
-            items: components["schemas"]["FundingCall"][];
+        /**
+         * @description The main facts of a funding call, for lists. Its purpose and conditions come with
+         *     the call itself.
+         */
+        FundingCallSummary: {
+            /** Format: uuid */
+            id: string;
+            /** @example CALL-2026-01 */
+            reference: string;
+            title: components["schemas"]["LocalizedText"];
+            /** Format: date-time */
+            opensAt: string;
+            /** Format: date-time */
+            closesAt: string;
+            maxAmountPerApplication: components["schemas"]["Amount"];
+            totalBudget: components["schemas"]["Amount"];
+            committedBudget: components["schemas"]["Amount"];
+            remainingBudget: components["schemas"]["Amount"];
+        };
+        /** @description One page of funding calls */
+        FundingCallPage: {
+            items: components["schemas"]["FundingCallSummary"][];
+            /**
+             * Format: int32
+             * @description The index of this page, starting at 1
+             * @example 1
+             */
+            page: number;
+            /**
+             * Format: int32
+             * @description The maximum number of items per page
+             * @example 20
+             */
+            pageSize: number;
+            /**
+             * Format: int64
+             * @description The number of matching funding calls, across all pages
+             * @example 42
+             */
+            total: number;
+            /**
+             * Format: uri
+             * @description This page
+             */
+            self: string;
+            /**
+             * Format: uri
+             * @description The next page, absent on the last page
+             */
+            next?: string;
+            /**
+             * Format: uri
+             * @description The previous page, absent on the first page
+             */
+            prev?: string;
         };
         /**
          * @description The legal form of an organisation
@@ -1168,8 +1220,8 @@ export interface components {
         EnterpriseNumber: string;
         /** @description Only applications in one of these statuses */
         StatusFilter: components["schemas"]["ApplicationStatus"][];
-        /** @description Only funding calls in this status; the open calls when left out */
-        FundingCallStatusFilter: components["schemas"]["FundingCallStatus"];
+        /** @description Only funding calls in one of these statuses */
+        FundingCallStatusFilter: components["schemas"]["FundingCallStatus"][];
         /** @description Only applications to this funding call */
         FundingCallFilter: string;
         /**
@@ -1195,8 +1247,12 @@ export interface operations {
     listFundingCalls: {
         parameters: {
             query?: {
-                /** @description Only funding calls in this status; the open calls when left out */
+                /** @description Only funding calls in one of these statuses */
                 status?: components["parameters"]["FundingCallStatusFilter"];
+                /** @description The page to return, starting at 1 */
+                page?: components["parameters"]["Page"];
+                /** @description The maximum number of items per page */
+                pageSize?: components["parameters"]["PageSize"];
             };
             header?: never;
             path?: never;
@@ -1204,13 +1260,13 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The funding calls in that status */
+            /** @description The requested page of funding calls */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FundingCallCollection"];
+                    "application/json": components["schemas"]["FundingCallPage"];
                 };
             };
             400: components["responses"]["BadRequest"];

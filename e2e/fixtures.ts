@@ -27,6 +27,7 @@ export type Assessment = components['schemas']['Assessment'];
 export type AssessmentRequest = components['schemas']['AssessmentRequest'];
 export type Decision = components['schemas']['Decision'];
 export type FundingCall = components['schemas']['FundingCall'];
+type FundingCallPage = components['schemas']['FundingCallPage'];
 export type HistoryEntryCollection = components['schemas']['HistoryEntryCollection'];
 export type InformationRequest = components['schemas']['InformationRequest'];
 export type Organisation = components['schemas']['Organisation'];
@@ -156,6 +157,16 @@ export function aPageOf(...items: ApplicationPage['items']): ApplicationPage {
     pageSize: 20,
     total: items.length,
     self: 'https://api.test/api/v1/applications?page=1&pageSize=20',
+  };
+}
+
+export function aFundingCallPageOf(...items: FundingCallPage['items']): FundingCallPage {
+  return {
+    items,
+    page: 1,
+    pageSize: 20,
+    total: items.length,
+    self: 'https://api.test/api/v1/fundingCalls?page=1&pageSize=20',
   };
 }
 

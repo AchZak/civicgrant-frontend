@@ -5,7 +5,7 @@
     @let items = calls.value().items;
     @if (items.length === 0) {
       <app-panel>
-        <app-empty-state [message]="t(emptyKey())" />
+        <app-empty-state [message]="t('fundingCalls.list.empty.open')" />
       </app-panel>
     } @else {
       <ul class="grid gap-6 lg:grid-cols-2">
@@ -31,15 +31,9 @@
               >
             </h3>
             <dl class="my-6 grid grid-cols-2 gap-x-6 gap-y-4">
-              @if (upcoming()) {
-                <div app-detail [label]="t('fundingCalls.fields.opensAt')">
-                  {{ call.opensAt | brusselsDate: 'date' }}
-                </div>
-              } @else {
-                <div app-detail [label]="t('fundingCalls.fields.lastDay')">
-                  {{ call.closesAt | lastDay | brusselsDate: 'date' }}
-                </div>
-              }
+              <div app-detail [label]="t('fundingCalls.fields.lastDay')">
+                {{ call.closesAt | lastDay | brusselsDate: 'date' }}
+              </div>
               <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
                 {{ call.maxAmountPerApplication | money }}
               </div>

@@ -1,14 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { StatusSeverity, StatusTag } from '../../shared/status-tag/status-tag';
-import { FundingCallState } from '../submission-period';
-
-const labelKeys: Readonly<Record<FundingCallState, string>> = {
-  UPCOMING: 'fundingCalls.status.upcoming',
-  OPEN: 'fundingCalls.status.open',
-  BUDGET_USED_UP: 'fundingCalls.status.budgetUsedUp',
-  CLOSED: 'fundingCalls.status.closed',
-};
+import { FundingCallState, fundingCallStateKeys } from '../submission-period';
 
 const severities: Readonly<Record<FundingCallState, StatusSeverity>> = {
   UPCOMING: 'info',
@@ -25,6 +18,6 @@ const severities: Readonly<Record<FundingCallState, StatusSeverity>> = {
 export class FundingCallStatusTag {
   readonly state = input.required<FundingCallState>();
 
-  protected readonly labelKey = computed(() => labelKeys[this.state()]);
+  protected readonly labelKey = computed(() => fundingCallStateKeys[this.state()]);
   protected readonly severity = computed(() => severities[this.state()]);
 }
