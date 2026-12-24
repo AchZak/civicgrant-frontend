@@ -393,6 +393,12 @@
         "download": "Download {{ fileName }}",
         "remove": "Remove {{ fileName }}",
         "uploadProgress": "Upload progress"
+      },
+      "confirm": {
+        "heading": "Remove this document?",
+        "message": "{{ fileName }} is removed from the application. You can attach it again later.",
+        "accept": "Remove",
+        "reject": "Keep it"
       }
     },
     "submission": {

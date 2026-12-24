@@ -12,8 +12,9 @@ interface ConfirmTexts {
 export function confirmTexts(
   transloco: TranslocoService,
   key: string,
+  messageParams?: Record<string, unknown>,
 ): Pick<Confirmation, 'header' | 'message' | 'acceptLabel' | 'rejectLabel' | 'rejectButtonProps'> {
-  const texts = transloco.translateObject<ConfirmTexts>(key);
+  const texts = transloco.translateObject<ConfirmTexts>(key, { message: messageParams });
   return {
     header: texts.heading,
     message: texts.message,

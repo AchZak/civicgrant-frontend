@@ -63,6 +63,7 @@ export function appConfig(
         license: config.primeUiLicenseKey,
         // A panel clips what sticks out of it, so menus and calendars open on the body.
         overlayAppendTo: 'body',
+        pt: { dialog: { root: { class: 'mx-4 max-w-lg' } } },
         theme: {
           preset: civicGrantPreset,
           options: {

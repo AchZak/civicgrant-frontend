@@ -30,9 +30,14 @@
             [attr.aria-label]="
               t('applications.documents.ariaLabels.remove', { fileName: document.fileName })
             "
-            (click)="remove(document)"
+            [disabled]="removing() !== undefined"
+            (click)="confirmRemoval(document)"
           >
-            <svg data-p-icon="trash" [size]="14"></svg>
+            @if (removing() === document.id) {
+              <app-busy-icon />
+            } @else {
+              <svg data-p-icon="trash" [size]="14"></svg>
+            }
             <span pButtonLabel class="hidden sm:inline">{{
               t('applications.documents.actions.remove')
             }}</span>
@@ -77,3 +82,4 @@
     <app-notice severity="error" class="mt-4">{{ t(key) }}</app-notice>
   }
 </ng-container>
+<p-confirmdialog />

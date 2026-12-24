@@ -393,6 +393,12 @@
         "download": "Télécharger {{ fileName }}",
         "remove": "Supprimer {{ fileName }}",
         "uploadProgress": "Progression de l'envoi"
+      },
+      "confirm": {
+        "heading": "Supprimer cette annexe ?",
+        "message": "{{ fileName }} sera supprimé de la demande. Vous pourrez joindre le fichier à nouveau plus tard.",
+        "accept": "Supprimer",
+        "reject": "Conserver"
       }
     },
     "submission": {

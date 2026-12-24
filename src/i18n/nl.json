@@ -393,6 +393,12 @@
         "download": "{{ fileName }} downloaden",
         "remove": "{{ fileName }} verwijderen",
         "uploadProgress": "Voortgang van de upload"
+      },
+      "confirm": {
+        "heading": "Deze bijlage verwijderen?",
+        "message": "{{ fileName }} wordt uit de aanvraag verwijderd. U kunt het bestand later opnieuw toevoegen.",
+        "accept": "Verwijderen",
+        "reject": "Behouden"
       }
     },
     "submission": {

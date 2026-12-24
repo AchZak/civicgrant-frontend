@@ -33,8 +33,22 @@ export const civicGrantPreset = definePreset(Aura, {
         paddingX: '0.875rem',
         label: { fontWeight: '600' },
       },
-      // Aura's red.500 text is under WCAG AA on white.
-      colorScheme: { light: { text: { danger: { color: '{red.700}' } } } },
+      // Aura's red.500 is under WCAG AA, as text on white and behind white text.
+      colorScheme: {
+        light: {
+          root: {
+            danger: {
+              background: '{red.700}',
+              borderColor: '{red.700}',
+              hoverBackground: '{red.800}',
+              hoverBorderColor: '{red.800}',
+              activeBackground: '{red.900}',
+              activeBorderColor: '{red.900}',
+            },
+          },
+          text: { danger: { color: '{red.700}' } },
+        },
+      },
     },
     datatable: {
       headerCell: {
