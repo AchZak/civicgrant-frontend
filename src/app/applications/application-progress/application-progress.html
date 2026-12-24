@@ -5,13 +5,15 @@
 >
   @for (stage of stages(); track stage.labelKey) {
     <li
-      class="border-t-3 border-surface pt-3 data-[state=current]:border-primary-300 data-[state=done]:border-primary data-[state=waiting]:border-dashed data-[state=waiting]:border-primary-300"
+      class="border-t-3 border-surface pt-3 data-[state=current]:border-primary-300 data-[state=done]:border-primary data-[state=rejected]:border-primary data-[state=waiting]:border-dashed data-[state=waiting]:border-primary-300"
       [attr.data-state]="stage.state"
       [attr.aria-current]="stage.state === 'current' || stage.state === 'waiting' ? 'step' : null"
     >
       <p class="flex items-center gap-2 font-semibold text-surface-900">
         @if (stage.state === 'done') {
           <svg data-p-icon="check-circle" [size]="16" class="text-primary"></svg>
+        } @else if (stage.state === 'rejected') {
+          <svg data-p-icon="times-circle" [size]="16" class="text-primary"></svg>
         } @else if (stage.state === 'waiting') {
           <svg data-p-icon="clock" [size]="16" class="text-primary"></svg>
         }

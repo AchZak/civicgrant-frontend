@@ -89,7 +89,7 @@ The backend tests every business rule and access rule, so the frontend keeps its
 - [application-detail.ts](src/app/applications/application-detail/application-detail.ts): a page built from resources, with a draft form that reloads after a save and recovers from a concurrent change.
 - [start-session.ts](src/app/auth/start-session.ts) and [start-session.e2e.ts](src/app/auth/start-session.e2e.ts): the sign-in, and the fake user the journeys run with.
 - [error-handling.spec.ts](e2e/error-handling.spec.ts): a refused form and a concurrent change, tested the way a user sees them.
-- [decision.ts](src/app/applications/decision.ts) and [application-decision.ts](src/app/applications/application-decision/application-decision.ts): a form whose rules depend on the chosen outcome, and a final step confirmed before it's sent.
+- [decision.ts](src/app/applications/decision.ts) and [decision-form.ts](src/app/applications/decision-form/decision-form.ts): a form whose rules depend on the chosen outcome, and a final step confirmed before it's sent.
 - [brussels-day.ts](src/app/funding-calls/brussels-day.ts): a day picked in the browser turned into midnight in Brussels, summer time included.
 - [ci.yaml](.github/workflows/ci.yaml) and [release.yaml](.github/workflows/release.yaml): the checks, a deployment that stores no credential, and a release that promotes the build test ran instead of building again.
 - [current-language.ts](src/app/language/current-language.ts) and [en.json](src/i18n/en.json): how the language switches at runtime, and how the texts are organised.

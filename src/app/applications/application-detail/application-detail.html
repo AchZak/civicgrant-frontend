@@ -36,6 +36,20 @@
       @if (!editable()) {
         <app-panel flush class="mb-6">
           <dl class="grid gap-px bg-surface-200 sm:auto-cols-fr sm:grid-flow-col">
+            @if (approved() && !decision.error()) {
+              <div
+                app-detail
+                prominent
+                class="bg-surface-0 px-5 py-4"
+                [label]="t('applications.decision.fields.grantedAmount')"
+              >
+                @if (grantedAmount(); as granted) {
+                  {{ granted | money }}
+                } @else {
+                  <p-skeleton width="8rem" height="1.75rem" />
+                }
+              </div>
+            }
             <div
               app-detail
               prominent
@@ -52,15 +66,17 @@
             >
               {{ current.proposal.totalProjectBudget | money }}
             </div>
-            @if (proposedAmount(); as proposed) {
-              <div
-                app-detail
-                prominent
-                class="bg-surface-0 px-5 py-4"
-                [label]="t('applications.assessment.fields.proposedAmount')"
-              >
-                {{ proposed | money }}
-              </div>
+            @if (!decided()) {
+              @if (proposedAmount(); as proposed) {
+                <div
+                  app-detail
+                  prominent
+                  class="bg-surface-0 px-5 py-4"
+                  [label]="t('applications.assessment.fields.proposedAmount')"
+                >
+                  {{ proposed | money }}
+                </div>
+              }
             }
           </dl>
         </app-panel>
@@ -68,6 +84,30 @@
 
       <div class="grid items-start gap-6 lg:grid-cols-3">
         <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
+          @if (decided()) {
+            <app-panel
+              headingId="decision-heading"
+              [heading]="t('applications.detail.sections.decision')"
+            >
+              @if (decision.hasValue()) {
+                <app-application-decision [decision]="decision.value()" />
+              } @else if (decision.error(); as error) {
+                <app-load-error [error]="error" />
+              } @else {
+                <p-skeleton height="8rem" />
+              }
+            </app-panel>
+          }
+
+          @if (showsAppeal()) {
+            <app-panel
+              headingId="appeal-heading"
+              [heading]="t('applications.detail.sections.appeal')"
+            >
+              <app-application-appeal />
+            </app-panel>
+          }
+
           @if (current.informationRequest; as request) {
             <app-panel
               headingId="information-request-heading"
@@ -188,26 +228,17 @@
             </app-panel>
           }
 
-          @if (showsDecision()) {
+          @if (canDecide()) {
             <app-panel
               headingId="decision-heading"
               [heading]="t('applications.detail.sections.decision')"
             >
-              <app-application-decision
+              <app-decision-form
                 [application]="current"
                 [proposedAmount]="proposedAmount()"
                 [remainingBudget]="remainingBudget()"
                 (changed)="onDecided()"
               />
-            </app-panel>
-          }
-
-          @if (showsAppeal()) {
-            <app-panel
-              headingId="appeal-heading"
-              [heading]="t('applications.detail.sections.appeal')"
-            >
-              <app-application-appeal />
             </app-panel>
           }
         </div>

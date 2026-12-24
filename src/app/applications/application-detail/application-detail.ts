@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { form, FormRoot } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
@@ -35,12 +36,14 @@ import {
   ApplicationsApi,
   ApplicationStatus,
   assessmentResource,
+  decisionResource,
 } from '../applications-api';
 import { ApplicationDocuments } from '../application-documents/application-documents';
 import { ApplicationInformationRequest } from '../application-information-request/application-information-request';
 import { ApplicationProgress } from '../application-progress/application-progress';
 import { ApplicationSubmission } from '../application-submission/application-submission';
 import { ApplicationTimeline } from '../application-timeline/application-timeline';
+import { DecisionForm } from '../decision-form/decision-form';
 import { InformationRequestForm } from '../information-request-form/information-request-form';
 import { isReadyToAssess, submittedDocuments } from '../information-request';
 import {
@@ -92,6 +95,7 @@ const statusesStaffWorkOn: readonly ApplicationStatus[] = [
     ApplicationProgress,
     ApplicationSubmission,
     ApplicationTimeline,
+    DecisionForm,
     InformationRequestForm,
     ProposalForm,
   ],
@@ -103,6 +107,7 @@ export class ApplicationDetail {
 
   private readonly api = inject(ApplicationsApi);
   private readonly user = inject(CurrentUser);
+  private readonly viewport = inject(ViewportScroller);
 
   protected readonly application = applicationResource(this.applicationId);
   protected readonly history = applicationHistoryResource(this.applicationId);
@@ -159,16 +164,20 @@ export class ApplicationDetail {
       this.application.value().status === 'SUBMITTED' &&
       this.application.value().informationRequest === undefined,
   );
-  protected readonly showsDecision = computed(
-    () =>
-      this.status() === 'APPROVED' ||
-      this.status() === 'REJECTED' ||
-      (this.user.isDecisionMaker() && !this.ownApplication() && this.status() === 'ASSESSED'),
+  protected readonly canDecide = computed(
+    () => this.user.isDecisionMaker() && !this.ownApplication() && this.status() === 'ASSESSED',
   );
 
-  protected readonly showsAppeal = computed(
-    () => this.ownApplication() && this.status() === 'REJECTED',
+  protected readonly approved = computed(() => this.status() === 'APPROVED');
+  private readonly rejected = computed(() => this.status() === 'REJECTED');
+  protected readonly decided = computed(() => this.approved() || this.rejected());
+  protected readonly decision = decisionResource(() =>
+    this.decided() ? this.applicationId() : undefined,
   );
+  protected readonly grantedAmount = computed(() =>
+    this.decision.hasValue() ? this.decision.value().grantedAmount : undefined,
+  );
+  protected readonly showsAppeal = computed(() => this.ownApplication() && this.rejected());
 
   protected readonly isDraft = computed(() => this.status() === 'DRAFT');
   protected readonly canReply = computed(
@@ -253,6 +262,8 @@ export class ApplicationDetail {
     this.application.reload();
     this.history.reload();
     this.fundingCall.reload();
+    // The form sits at the bottom, the outcome shows at the top.
+    this.viewport.scrollToPosition([0, 0]);
   }
 
   protected reload(): void {
