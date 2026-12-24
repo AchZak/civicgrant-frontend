@@ -48,6 +48,10 @@ export const civicGrantPreset = definePreset(Aura, {
     metergroup: {
       meters: { background: '{surface.200}', size: '0.5rem' },
     },
+    // Without its own padding, five pages and both arrows fit on one line on a phone.
+    paginator: {
+      root: { padding: '0' },
+    },
     tag: {
       root: { fontWeight: '600', padding: '0.1875rem 0.625rem', gap: '0.375rem' },
       contrast: { background: '{violet.100}', color: '{violet.700}' },

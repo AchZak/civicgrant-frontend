@@ -47,22 +47,14 @@
         </div>
       }
 
-      @if (applications.error(); as error) {
-        <div class="p-5"><app-load-error [error]="error" /></div>
-      } @else {
-        <p-table
-          [value]="items()"
-          [loading]="applications.isLoading()"
-          [lazy]="true"
-          [lazyLoadOnInit]="false"
-          [paginator]="total() > pageSize"
-          [first]="first()"
-          [rows]="pageSize"
-          [totalRecords]="total()"
-          (onLazyLoad)="showPage($event)"
-          rowHover
-          dataKey="id"
-        >
+      <app-paged-list
+        [page]="page()"
+        [pageSize]="pageSize()"
+        [total]="shown()?.total"
+        [loading]="applications.isLoading()"
+        [error]="applications.error()"
+      >
+        <p-table [value]="shown()?.items ?? []" rowHover dataKey="id">
           <ng-template #header>
             <tr class="text-sm">
               <th scope="col">{{ t('applications.fields.project') }}</th>
@@ -141,7 +133,7 @@
             </tr>
           </ng-template>
         </p-table>
-      }
+      </app-paged-list>
     </app-panel>
   </app-page-body>
 </ng-container>

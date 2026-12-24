@@ -6,6 +6,13 @@
     "answers": {
       "yes": "Ja",
       "no": "Nee"
+    },
+    "pages": {
+      "label": "Pagina's",
+      "rowsPerPage": "Rijen per pagina",
+      "range": "{{ first }}–{{ last }} van {{ total }}",
+      "pastTheEnd": "Op deze pagina staat niets meer.",
+      "toFirst": "Naar de eerste pagina"
     }
   },
   "layout": {

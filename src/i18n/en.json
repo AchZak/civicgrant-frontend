@@ -6,6 +6,13 @@
     "answers": {
       "yes": "Yes",
       "no": "No"
+    },
+    "pages": {
+      "label": "Pages",
+      "rowsPerPage": "Rows per page",
+      "range": "{{ first }}–{{ last }} of {{ total }}",
+      "pastTheEnd": "There is nothing left on this page.",
+      "toFirst": "Go to the first page"
     }
   },
   "layout": {

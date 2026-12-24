@@ -9,7 +9,9 @@
   </app-page-header>
   <app-page-body>
     @if (user.followsEveryFundingCall()) {
-      <app-panel flush><app-funding-call-table [status]="status()" /></app-panel>
+      <app-panel flush
+        ><app-funding-call-table [status]="status()" [page]="page()" [pageSize]="pageSize()"
+      /></app-panel>
     } @else {
       <section aria-labelledby="open-calls">
         <h2 id="open-calls" class="sr-only">{{ t('fundingCalls.list.sections.open') }}</h2>

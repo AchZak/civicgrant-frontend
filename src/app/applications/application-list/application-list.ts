@@ -6,7 +6,7 @@ import { TranslocoDirective, translateSignal } from '@jsverse/transloco';
 import { Plus } from '@primeicons/angular/plus';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Select } from 'primeng/select';
-import { TableLazyLoadEvent, TableModule } from 'primeng/table';
+import { TableModule } from 'primeng/table';
 import { CurrentUser } from '../../auth/current-user';
 import {
   fundingCallPageResource,
@@ -20,10 +20,12 @@ import { Option, translatedOptions } from '../../language/translated-options';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
 import { EmptyState } from '../../shared/empty-state/empty-state';
 import { FormRow } from '../../shared/form-row/form-row';
-import { LoadError } from '../../shared/load-error/load-error';
 import { MoneyPipe } from '../../shared/money-pipe';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
+import { latestValue } from '../../shared/paged-list/latest-value';
+import { PagedList } from '../../shared/paged-list/paged-list';
+import { defaultPageSize, pageOf, pageSizeOf } from '../../shared/paged-list/paging';
 import { Panel } from '../../shared/panel/panel';
 import { ApplicationStatusTag } from '../application-status-tag/application-status-tag';
 import { applicationPageResource, ApplicationsQuery } from '../applications-api';
@@ -35,8 +37,6 @@ import {
   statusChoices,
   statusesOf,
 } from '../status-choice';
-
-const pageSize = 20;
 
 const all = 'ALL';
 
@@ -56,9 +56,9 @@ const all = 'ALL';
     EmptyState,
     FormRow,
     LastDayPipe,
-    LoadError,
     MoneyPipe,
     PageBody,
+    PagedList,
     PageHeader,
     Panel,
     ApplicationStatusTag,
@@ -69,12 +69,13 @@ const all = 'ALL';
 export class ApplicationList {
   readonly status = input<string>();
   readonly fundingCallId = input<string>();
+  readonly page = input(1, { transform: pageOf });
+  readonly pageSize = input(defaultPageSize, { transform: pageSizeOf });
 
   private readonly router = inject(Router);
   private readonly titleLanguage = inject(CurrentLanguage).localizedTextLanguage;
 
   protected readonly user = inject(CurrentUser);
-  protected readonly pageSize = pageSize;
 
   // Staff start on the work that waits for them.
   private readonly statusChoice = computed<StatusChoice>(() => {
@@ -87,18 +88,16 @@ export class ApplicationList {
     this.user.isStaff() ? this.fundingCallId() || undefined : undefined,
   );
   protected readonly longestWaitingFirst = computed(() => isWaiting(this.statusChoice()));
-  private readonly query = linkedSignal<ApplicationsQuery>(() => ({
-    page: 1,
-    pageSize,
+  private readonly query = computed<ApplicationsQuery>(() => ({
+    page: this.page(),
+    pageSize: this.pageSize(),
     sort: this.longestWaitingFirst() ? 'submittedAt' : '-updatedAt',
     statuses: statusesOf(this.statusChoice()),
     fundingCallId: this.fundingCallFilter(),
   }));
 
   protected readonly applications = applicationPageResource(this.query);
-  protected readonly items = computed(() => this.applications.value()?.items ?? []);
-  protected readonly total = computed(() => this.applications.value()?.total ?? 0);
-  protected readonly first = computed(() => (this.query().page - 1) * this.query().pageSize);
+  protected readonly shown = latestValue(this.applications);
   protected readonly texts = computed(() => {
     if (!this.user.isStaff()) {
       return {
@@ -160,17 +159,11 @@ export class ApplicationList {
     this.filterBy({ fundingCallId: choice === all ? null : choice });
   }
 
-  protected showPage(event: TableLazyLoadEvent): void {
-    const rows = event.rows ?? pageSize;
-    this.query.update((query) => ({
-      ...query,
-      page: Math.floor((event.first ?? 0) / rows) + 1,
-      pageSize: rows,
-    }));
-  }
-
   private filterBy(queryParams: Params): void {
-    void this.router.navigate([], { queryParams, queryParamsHandling: 'merge' });
+    void this.router.navigate([], {
+      queryParams: { ...queryParams, page: null },
+      queryParamsHandling: 'merge',
+    });
   }
 
   private fundingCallLabel(call: FundingCallSummary): string {
