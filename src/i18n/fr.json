@@ -302,7 +302,7 @@
         "emptyFilter": "Aucune demande ne correspond à ces filtres."
       },
       "filter": {
-        "status": "Statut",
+        "status": "Statut de la demande",
         "allStatuses": "Tous les statuts",
         "toAssess": "À évaluer",
         "fundingCall": "Appel à projets",

@@ -302,7 +302,7 @@
         "emptyFilter": "Er zijn geen aanvragen die aan deze filters voldoen."
       },
       "filter": {
-        "status": "Status",
+        "status": "Status van de aanvraag",
         "allStatuses": "Alle statussen",
         "toAssess": "Te beoordelen",
         "fundingCall": "Projectoproep",

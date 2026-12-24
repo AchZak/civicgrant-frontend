@@ -302,7 +302,7 @@
         "emptyFilter": "No applications match these filters."
       },
       "filter": {
-        "status": "Status",
+        "status": "Application status",
         "allStatuses": "All statuses",
         "toAssess": "To assess",
         "fundingCall": "Funding call",
