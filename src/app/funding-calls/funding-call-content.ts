@@ -3,6 +3,7 @@ import {
   applyEach,
   FieldTree,
   maxLength,
+  minDate,
   pattern,
   ReadonlyFieldTree,
   required,
@@ -10,7 +11,7 @@ import {
 } from '@angular/forms/signals';
 import { codeKey } from '../api/problem-messages';
 import { onceTouched } from '../shared/server-errors';
-import { brusselsDayOf, endOfBrusselsDay, startOfBrusselsDay } from './brussels-day';
+import { brusselsDayIn, brusselsDayOf, endOfBrusselsDay, startOfBrusselsDay } from './brussels-day';
 import {
   CorrectFundingCallRequest,
   FundingCall,
@@ -51,6 +52,15 @@ export function emptyFundingCallContent(): FundingCallContentModel {
     totalBudget: null,
     maxAmountPerApplication: null,
   };
+}
+
+export function earliestFirstDay(): Date {
+  return brusselsDayIn(0);
+}
+
+export function earliestLastDay(firstDay: Date | null): Date {
+  const day = firstDay ?? earliestFirstDay();
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
 }
 
 export function fundingCallContentOf(call: FundingCall): FundingCallContentModel {
@@ -142,6 +152,9 @@ export const fundingCallContentSchema = schema<FundingCallContentModel>((path) =
     message: 'fundingCalls.validation.firstDayRequired',
   });
   required(path.lastDay, { when: onceTouched, message: 'fundingCalls.validation.lastDayRequired' });
+  minDate(path.lastDay, ({ valueOf }) => earliestLastDay(valueOf(path.firstDay)), {
+    message: 'fundingCalls.validation.lastDayNotAfterFirstDay',
+  });
   required(path.totalBudget, {
     when: onceTouched,
     message: 'fundingCalls.validation.totalBudgetRequired',

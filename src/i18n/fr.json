@@ -93,6 +93,7 @@
       "conditionRequired": "Indiquez la condition.",
       "firstDayRequired": "Choisissez le premier jour.",
       "lastDayRequired": "Choisissez la date limite d'introduction des demandes.",
+      "lastDayNotAfterFirstDay": "La date limite d'introduction doit être postérieure au premier jour.",
       "totalBudgetRequired": "Indiquez le budget total.",
       "maxAmountPerApplicationRequired": "Indiquez le montant maximal par demande."
     },

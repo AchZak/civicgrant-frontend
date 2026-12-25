@@ -93,6 +93,7 @@
       "conditionRequired": "Enter the condition.",
       "firstDayRequired": "Choose the first day.",
       "lastDayRequired": "Choose the application deadline.",
+      "lastDayNotAfterFirstDay": "The application deadline must be later than the first day.",
       "totalBudgetRequired": "Enter the total budget.",
       "maxAmountPerApplicationRequired": "Enter the maximum amount per application."
     },

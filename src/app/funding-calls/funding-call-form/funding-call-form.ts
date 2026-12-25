@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Plus } from '@primeicons/angular/plus';
@@ -11,7 +11,13 @@ import { Textarea } from 'primeng/textarea';
 import { CurrentLanguage } from '../../language/current-language';
 import { FormRow } from '../../shared/form-row/form-row';
 import { Panel } from '../../shared/panel/panel';
-import { emptyText, FundingCallContentModel, maxConditions } from '../funding-call-content';
+import {
+  earliestFirstDay,
+  earliestLastDay,
+  emptyText,
+  FundingCallContentModel,
+  maxConditions,
+} from '../funding-call-content';
 
 // In the language of the field, whatever language the screen is in.
 const conditionExample = {
@@ -43,6 +49,10 @@ export class FundingCallForm {
   protected readonly locale = inject(CurrentLanguage).locale;
   protected readonly maxConditions = maxConditions;
   protected readonly conditionExample = conditionExample;
+  protected readonly earliestFirstDay = earliestFirstDay();
+  protected readonly earliestLastDay = computed(() =>
+    earliestLastDay(this.fields().firstDay().value()),
+  );
 
   protected addCondition(): void {
     this.fields()

@@ -188,6 +188,7 @@
               inputId="first-day"
               showIcon
               fluid
+              [minDate]="earliestFirstDay"
               [pt]="{
                 pcInputText: {
                   root: {
@@ -209,6 +210,8 @@
               inputId="last-day"
               showIcon
               fluid
+              [minDate]="earliestLastDay()"
+              [defaultDate]="earliestLastDay()"
               [pt]="{
                 pcInputText: {
                   root: {

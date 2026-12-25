@@ -93,6 +93,7 @@
       "conditionRequired": "Vul de voorwaarde in.",
       "firstDayRequired": "Kies de eerste dag.",
       "lastDayRequired": "Kies de uiterste indiendatum.",
+      "lastDayNotAfterFirstDay": "De uiterste indiendatum moet na de eerste dag liggen.",
       "totalBudgetRequired": "Vul het totaalbudget in.",
       "maxAmountPerApplicationRequired": "Vul het maximumbedrag per aanvraag in."
     },
