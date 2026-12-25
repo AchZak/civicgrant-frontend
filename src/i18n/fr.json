@@ -1,7 +1,8 @@
 {
   "common": {
     "actions": {
-      "backToStart": "Retour à la page d'accueil"
+      "backToStart": "Retour à la page d'accueil",
+      "tryAgain": "Réessayer"
     },
     "answers": {
       "yes": "Oui",
@@ -57,7 +58,8 @@
     "noAccess": {
       "title": "Accès refusé",
       "heading": "Accès refusé",
-      "intro": "Votre compte n'a pas le rôle requis pour cette page. Si vous pensez qu'il devrait l'avoir, contactez l'administration."
+      "intro": "Votre compte n'a pas le rôle requis pour cette page. Si vous pensez qu'il devrait l'avoir, contactez l'administration.",
+      "introWithoutRole": "Votre compte n'a pas encore de rôle dans CivicGrant. Contactez l'administration, ou déconnectez-vous pour utiliser un autre compte."
     }
   },
   "fundingCalls": {

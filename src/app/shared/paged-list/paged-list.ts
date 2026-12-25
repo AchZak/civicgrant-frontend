@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, linkedSignal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, ResourceRef } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -31,12 +31,13 @@ export class PagedList {
   readonly page = input.required<number>();
   readonly pageSize = input.required<number>();
   readonly total = input.required<number | undefined>();
-  readonly loading = input.required<boolean>();
-  readonly error = input.required<Error | undefined>();
+  readonly resource =
+    input.required<Pick<ResourceRef<unknown>, 'error' | 'isLoading' | 'reload'>>();
 
   private readonly router = inject(Router);
 
   protected readonly pageSizeOptions = pageSizes.map((size) => ({ label: `${size}`, value: size }));
+  protected readonly loading = computed(() => this.resource().isLoading());
   protected readonly first = computed(() => (this.page() - 1) * this.pageSize());
   protected readonly last = computed(() =>
     Math.min(this.first() + this.pageSize(), this.total() ?? 0),

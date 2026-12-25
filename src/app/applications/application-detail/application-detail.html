@@ -88,8 +88,8 @@
             >
               @if (decision.hasValue()) {
                 <app-application-decision [decision]="decision.value()" />
-              } @else if (decision.error(); as error) {
-                <app-load-error [error]="error" />
+              } @else if (decision.error()) {
+                <app-load-error [resource]="decision" />
               } @else {
                 <p-skeleton height="8rem" />
               }
@@ -217,8 +217,8 @@
                   [conditions]="fundingCall.value().conditions"
                   (changed)="onStepTaken()"
                 />
-              } @else if (fundingCall.error(); as error) {
-                <app-load-error [error]="error" />
+              } @else if (fundingCall.error()) {
+                <app-load-error [resource]="fundingCall" />
               } @else {
                 <p-skeleton height="8rem" />
               }
@@ -254,6 +254,8 @@
                     class="text-primary hover:underline"
                     >{{ fundingCall.value().title | localized }}</a
                   >
+                } @else if (fundingCall.error()) {
+                  <app-load-error [resource]="fundingCall" />
                 } @else {
                   <p-skeleton width="12rem" />
                 }
@@ -261,6 +263,8 @@
               <div app-detail [label]="t('applications.fields.organisation')">
                 @if (organisation.hasValue()) {
                   {{ organisation.value().name }}
+                } @else if (organisation.error()) {
+                  <app-load-error [resource]="organisation" />
                 } @else {
                   <p-skeleton width="12rem" />
                 }
@@ -287,8 +291,8 @@
           >
             @if (history.hasValue()) {
               <app-application-timeline [entries]="history.value().items" />
-            } @else if (history.error(); as error) {
-              <app-load-error [error]="error" />
+            } @else if (history.error()) {
+              <app-load-error [resource]="history" />
             } @else {
               <p-skeleton width="12rem" />
             }
@@ -296,8 +300,8 @@
         </div>
       </div>
     </app-page-body>
-  } @else if (application.error(); as error) {
-    <app-page-body><app-load-error [error]="error" /></app-page-body>
+  } @else if (application.error()) {
+    <app-page-body><app-load-error [resource]="application" /></app-page-body>
   } @else {
     <app-page-skeleton />
   }

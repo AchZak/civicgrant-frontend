@@ -1,7 +1,8 @@
 {
   "common": {
     "actions": {
-      "backToStart": "Back to the start page"
+      "backToStart": "Back to the start page",
+      "tryAgain": "Try again"
     },
     "answers": {
       "yes": "Yes",
@@ -57,7 +58,8 @@
     "noAccess": {
       "title": "No access",
       "heading": "No access",
-      "intro": "Your account doesn't have the role this page needs. If you think it should, contact the administration."
+      "intro": "Your account doesn't have the role this page needs. If you think it should, contact the administration.",
+      "introWithoutRole": "Your account doesn't have a role in CivicGrant yet. Contact the administration, or sign out to use another account."
     }
   },
   "fundingCalls": {

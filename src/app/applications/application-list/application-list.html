@@ -51,8 +51,7 @@
         [page]="page()"
         [pageSize]="pageSize()"
         [total]="shown()?.total"
-        [loading]="applications.isLoading()"
-        [error]="applications.error()"
+        [resource]="applications"
       >
         <p-table [value]="shown()?.items ?? []" rowHover dataKey="id">
           <ng-template #header>

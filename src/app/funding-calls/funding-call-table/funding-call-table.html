@@ -18,8 +18,7 @@
     [page]="page()"
     [pageSize]="pageSize()"
     [total]="shown()?.total"
-    [loading]="calls.isLoading()"
-    [error]="calls.error()"
+    [resource]="calls"
   >
     <p-table [value]="shown()?.items ?? []" tableStyleClass="md:table-fixed" rowHover dataKey="id">
       <ng-template #header>

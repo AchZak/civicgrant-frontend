@@ -150,8 +150,8 @@
         </div>
       </div>
     </app-page-body>
-  } @else if (call.error(); as error) {
-    <app-page-body><app-load-error [error]="error" /></app-page-body>
+  } @else if (call.error()) {
+    <app-page-body><app-load-error [resource]="call" /></app-page-body>
   } @else {
     <app-page-skeleton />
   }

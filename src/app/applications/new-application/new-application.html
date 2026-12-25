@@ -62,8 +62,8 @@
           </dl>
         </app-panel>
       </div>
-    } @else if (call.error(); as error) {
-      <app-load-error [error]="error" />
+    } @else if (call.error()) {
+      <app-load-error [resource]="call" />
     } @else if (!fundingCallId()) {
       <app-panel>
         <app-empty-state [message]="t('applications.new.noCall')">

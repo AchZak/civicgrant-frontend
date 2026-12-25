@@ -1,6 +1,6 @@
 <ng-container *transloco="let t">
-  @if (calls.error(); as error) {
-    <app-load-error [error]="error" />
+  @if (calls.error()) {
+    <app-load-error [resource]="calls" />
   } @else if (calls.hasValue()) {
     @if (cards().length === 0) {
       <app-panel>

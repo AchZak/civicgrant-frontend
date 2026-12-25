@@ -1,7 +1,8 @@
 {
   "common": {
     "actions": {
-      "backToStart": "Terug naar de startpagina"
+      "backToStart": "Terug naar de startpagina",
+      "tryAgain": "Opnieuw proberen"
     },
     "answers": {
       "yes": "Ja",
@@ -57,7 +58,8 @@
     "noAccess": {
       "title": "Geen toegang",
       "heading": "Geen toegang",
-      "intro": "Uw account heeft niet de rol die deze pagina vraagt. Denkt u dat dat niet klopt, neem dan contact op met de administratie."
+      "intro": "Uw account heeft niet de rol die deze pagina vraagt. Denkt u dat dat niet klopt, neem dan contact op met de administratie.",
+      "introWithoutRole": "Uw account heeft nog geen rol in CivicGrant. Neem contact op met de administratie, of meld u af om een andere account te gebruiken."
     }
   },
   "fundingCalls": {

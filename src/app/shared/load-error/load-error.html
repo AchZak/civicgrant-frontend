@@ -1,5 +1,23 @@
 @if (problem().status === 404) {
   <app-not-found />
 } @else {
-  <app-notice severity="error" *transloco="let t">{{ t(messageKey()) }}</app-notice>
+  <div *transloco="let t" class="flex flex-col items-start gap-3">
+    <app-notice severity="error" class="w-full">{{ t(messageKey()) }}</app-notice>
+    @if (canRecover()) {
+      <button
+        pButton
+        type="button"
+        outlined
+        [disabled]="resource().isLoading()"
+        (click)="resource().reload()"
+      >
+        @if (resource().isLoading()) {
+          <app-busy-icon />
+        } @else {
+          <svg data-p-icon="refresh" [size]="14"></svg>
+        }
+        <span pButtonLabel>{{ t('common.actions.tryAgain') }}</span>
+      </button>
+    }
+  </div>
 }

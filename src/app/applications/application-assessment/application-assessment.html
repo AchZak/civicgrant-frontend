@@ -47,8 +47,8 @@
         }
       </ul>
     }
-  } @else if (resource.error(); as error) {
-    <app-load-error [error]="error" />
+  } @else if (resource.error()) {
+    <app-load-error [resource]="resource" />
   } @else if (canAssess()) {
     <form [formRoot]="assessmentForm" class="flex max-w-3xl flex-col gap-6">
       <fieldset>

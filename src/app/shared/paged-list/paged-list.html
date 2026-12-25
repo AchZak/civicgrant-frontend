@@ -1,6 +1,6 @@
 <ng-container *transloco="let t">
-  @if (error(); as error) {
-    <div class="p-5"><app-load-error [error]="error" /></div>
+  @if (resource().error()) {
+    <div class="p-5"><app-load-error [resource]="resource()" /></div>
   } @else if (nothingToShowYet()) {
     <div aria-busy="true" class="divide-y divide-surface-200">
       @for (row of [1, 2, 3, 4, 5]; track row) {

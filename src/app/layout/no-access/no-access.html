@@ -1,7 +1,18 @@
-<app-message-page
-  *transloco="let t"
-  [heading]="t('layout.noAccess.heading')"
-  [intro]="t('layout.noAccess.intro')"
->
-  <svg data-p-icon="lock" [size]="28"></svg>
-</app-message-page>
+<ng-container *transloco="let t">
+  @if (user.hasAnyRole()) {
+    <app-message-page [heading]="t('layout.noAccess.heading')" [intro]="t('layout.noAccess.intro')">
+      <svg data-p-icon="lock" [size]="28"></svg>
+    </app-message-page>
+  } @else {
+    <app-message-page
+      [heading]="t('layout.noAccess.heading')"
+      [intro]="t('layout.noAccess.introWithoutRole')"
+    >
+      <svg data-p-icon="lock" [size]="28"></svg>
+      <button slot="action" pButton type="button" outlined (click)="signOut()">
+        <svg data-p-icon="sign-out" [size]="14"></svg>
+        <span pButtonLabel>{{ t('layout.userMenu.actions.signOut') }}</span>
+      </button>
+    </app-message-page>
+  }
+</ng-container>
