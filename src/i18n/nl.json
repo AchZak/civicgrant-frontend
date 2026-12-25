@@ -541,6 +541,7 @@
       "documentEmpty": "Dit bestand is leeg.",
       "documentTooLarge": "Een document mag hoogstens 10 MB zijn.",
       "documentNameInvalid": "De bestandsnaam is niet geldig. Geef het bestand een andere naam en probeer het opnieuw.",
+      "tooManyDocuments": "U kunt hoogstens 10 documenten toevoegen. Verwijder er een als u een ander document wilt toevoegen.",
       "enterpriseNumberInvalidFormat": "Een ondernemingsnummer heeft 10 cijfers, zoals 0123.456.749.",
       "enterpriseNumberInvalidChecksum": "Dit ondernemingsnummer is niet geldig. Controleer het op tikfouten.",
       "organisationNameRequired": "Vul de naam van de organisatie in.",

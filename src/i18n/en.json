@@ -541,6 +541,7 @@
       "documentEmpty": "This file is empty.",
       "documentTooLarge": "A document can be at most 10 MB.",
       "documentNameInvalid": "The file name isn't valid. Rename the file and try again.",
+      "tooManyDocuments": "You can attach at most 10 documents. Remove one if you want to attach another.",
       "enterpriseNumberInvalidFormat": "An enterprise number has 10 digits, such as 0123.456.749.",
       "enterpriseNumberInvalidChecksum": "This enterprise number isn't valid. Check it for typing errors.",
       "organisationNameRequired": "Enter the organisation's name.",

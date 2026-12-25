@@ -541,6 +541,7 @@
       "documentEmpty": "Ce fichier est vide.",
       "documentTooLarge": "Un document peut faire au maximum 10 Mo.",
       "documentNameInvalid": "Le nom du fichier n'est pas valide. Renommez le fichier et réessayez.",
+      "tooManyDocuments": "Vous pouvez joindre au maximum 10 documents. Supprimez-en un si vous voulez en joindre un autre.",
       "enterpriseNumberInvalidFormat": "Un numéro d'entreprise compte 10 chiffres, par exemple 0123.456.749.",
       "enterpriseNumberInvalidChecksum": "Ce numéro d'entreprise n'est pas valide. Vérifiez qu'il ne contient pas de faute de frappe.",
       "organisationNameRequired": "Indiquez le nom de l'organisation.",
