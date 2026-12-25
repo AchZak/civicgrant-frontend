@@ -40,6 +40,8 @@ A bar at the top switches between the four roles, so one person can submit an ap
 
 It's the same app: only the entry point differs ([main.demo.ts](src/main.demo.ts)). A stand-in for Angular's HTTP backend ([demo-backend.ts](src/app/demo/demo-backend.ts)) answers the calls the API would get, typed by the same contract, so a new contract that changes an answer breaks the demo's build instead of the demo. It knows the refusals a visitor can run into, not every rule: those live in the backend. None of it is in the normal build, and the demo contains no sign-in.
 
+The demo isn't online yet, but its hosting is ready: a Static Web App of its own, defined in the backend repository's `infra/demo.bicep`, and [deploy-demo.yaml](.github/workflows/deploy-demo.yaml), which is started by hand and takes the build CI kept.
+
 ## Where to look first
 
 - [server-errors.ts](src/app/shared/server-errors.ts) and [problem.ts](src/app/api/problem.ts): how an error from the API becomes a translated message on the right field.

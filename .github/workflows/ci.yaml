@@ -74,6 +74,15 @@ jobs:
           path: dist/civicgrant-frontend/browser
           retention-days: 90
 
+      # deploy-demo.yaml puts this one online, when someone starts it.
+      - name: Keep the demo
+        if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: demo
+          path: dist/civicgrant-demo/browser
+          retention-days: 90
+
   end-to-end:
     name: End-to-end tests
     runs-on: ubuntu-26.04

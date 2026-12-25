@@ -1,0 +1,5 @@
+# Branches whose workflow runs may deploy to the demo environment, one name or
+# pattern per line. Applied by .github/apply-settings.sh.
+#
+# develop only: deploy-demo.yaml puts a build CI kept online, and CI only keeps develop's.
+develop
