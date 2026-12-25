@@ -62,6 +62,28 @@ test('an applicant creates a draft, attaches a PDF, submits it and sees it submi
   await expect(page.getByText('Ingediend', { exact: true })).toBeVisible();
 });
 
+test('adding a PDF keeps the text that is not saved yet', async ({ page }) => {
+  // given
+  let application = aDraft();
+  await mockApi(page, {
+    ...referenceData(),
+    [`GET /api/v1/applications/${application.id}`]: (route) => route.fulfill({ json: application }),
+    [`POST /api/v1/applications/${application.id}/documents`]: (route) => {
+      application = { ...application, documents: [aDocument('begroting.pdf')] };
+      return route.fulfill({ status: 201, json: application.documents[0] });
+    },
+  });
+  await page.goto(`/applications/${application.id}`);
+  await page.getByLabel('Projecttitel').fill('Een moestuin op het Sint-Jansplein');
+
+  // when
+  await attachPdf(page);
+
+  // then
+  await expect(page.getByRole('button', { name: 'begroting.pdf downloaden' })).toBeVisible();
+  await expect(page.getByLabel('Projecttitel')).toHaveValue('Een moestuin op het Sint-Jansplein');
+});
+
 test('an applicant answers a question with a document and only removes what they added', async ({
   page,
 }) => {

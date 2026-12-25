@@ -56,6 +56,7 @@ import {
   proposalModelOf,
   proposalOf,
   proposalSchema,
+  sameProposal,
 } from '../proposal';
 import { ProposalForm } from '../proposal-form/proposal-form';
 
@@ -214,11 +215,15 @@ export class ApplicationDetail {
   protected readonly concurrentUpdate = signal(false);
   protected readonly justSubmitted = signal(false);
 
-  private readonly proposal = linkedSignal(() =>
-    this.application.hasValue()
-      ? proposalModelOf(this.application.value().proposal)
-      : emptyProposal(),
+  // Adding a PDF loads the application again: what isn't saved yet stays while the proposal is the same.
+  private readonly savedProposal = computed(
+    () =>
+      this.application.hasValue()
+        ? proposalModelOf(this.application.value().proposal)
+        : emptyProposal(),
+    { equal: sameProposal },
   );
+  private readonly proposal = linkedSignal(this.savedProposal);
 
   protected readonly proposalForm = form(this.proposal, proposalSchema(this.cap), {
     submission: resubmittable({
@@ -243,14 +248,14 @@ export class ApplicationDetail {
     }),
   });
 
-  constructor() {
-    warnIfUnsaved(this.proposalForm);
-  }
-
   protected readonly localizedTextLang = inject(CurrentLanguage).localizedTextLang;
   protected readonly languageKey = languageKey;
   protected readonly legalFormKey = legalFormKey;
   protected readonly formatEnterpriseNumber = formatEnterpriseNumber;
+
+  constructor() {
+    warnIfUnsaved(this.proposalForm);
+  }
 
   // The e-mail step comes a few seconds after the step itself, so it shows on a later visit.
   protected onSubmitted(): void {
@@ -275,7 +280,7 @@ export class ApplicationDetail {
 
   protected reload(): void {
     this.concurrentUpdate.set(false);
-    this.proposalForm().reset();
+    this.proposalForm().reset(this.savedProposal());
     this.application.reload();
   }
 }

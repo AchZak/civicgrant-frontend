@@ -46,6 +46,16 @@ export function proposalModelOf(proposal: ProjectProposal): ProposalModel {
   return { ...proposal };
 }
 
+export function sameProposal(one: ProposalModel, other: ProposalModel): boolean {
+  return (
+    one.title === other.title &&
+    one.description === other.description &&
+    one.requestedAmount === other.requestedAmount &&
+    one.totalProjectBudget === other.totalProjectBudget &&
+    one.language === other.language
+  );
+}
+
 // The schema's required rules make sure the nulls are gone before this runs.
 export function proposalOf(model: ProposalModel): ProjectProposal | undefined {
   const { title, description, requestedAmount, totalProjectBudget, language } = model;
