@@ -129,7 +129,8 @@
         "closed": "Er is nog geen projectoproep afgesloten."
       },
       "filter": {
-        "allStatuses": "Alle statussen"
+        "allStatuses": "Alle statussen",
+        "ongoing": "Lopend"
       },
       "applicationPeriod": "Aanvragen mogelijk",
       "fromDay": "Vanaf {{ day }}",

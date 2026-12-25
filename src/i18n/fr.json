@@ -129,7 +129,8 @@
         "closed": "Aucun appel à projets n'est encore clôturé."
       },
       "filter": {
-        "allStatuses": "Tous les statuts"
+        "allStatuses": "Tous les statuts",
+        "ongoing": "En cours"
       },
       "applicationPeriod": "Introduction des demandes",
       "fromDay": "À partir du {{ day }}",

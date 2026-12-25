@@ -14,5 +14,13 @@ export function statusesOf(choice: StatusChoice): readonly FundingCallStatus[] {
 }
 
 export function statusChoiceKey(choice: StatusChoice): string {
-  return choice === 'ALL' ? 'fundingCalls.list.filter.allStatuses' : fundingCallStateKeys[choice];
+  switch (choice) {
+    case 'ALL':
+      return 'fundingCalls.list.filter.allStatuses';
+    // The API's OPEN only follows the dates, so it includes calls whose budget is used up.
+    case 'OPEN':
+      return 'fundingCalls.list.filter.ongoing';
+    default:
+      return fundingCallStateKeys[choice];
+  }
 }

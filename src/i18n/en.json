@@ -129,7 +129,8 @@
         "closed": "No funding call has closed yet."
       },
       "filter": {
-        "allStatuses": "All statuses"
+        "allStatuses": "All statuses",
+        "ongoing": "Ongoing"
       },
       "applicationPeriod": "Applications accepted",
       "fromDay": "From {{ day }}",
