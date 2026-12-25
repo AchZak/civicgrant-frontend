@@ -340,14 +340,16 @@
     "new": {
       "title": "Nouvelle demande",
       "heading": "Nouvelle demande",
-      "noCall": "Choisissez d'abord un appel à projets.",
+      "intro": "Chaque demande est liée à un appel à projets. Choisissez celui qui correspond à votre projet.",
       "organisationFirst": "Choisissez d'abord votre organisation.",
       "afterSaving": "Une fois le brouillon enregistré, vous pourrez joindre des documents et introduire la demande.",
       "sections": {
+        "fundingCall": "Choisissez un appel à projets",
         "organisation": "1. Votre organisation",
         "project": "2. Votre projet"
       },
       "actions": {
+        "chooseAnotherCall": "Choisir un autre appel à projets",
         "saveDraft": "Enregistrer comme brouillon"
       }
     },

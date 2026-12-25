@@ -2,9 +2,12 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { form, FormRoot } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { ArrowRightArrowLeft } from '@primeicons/angular/arrow-right-arrow-left';
 import { Save } from '@primeicons/angular/save';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { Skeleton } from 'primeng/skeleton';
+import { FundingCallConditions } from '../../funding-calls/funding-call-conditions/funding-call-conditions';
+import { FundingCallPicker } from '../../funding-calls/funding-call-picker/funding-call-picker';
 import { fundingCallResource } from '../../funding-calls/funding-calls-api';
 import { LastDayPipe } from '../../funding-calls/last-day-pipe';
 import { CurrentLanguage } from '../../language/current-language';
@@ -12,7 +15,6 @@ import { OrganisationPicker } from '../../organisations/organisation-picker/orga
 import { Organisation } from '../../organisations/organisations-api';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
 import { Detail } from '../../shared/detail/detail';
-import { EmptyState } from '../../shared/empty-state/empty-state';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { LoadError } from '../../shared/load-error/load-error';
@@ -38,15 +40,17 @@ import { ProposalForm } from '../proposal-form/proposal-form';
     FormRoot,
     RouterLink,
     TranslocoDirective,
+    ArrowRightArrowLeft,
     Save,
     ButtonDirective,
     ButtonLabel,
     Skeleton,
+    FundingCallConditions,
+    FundingCallPicker,
     LastDayPipe,
     OrganisationPicker,
     BrusselsDatePipe,
     Detail,
-    EmptyState,
     BusyIcon,
     FormErrors,
     LoadError,

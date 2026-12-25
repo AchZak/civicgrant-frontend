@@ -1,14 +1,50 @@
 <ng-container *transloco="let t">
   <app-page-header
-    backLink="/funding-calls"
-    [backLabel]="t('fundingCalls.detail.actions.backToList')"
+    backLink="/applications"
+    [backLabel]="t('applications.detail.actions.backToList')"
     [heading]="t('applications.new.heading')"
+    [intro]="fundingCallId() ? undefined : t('applications.new.intro')"
   />
   <app-page-body>
     @if (call.hasValue()) {
       @let fundingCall = call.value();
       <div class="grid items-start gap-6 lg:grid-cols-3">
-        <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
+        <!-- First in the page, so a phone shows the chosen call and its conditions before the form. -->
+        <div class="flex min-w-0 flex-col gap-6 lg:col-start-3">
+          <app-panel headingId="call-heading" [heading]="t('applications.fields.fundingCall')">
+            <a
+              [routerLink]="['/funding-calls', fundingCall.id]"
+              [attr.lang]="localizedTextLang()"
+              class="font-semibold text-primary hover:underline"
+              >{{ fundingCall.title | localized }}</a
+            >
+            <p class="mt-0.5 text-sm text-muted-color">{{ fundingCall.reference }}</p>
+            <dl class="mt-4 flex flex-col gap-4">
+              <div app-detail [label]="t('fundingCalls.fields.lastDay')">
+                {{ fundingCall.closesAt | lastDay | brusselsDate: 'date' }}
+              </div>
+              <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
+                {{ fundingCall.maxAmountPerApplication | money }}
+              </div>
+            </dl>
+            <a
+              routerLink="/applications/new"
+              class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            >
+              <svg data-p-icon="arrow-right-arrow-left" [size]="14"></svg>
+              {{ t('applications.new.actions.chooseAnotherCall') }}
+            </a>
+          </app-panel>
+
+          <app-panel
+            headingId="conditions-heading"
+            [heading]="t('fundingCalls.detail.sections.conditions')"
+          >
+            <app-funding-call-conditions class="text-sm" [conditions]="fundingCall.conditions" />
+          </app-panel>
+        </div>
+
+        <div class="flex min-w-0 flex-col gap-6 lg:col-span-2 lg:col-start-1 lg:row-start-1">
           <app-panel
             headingId="organisation-heading"
             [heading]="t('applications.new.sections.organisation')"
@@ -43,34 +79,15 @@
             }
           </app-panel>
         </div>
-
-        <app-panel headingId="call-heading" [heading]="t('applications.fields.fundingCall')">
-          <a
-            [routerLink]="['/funding-calls', fundingCall.id]"
-            [attr.lang]="localizedTextLang()"
-            class="font-semibold text-primary hover:underline"
-            >{{ fundingCall.title | localized }}</a
-          >
-          <p class="mt-0.5 text-sm text-muted-color">{{ fundingCall.reference }}</p>
-          <dl class="mt-4 flex flex-col gap-4">
-            <div app-detail [label]="t('fundingCalls.fields.lastDay')">
-              {{ fundingCall.closesAt | lastDay | brusselsDate: 'date' }}
-            </div>
-            <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
-              {{ fundingCall.maxAmountPerApplication | money }}
-            </div>
-          </dl>
-        </app-panel>
       </div>
     } @else if (call.error()) {
       <app-load-error [resource]="call" />
     } @else if (!fundingCallId()) {
-      <app-panel>
-        <app-empty-state [message]="t('applications.new.noCall')">
-          <a routerLink="/funding-calls" class="font-medium text-primary hover:underline">{{
-            t('applications.actions.seeOpenCalls')
-          }}</a>
-        </app-empty-state>
+      <app-panel
+        headingId="choose-call-heading"
+        [heading]="t('applications.new.sections.fundingCall')"
+      >
+        <app-funding-call-picker />
       </app-panel>
     } @else {
       <p-skeleton height="20rem" />

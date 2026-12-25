@@ -1,0 +1,43 @@
+<ng-container *transloco="let t">
+  @if (calls.error()) {
+    <app-load-error [resource]="calls" />
+  } @else if (calls.hasValue()) {
+    @if (choices().length === 0) {
+      <app-empty-state [message]="t('fundingCalls.list.empty.open')" />
+    } @else {
+      <ul class="flex flex-col gap-3">
+        @for (call of choices(); track call.id) {
+          <!-- The link's after element covers the tile, so the whole tile chooses the call. -->
+          <li
+            class="relative flex items-center gap-4 rounded-md border border-surface-300 p-4 hover:border-primary-400 hover:bg-primary-50"
+          >
+            <div class="grid flex-1 gap-x-6 gap-y-4 md:grid-cols-2">
+              <div>
+                <a
+                  routerLink="/applications/new"
+                  [queryParams]="{ fundingCallId: call.id }"
+                  [attr.lang]="localizedTextLang()"
+                  class="font-semibold text-primary after:absolute after:inset-0 hover:underline"
+                  >{{ call.title | localized }}</a
+                >
+                <p class="mt-0.5 text-sm text-muted-color">{{ call.reference }}</p>
+                <app-funding-call-time-left class="mt-1 block" [call]="call" />
+              </div>
+              <dl class="grid grid-cols-2 gap-x-6">
+                <div app-detail [label]="t('fundingCalls.fields.lastDay')">
+                  {{ call.closesAt | lastDay | brusselsDate: 'date' }}
+                </div>
+                <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
+                  {{ call.maxAmountPerApplication | money }}
+                </div>
+              </dl>
+            </div>
+            <svg data-p-icon="chevron-right" [size]="14" class="shrink-0 text-primary"></svg>
+          </li>
+        }
+      </ul>
+    }
+  } @else {
+    <p-skeleton height="16rem" />
+  }
+</ng-container>

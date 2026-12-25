@@ -1,7 +1,7 @@
 <ng-container *transloco="let t">
   <app-page-header [heading]="t(texts().heading)" [intro]="t(texts().intro)">
     @if (user.isApplicant()) {
-      <a pButton routerLink="/funding-calls">
+      <a pButton routerLink="new">
         <svg data-p-icon="plus" [size]="14"></svg>
         <span pButtonLabel>{{ t('applications.list.actions.newApplication') }}</span>
       </a>

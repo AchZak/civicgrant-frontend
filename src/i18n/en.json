@@ -340,14 +340,16 @@
     "new": {
       "title": "New application",
       "heading": "New application",
-      "noCall": "Choose a funding call first.",
+      "intro": "Every application belongs to a funding call. Choose the one that suits your project.",
       "organisationFirst": "Choose your organisation first.",
       "afterSaving": "You can attach documents and submit once the draft is saved.",
       "sections": {
+        "fundingCall": "Choose a funding call",
         "organisation": "1. Your organisation",
         "project": "2. Your project"
       },
       "actions": {
+        "chooseAnotherCall": "Choose another funding call",
         "saveDraft": "Save as draft"
       }
     },

@@ -19,6 +19,7 @@ import { PageHeader } from '../../shared/page-header/page-header';
 import { PageSkeleton } from '../../shared/page-skeleton/page-skeleton';
 import { Panel } from '../../shared/panel/panel';
 import { FundingCallBudgetMeter } from '../funding-call-budget-meter/funding-call-budget-meter';
+import { FundingCallConditions } from '../funding-call-conditions/funding-call-conditions';
 import { FundingCallStatusTag } from '../funding-call-status-tag/funding-call-status-tag';
 import { FundingCallTimeLeft } from '../funding-call-time-left/funding-call-time-left';
 import { fundingCallResource } from '../funding-calls-api';
@@ -53,6 +54,7 @@ const steps = [
     PageSkeleton,
     Panel,
     FundingCallBudgetMeter,
+    FundingCallConditions,
     FundingCallStatusTag,
     FundingCallTimeLeft,
   ],

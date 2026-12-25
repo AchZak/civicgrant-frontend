@@ -2,6 +2,8 @@ import type { Page } from '@playwright/test';
 import {
   aDocument,
   aDraft,
+  aFundingCallPageOf,
+  aPageOf,
   aSubmittedApplication,
   expect,
   fundingCall,
@@ -26,6 +28,8 @@ test('an applicant creates a draft, attaches a PDF, submits it and sees it submi
   let application = aDraft();
   await mockApi(page, {
     ...referenceData(),
+    'GET /api/v1/applications': json(aPageOf()),
+    'GET /api/v1/fundingCalls': json(aFundingCallPageOf(fundingCall)),
     'GET /api/v1/organisations': json({ items: [organisation] }),
     'POST /api/v1/applications': (route) => route.fulfill({ status: 201, json: application }),
     [`GET /api/v1/applications/${application.id}`]: (route) => route.fulfill({ json: application }),
@@ -39,10 +43,11 @@ test('an applicant creates a draft, attaches a PDF, submits it and sees it submi
       return route.fulfill({ status: 201, json: { submittedAt: application.submittedAt } });
     },
   });
-  await page.goto(`/funding-calls/${fundingCall.id}`);
+  await page.goto('/applications');
 
   // when
-  await page.getByRole('button', { name: 'Aanvraag starten' }).click();
+  await page.getByRole('link', { name: 'Nieuwe aanvraag' }).click();
+  await page.getByRole('link', { name: 'Buurtprojecten 2026' }).click();
   await page.getByLabel('Ondernemingsnummer').fill('0123.456.749');
   await page.getByRole('button', { name: 'Opzoeken' }).click();
   await page.getByLabel('Projecttitel').fill(proposal.title);

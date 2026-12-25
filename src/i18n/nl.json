@@ -340,14 +340,16 @@
     "new": {
       "title": "Nieuwe aanvraag",
       "heading": "Nieuwe aanvraag",
-      "noCall": "Kies eerst een projectoproep.",
+      "intro": "Een aanvraag hoort altijd bij een projectoproep. Kies de oproep die bij uw project past.",
       "organisationFirst": "Kies eerst uw organisatie.",
       "afterSaving": "Zodra het concept is opgeslagen, kunt u bijlagen toevoegen en de aanvraag indienen.",
       "sections": {
+        "fundingCall": "Kies een projectoproep",
         "organisation": "1. Uw organisatie",
         "project": "2. Uw project"
       },
       "actions": {
+        "chooseAnotherCall": "Andere projectoproep kiezen",
         "saveDraft": "Opslaan als concept"
       }
     },

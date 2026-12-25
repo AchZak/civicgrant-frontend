@@ -111,12 +111,7 @@
             headingId="conditions-heading"
             [heading]="t('fundingCalls.detail.sections.conditions')"
           >
-            <p>{{ t('fundingCalls.detail.nonProfitsOnly') }}</p>
-            <ul class="mt-3 flex list-disc flex-col gap-2 pl-5" [attr.lang]="localizedTextLang()">
-              @for (condition of fundingCall.conditions; track condition.id) {
-                <li>{{ condition.text | localized }}</li>
-              }
-            </ul>
+            <app-funding-call-conditions [conditions]="fundingCall.conditions" />
           </app-panel>
         </div>
 
