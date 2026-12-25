@@ -140,6 +140,15 @@ Use Belgian Dutch and Belgian French throughout. English follows UK spelling (fo
 | COMPANY           | company                              | vennootschap                                         | société                                              |                                                                                                                                                                                                                                            |
 | PUBLIC_BODY       | public body                          | overheidsinstelling                                  | organisme public                                     | “Overheidsinstantie” may be broader than “overheidsinstelling” if the category includes public authorities that are not institutions.                                                                                                      |
 
+## Demo version
+
+| Concept (code)           | English           | Dutch              | French                    | Note                                                   |
+| ------------------------ | ----------------- | ------------------ | ------------------------- | ------------------------------------------------------ |
+| role (choice in the bar) | view as           | bekijken als       | voir en tant que          |                                                        |
+| programme manager        | programme manager | programmabeheerder | gestionnaire de programme |                                                        |
+| start again (button)     | start again       | opnieuw beginnen   | recommencer               | Restores the demo data and goes back to the applicant. |
+| fictional data           | fictional data    | fictieve gegevens  | données fictives          |                                                        |
+
 ## Rules
 
 - **Dutch buttons and links:** use an infinitive phrase without an article, as is common on Flemish government websites: “Aanvraag indienen”, “Wijzigingen opslaan”, “Organisatie registreren”, “Andere organisatie kiezen”, “Pdf toevoegen”, “Projectoproep lanceren”. Avoid mixing forms such as “De aanvraag indienen” and “Een pdf toevoegen” with article-free labels. English and French may retain the article where it is natural (for example, “Submit the application” and “Introduire la demande”).

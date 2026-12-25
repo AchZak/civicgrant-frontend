@@ -92,6 +92,21 @@
                   "with": "src/app/auth/start-session.e2e.ts"
                 }
               ]
+            },
+            "demo": {
+              "browser": "src/main.demo.ts",
+              "outputPath": "dist/civicgrant-demo",
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "public",
+                  "ignore": ["config.example.json", "auth/**"]
+                },
+                {
+                  "glob": "sample-document.pdf",
+                  "input": "src/app/demo"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -110,6 +125,9 @@
             },
             "e2e": {
               "buildTarget": "civicgrant-frontend:build:development,e2e"
+            },
+            "demo": {
+              "buildTarget": "civicgrant-frontend:build:development,demo"
             }
           },
           "defaultConfiguration": "development"

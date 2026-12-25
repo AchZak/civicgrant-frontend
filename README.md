@@ -32,6 +32,14 @@ The pictures come from the app running against a mocked API, filled with the bac
 
 Everyone who may see an application also sees its history, including the e-mails the backend sent. It shows steps and times only: an applicant learns that their application was assessed, never what the assessor recommended.
 
+## The demo version
+
+`npm run start:demo` runs the whole app without a backend and without an account. It needs nothing but Node: skip `public/config.json`, and PrimeNG shows a banner about its missing licence key.
+
+A bar at the top switches between the four roles, so one person can submit an application, assess it, approve it and read the decision. The data is the backend's demo data. Changes stay in the browser tab until it closes or until "Start again".
+
+It's the same app: only the entry point differs ([main.demo.ts](src/main.demo.ts)). A stand-in for Angular's HTTP backend ([demo-backend.ts](src/app/demo/demo-backend.ts)) answers the calls the API would get, typed by the same contract, so a new contract that changes an answer breaks the demo's build instead of the demo. It knows the refusals a visitor can run into, not every rule: those live in the backend. None of it is in the normal build, and the demo contains no sign-in.
+
 ## Where to look first
 
 - [server-errors.ts](src/app/shared/server-errors.ts) and [problem.ts](src/app/api/problem.ts): how an error from the API becomes a translated message on the right field.
@@ -108,5 +116,7 @@ The app runs on http://localhost:4200.
 | Unit tests                                   | `npm test`                |
 | Playwright journeys                          | `npm run e2e`             |
 | Build                                        | `npm run build`           |
+| Run the demo version                         | `npm run start:demo`      |
+| Build the demo version                       | `npm run build:demo`      |
 | Regenerate the API types from the pinned tag | `npm run api:types`       |
 | Regenerate them from the backend next door   | `npm run api:types:local` |

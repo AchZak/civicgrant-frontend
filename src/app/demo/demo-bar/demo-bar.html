@@ -1,0 +1,31 @@
+<section
+  *transloco="let t"
+  [attr.aria-label]="t('demo.ariaLabels.bar')"
+  class="border-b border-primary-200 bg-primary-50"
+>
+  <div
+    class="mx-auto flex max-w-6xl flex-col gap-x-8 gap-y-3 px-4 py-3 text-sm sm:px-6 md:flex-row md:items-center"
+  >
+    <div class="md:flex-1">
+      <p class="font-semibold">{{ t('demo.intro') }}</p>
+      <p class="mt-0.5">{{ t(hintKey) }}</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <span id="demo-role-label" class="font-semibold">{{ t('demo.fields.role') }}</span>
+      <p-select
+        inputId="demo-role"
+        ariaLabelledBy="demo-role-label"
+        optionLabel="label"
+        optionValue="value"
+        size="small"
+        [options]="roles()"
+        [formField]="choice.role"
+        (onChange)="switchTo($event.value)"
+      />
+      <button pButton text size="small" type="button" (click)="startAgain()">
+        <svg data-p-icon="refresh" [size]="12"></svg
+        ><span pButtonLabel>{{ t('demo.actions.startAgain') }}</span>
+      </button>
+    </div>
+  </div>
+</section>

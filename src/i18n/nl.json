@@ -515,6 +515,38 @@
       }
     }
   },
+  "demo": {
+    "intro": "Demo met fictieve gegevens. Er wordt niets verstuurd en uw wijzigingen blijven in dit tabblad.",
+    "fields": {
+      "role": "Bekijken als"
+    },
+    "role": {
+      "applicant": "Aanvrager",
+      "assessor": "Dossierbehandelaar",
+      "decisionMaker": "Beslissingsnemer",
+      "programmeManager": "Programmabeheerder"
+    },
+    "hint": {
+      "applicant": "An dient aanvragen in voor twee organisaties. Start een aanvraag, dien een concept in of beantwoord een vraag.",
+      "assessor": "Beoordeel een ingediende aanvraag of vraag eerst ontbrekende informatie.",
+      "decisionMaker": "Keur een beoordeelde aanvraag goed of wijs ze af, met een motivering.",
+      "programmeManager": "Lanceer een projectoproep. Tot de eerste dag kunt u de oproep nog wijzigen."
+    },
+    "actions": {
+      "startAgain": "Opnieuw beginnen"
+    },
+    "startAgain": {
+      "confirm": {
+        "heading": "Demo opnieuw beginnen?",
+        "message": "Uw wijzigingen in de demo gaan verloren.",
+        "accept": "Opnieuw beginnen",
+        "reject": "Wijzigingen behouden"
+      }
+    },
+    "ariaLabels": {
+      "bar": "Demo"
+    }
+  },
   "problems": {
     "code": {
       "concurrentUpdate": "Iemand anders heeft dit tegelijk gewijzigd. Laad de pagina opnieuw om de laatste versie te zien en probeer het dan opnieuw.",

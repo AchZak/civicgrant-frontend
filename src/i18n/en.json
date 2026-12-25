@@ -515,6 +515,38 @@
       }
     }
   },
+  "demo": {
+    "intro": "Demo with fictional data. Nothing is sent, and your changes stay in this tab.",
+    "fields": {
+      "role": "View as"
+    },
+    "role": {
+      "applicant": "Applicant",
+      "assessor": "Case officer",
+      "decisionMaker": "Decision-maker",
+      "programmeManager": "Programme manager"
+    },
+    "hint": {
+      "applicant": "An applies for two organisations. Start an application, submit a draft or answer a question.",
+      "assessor": "Assess a submitted application, or ask for missing information first.",
+      "decisionMaker": "Approve or reject an assessed application, with the reasons for the decision.",
+      "programmeManager": "Launch a funding call. You can still edit it until its first day."
+    },
+    "actions": {
+      "startAgain": "Start again"
+    },
+    "startAgain": {
+      "confirm": {
+        "heading": "Start the demo again?",
+        "message": "Your changes in the demo will be lost.",
+        "accept": "Start again",
+        "reject": "Keep my changes"
+      }
+    },
+    "ariaLabels": {
+      "bar": "Demo"
+    }
+  },
   "problems": {
     "code": {
       "concurrentUpdate": "Someone else changed this at the same time. Reload the page to see the latest version, then try again.",

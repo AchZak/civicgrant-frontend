@@ -515,6 +515,38 @@
       }
     }
   },
+  "demo": {
+    "intro": "Démo avec des données fictives. Rien n'est envoyé et vos modifications restent dans cet onglet.",
+    "fields": {
+      "role": "Voir en tant que"
+    },
+    "role": {
+      "applicant": "Demandeur",
+      "assessor": "Agent traitant",
+      "decisionMaker": "Décideur",
+      "programmeManager": "Gestionnaire de programme"
+    },
+    "hint": {
+      "applicant": "An introduit des demandes pour deux organisations. Commencez une demande, introduisez un brouillon ou répondez à une question.",
+      "assessor": "Évaluez une demande introduite ou demandez d'abord les informations manquantes.",
+      "decisionMaker": "Approuvez ou refusez une demande évaluée, avec une motivation.",
+      "programmeManager": "Lancez un appel à projets. Vous pouvez encore le modifier jusqu'à son premier jour."
+    },
+    "actions": {
+      "startAgain": "Recommencer"
+    },
+    "startAgain": {
+      "confirm": {
+        "heading": "Recommencer la démo ?",
+        "message": "Vos modifications dans la démo seront perdues.",
+        "accept": "Recommencer",
+        "reject": "Conserver mes modifications"
+      }
+    },
+    "ariaLabels": {
+      "bar": "Démo"
+    }
+  },
   "problems": {
     "code": {
       "concurrentUpdate": "Quelqu'un d'autre a modifié ceci en même temps. Rechargez la page pour voir la dernière version, puis réessayez.",
