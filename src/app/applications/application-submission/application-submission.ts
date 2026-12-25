@@ -41,7 +41,7 @@ export class ApplicationSubmission {
   // Hints only: the backend checks all of this again when the application is submitted.
   protected readonly obstacleKey = computed(() => {
     if (!this.callOpen()) {
-      return 'applications.submission.callNotOpen';
+      return codeKey('fundingCallClosed');
     }
     if (this.application().documents.length === 0) {
       return codeKey('supportingDocumentRequired');

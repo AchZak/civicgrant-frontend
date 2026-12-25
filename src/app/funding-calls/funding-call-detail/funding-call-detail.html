@@ -44,11 +44,27 @@
     </app-page-header>
     <app-page-body>
       @if (user.isApplicant() && state !== 'OPEN') {
-        <app-notice class="mb-6">{{
-          state === 'BUDGET_USED_UP'
-            ? t('fundingCalls.detail.budgetUsedUp')
-            : t('fundingCalls.detail.notOpen')
-        }}</app-notice>
+        <app-notice class="mb-6">
+          @switch (state) {
+            @case ('UPCOMING') {
+              {{
+                t('fundingCalls.detail.notOpenYet', {
+                  day: (fundingCall.opensAt | brusselsDate: 'date'),
+                })
+              }}
+            }
+            @case ('BUDGET_USED_UP') {
+              {{ t('fundingCalls.detail.budgetUsedUp') }}
+            }
+            @case ('CLOSED') {
+              {{
+                t('fundingCalls.detail.closed', {
+                  day: (fundingCall.closesAt | lastDay | brusselsDate: 'date'),
+                })
+              }}
+            }
+          }
+        </app-notice>
       }
 
       <app-panel flush>

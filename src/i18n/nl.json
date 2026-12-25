@@ -143,8 +143,9 @@
     },
     "detail": {
       "title": "Projectoproep",
-      "notOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
+      "notOpenYet": "Deze projectoproep is nog niet open. U kunt een aanvraag indienen vanaf {{ day }}.",
       "budgetUsedUp": "Het budget van deze projectoproep is uitgeput. De oproep aanvaardt geen aanvragen meer.",
+      "closed": "Deze projectoproep is afgesloten. De uiterste indiendatum was {{ day }}.",
       "publishedLanguages": "Alleen gepubliceerd in het Nederlands en het Frans",
       "nonProfitsOnly": "Alleen organisaties zonder winstoogmerk kunnen een aanvraag indienen: verenigingen en stichtingen. De voorwaarden van deze oproep:",
       "sections": {
@@ -415,7 +416,6 @@
     },
     "submission": {
       "intro": "Na het indienen beoordeelt een dossierbehandelaar de aanvraag en beslist een beslissingsnemer erover. Ontbreekt er iets, dan kan de dossierbehandelaar het u vragen. U volgt de status hier op.",
-      "callNotOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
       "saveFirst": "Sla uw wijzigingen op voor u indient.",
       "actions": {
         "submit": "Aanvraag indienen"

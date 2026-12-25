@@ -143,8 +143,9 @@
     },
     "detail": {
       "title": "Funding call",
-      "notOpen": "This funding call doesn't accept applications right now.",
+      "notOpenYet": "This funding call isn't open yet. You can apply from {{ day }}.",
       "budgetUsedUp": "This funding call's budget is used up, so it no longer accepts applications.",
+      "closed": "This funding call is closed. The application deadline was {{ day }}.",
       "publishedLanguages": "Published in Dutch and French only",
       "nonProfitsOnly": "Only non-profits can apply: associations and foundations. The conditions of this call:",
       "sections": {
@@ -415,7 +416,6 @@
     },
     "submission": {
       "intro": "Once you submit, a case officer assesses the application and a decision-maker decides on it. If something is missing, the case officer can ask you for it. You follow its status here.",
-      "callNotOpen": "This funding call doesn't accept applications right now.",
       "saveFirst": "Save your changes before you submit.",
       "actions": {
         "submit": "Submit the application"
