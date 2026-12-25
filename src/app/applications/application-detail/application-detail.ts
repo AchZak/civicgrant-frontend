@@ -166,8 +166,13 @@ export class ApplicationDetail {
       this.application.value().status === 'SUBMITTED' &&
       this.application.value().informationRequest === undefined,
   );
+  // The form starts from the assessor's amount, so it waits for the assessment.
   protected readonly canDecide = computed(
-    () => this.user.isDecisionMaker() && !this.ownApplication() && this.status() === 'ASSESSED',
+    () =>
+      this.user.isDecisionMaker() &&
+      !this.ownApplication() &&
+      this.status() === 'ASSESSED' &&
+      this.assessment.hasValue(),
   );
 
   protected readonly approved = computed(() => this.status() === 'APPROVED');
