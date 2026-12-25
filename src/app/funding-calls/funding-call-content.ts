@@ -15,7 +15,7 @@ import { brusselsDayIn, brusselsDayOf, endOfBrusselsDay, startOfBrusselsDay } fr
 import {
   CorrectFundingCallRequest,
   FundingCall,
-  OpenFundingCallRequest,
+  LaunchFundingCallRequest,
 } from './funding-calls-api';
 import { lastMomentOf } from './last-day-pipe';
 
@@ -75,9 +75,9 @@ export function fundingCallContentOf(call: FundingCall): FundingCallContentModel
   };
 }
 
-export function openFundingCallRequestOf(
+export function launchFundingCallRequestOf(
   model: FundingCallOpeningModel,
-): OpenFundingCallRequest | undefined {
+): LaunchFundingCallRequest | undefined {
   const content = correctFundingCallRequestOf(model.content);
   return content && { reference: model.reference, ...content };
 }

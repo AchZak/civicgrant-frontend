@@ -8,7 +8,7 @@ export type FundingCallSummary = components['schemas']['FundingCallSummary'];
 export type FundingCallStatus = components['schemas']['FundingCallStatus'];
 export type EligibilityCondition = components['schemas']['EligibilityCondition'];
 export type CorrectFundingCallRequest = components['schemas']['CorrectFundingCallRequest'];
-export type OpenFundingCallRequest = components['schemas']['OpenFundingCallRequest'];
+export type LaunchFundingCallRequest = components['schemas']['LaunchFundingCallRequest'];
 type FundingCallPage = components['schemas']['FundingCallPage'];
 
 export interface FundingCallsQuery {
@@ -44,7 +44,7 @@ export function fundingCallResource(fundingCallId: () => string | undefined) {
 export class FundingCallsApi {
   private readonly http = inject(HttpClient);
 
-  open(request: OpenFundingCallRequest): Promise<FundingCall> {
+  open(request: LaunchFundingCallRequest): Promise<FundingCall> {
     return firstValueFrom(this.http.post<FundingCall>(fundingCallsUrl, request));
   }
 

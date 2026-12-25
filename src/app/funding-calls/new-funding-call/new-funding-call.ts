@@ -19,7 +19,7 @@ import {
   fundingCallFieldOfCode,
   FundingCallOpeningModel,
   fundingCallReferenceSchema,
-  openFundingCallRequestOf,
+  launchFundingCallRequestOf,
 } from '../funding-call-content';
 import { FundingCallForm } from '../funding-call-form/funding-call-form';
 import { FundingCallsApi } from '../funding-calls-api';
@@ -56,7 +56,7 @@ export class NewFundingCall {
     {
       submission: resubmittable({
         action: async (fields) => {
-          const request = openFundingCallRequestOf(fields().value());
+          const request = launchFundingCallRequestOf(fields().value());
           if (!request) {
             return undefined;
           }

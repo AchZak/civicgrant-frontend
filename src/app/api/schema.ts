@@ -20,7 +20,7 @@ export interface paths {
         get: operations["listFundingCalls"];
         put?: never;
         /**
-         * Open a funding call
+         * Launch a funding call
          * @description Role: PROGRAMME_MANAGER. The call starts with nothing committed; applicants can
          *     submit from `opensAt` on, which may already have passed.
          *
@@ -32,7 +32,7 @@ export interface paths {
          *     `capPerApplicationNotPositive`, `capPerApplicationExceedsBudget`;
          *     409 `fundingCallReferenceTaken`.
          */
-        post: operations["openFundingCall"];
+        post: operations["launchFundingCall"];
         delete?: never;
         options?: never;
         head?: never;
@@ -59,7 +59,7 @@ export interface paths {
          * @description Role: PROGRAMME_MANAGER. Everything but the reference can change until
          *     `opensAt`; from then on people apply on these terms.
          *
-         *     Problems: 400 as for opening a funding call, without the reference's;
+         *     Problems: 400 as for launching a funding call, without the reference's;
          *     409 `fundingCallAlreadyOpen`.
          */
         put: operations["correctFundingCall"];
@@ -257,10 +257,11 @@ export interface paths {
          * Attach a PDF document
          * @description Role: APPLICANT, the application's own applicant, to a draft or while an assessor
          *     waits for missing information, even once the call has closed. One PDF file of at
-         *     most 10 MiB per request.
+         *     most 10 MiB per request; at most ten documents with the application, and ten
+         *     more with the reply.
          *
          *     Problems: 400 `documentNotPdf`, `documentEmpty`, `documentTooLarge`,
-         *     `documentNameInvalid`, `fundingCallClosed`,
+         *     `documentNameInvalid`, `tooManyDocuments`, `fundingCallClosed`,
          *     `fundingCallBudgetExhausted`; 403 `notTheApplicant`;
          *     409 `applicationNotDraft`; 413 `urn:problem-type:belgif:payloadTooLarge`
          *     when the request exceeds the upload limit.
@@ -578,11 +579,11 @@ export interface components {
          */
         FundingCallStatus: "UPCOMING" | "OPEN" | "CLOSED";
         /**
-         * @description The funding call to open. Texts are measured after removing leading and
+         * @description The funding call to launch. Texts are measured after removing leading and
          *     trailing spaces. In each language a title holds at most 200 characters, the
          *     purpose 2000 and a condition 500.
          */
-        OpenFundingCallRequest: {
+        LaunchFundingCallRequest: {
             /**
              * @description Unique. Capitals and digits in groups joined by single hyphens, at most
              *     30 characters.
@@ -606,7 +607,7 @@ export interface components {
             totalBudget: components["schemas"]["Amount"];
             maxAmountPerApplication: components["schemas"]["Amount"];
         };
-        /** @description The funding call's new content, with the limits of `OpenFundingCallRequest` */
+        /** @description The funding call's new content, with the limits of `LaunchFundingCallRequest` */
         CorrectFundingCallRequest: {
             title: components["schemas"]["LocalizedText"];
             purpose: components["schemas"]["LocalizedText"];
@@ -1280,7 +1281,7 @@ export interface operations {
             default: components["responses"]["ProblemResponse"];
         };
     };
-    openFundingCall: {
+    launchFundingCall: {
         parameters: {
             query?: never;
             header?: never;
@@ -1289,11 +1290,11 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OpenFundingCallRequest"];
+                "application/json": components["schemas"]["LaunchFundingCallRequest"];
             };
         };
         responses: {
-            /** @description The opened funding call */
+            /** @description The launched funding call */
             201: {
                 headers: {
                     Location: components["headers"]["Location"];
