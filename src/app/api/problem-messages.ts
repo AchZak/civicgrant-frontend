@@ -26,6 +26,7 @@ const translatedCodes: ReadonlySet<string> = new Set([
   'documentTooLarge',
   'documentNameInvalid',
   'tooManyDocuments',
+  'documentAlreadyAttached',
   'enterpriseNumberInvalidFormat',
   'enterpriseNumberInvalidChecksum',
   'organisationNameRequired',

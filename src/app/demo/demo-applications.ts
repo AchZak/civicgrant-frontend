@@ -103,8 +103,11 @@ export class DemoApplications {
 
   attachDocument(id: string, file: File): Application {
     const { application } = this.file(id);
-    refuseIf(documentsOfReply(application).length >= maxNewDocuments, 'tooManyDocuments');
+    const newDocuments = documentsOfReply(application);
+    const newNames = newDocuments.map(({ fileName }) => fileName.toLowerCase());
+    refuseIf(newDocuments.length >= maxNewDocuments, 'tooManyDocuments');
     refuseIf(file.size === 0, 'documentEmpty');
+    refuseIf(newNames.includes(file.name.toLowerCase()), 'documentAlreadyAttached');
     const document = {
       id: crypto.randomUUID(),
       fileName: file.name,
