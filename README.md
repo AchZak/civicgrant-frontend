@@ -5,6 +5,8 @@
 
 The Angular app of CivicGrant, a grant application portal for a (fictional) Belgian public administration. Non-profits apply to a funding call, a civil servant assesses each application, and a separate decision maker approves or rejects it with a written motivation. The domain, the rules and the decisions behind them are described in the [backend's README](https://github.com/AchZak/civicgrant-backend).
 
+**[Try the demo](https://brave-flower-0010efc0f.6.azurestaticapps.net)**, no account needed. It's the same app on made-up data, and it runs in your browser only.
+
 The app is in Dutch, French and English, and it's a thin presentation layer: the backend enforces every business rule and access rule, and the app shows what the API answers.
 
 ## Screens
@@ -34,13 +36,13 @@ Everyone who may see an application also sees its history, including the e-mails
 
 ## The demo version
 
-`npm run start:demo` runs the whole app without a backend and without an account. It needs nothing but Node: skip `public/config.json`, and PrimeNG shows a banner about its missing licence key.
-
-A bar at the top switches between the four roles, so one person can submit an application, assess it, approve it and read the decision. The data is the backend's demo data. Changes stay in the browser tab until it closes or until "Start again".
+[The demo](https://brave-flower-0010efc0f.6.azurestaticapps.net) is the whole app without a backend and without an account. A bar at the top switches between the four roles, so one person can submit an application, assess it, approve it and read the decision. The data is the backend's demo data. Changes stay in the browser tab until it closes or until "Start again".
 
 It's the same app: only the entry point differs ([main.demo.ts](src/main.demo.ts)). A stand-in for Angular's HTTP backend ([demo-backend.ts](src/app/demo/demo-backend.ts)) answers the calls the API would get, typed by the same contract, so a new contract that changes an answer breaks the demo's build instead of the demo. It knows the refusals a visitor can run into, not every rule: those live in the backend. None of it is in the normal build, and the demo contains no sign-in.
 
-The demo isn't online yet, but its hosting is ready: a Static Web App of its own, defined in the backend repository's `infra/demo.bicep`, and [deploy-demo.yaml](.github/workflows/deploy-demo.yaml), which is started by hand and takes the build CI kept.
+It runs on a Static Web App of its own, defined in the backend repository's `infra/demo.bicep`. [deploy-demo.yaml](.github/workflows/deploy-demo.yaml) puts the build CI kept online. I start it by hand, so the demo can be behind `develop`.
+
+On your own machine, `npm run start:demo` needs nothing but Node. Skip `public/config.json`: PrimeNG then shows a banner about its missing licence key.
 
 ## Where to look first
 
