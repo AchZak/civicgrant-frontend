@@ -258,13 +258,15 @@ export interface paths {
          * @description Role: APPLICANT, the application's own applicant, to a draft or while an assessor
          *     waits for missing information, even once the call has closed. One PDF file of at
          *     most 10 MiB per request; at most ten documents with the application, and ten
-         *     more with the reply.
+         *     more with the reply. Each has a file name of its own, whatever its capitals; a
+         *     document added with the reply may have the name of one already submitted.
          *
          *     Problems: 400 `documentNotPdf`, `documentEmpty`, `documentTooLarge`,
          *     `documentNameInvalid`, `tooManyDocuments`, `fundingCallClosed`,
          *     `fundingCallBudgetExhausted`; 403 `notTheApplicant`;
-         *     409 `applicationNotDraft`; 413 `urn:problem-type:belgif:payloadTooLarge`
-         *     when the request exceeds the upload limit.
+         *     409 `applicationNotDraft`, `documentAlreadyAttached`;
+         *     413 `urn:problem-type:belgif:payloadTooLarge` when the request exceeds the
+         *     upload limit.
          */
         post: operations["attachDocument"];
         delete?: never;
