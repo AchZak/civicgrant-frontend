@@ -219,7 +219,7 @@
       "legalForm": "Rechtsvorm"
     },
     "hints": {
-      "enterpriseNumber": "Zoals in de Kruispuntbank van Ondernemingen, bijvoorbeeld 0123.456.749."
+      "enterpriseNumber": "Bijvoorbeeld 0123.456.749, zoals in de Kruispuntbank van Ondernemingen."
     },
     "validation": {
       "enterpriseNumberRequired": "Vul het ondernemingsnummer in.",
@@ -530,7 +530,7 @@
       "programmeManager": "Programmabeheerder"
     },
     "hint": {
-      "applicant": "Lotte dient aanvragen in voor twee organisaties. Start een aanvraag, dien een concept in of beantwoord een vraag.",
+      "applicant": "Mila dient aanvragen in voor twee organisaties. Start een aanvraag, dien een concept in of beantwoord een vraag.",
       "assessor": "Beoordeel een ingediende aanvraag of vraag eerst ontbrekende informatie.",
       "decisionMaker": "Keur een beoordeelde aanvraag goed of wijs ze af, met een motivering.",
       "programmeManager": "Lanceer een projectoproep. Tot de eerste dag kunt u de oproep nog wijzigen."
@@ -578,7 +578,7 @@
       "documentNameInvalid": "De bestandsnaam is niet geldig. Geef het bestand een andere naam en probeer het opnieuw.",
       "tooManyDocuments": "U kunt hoogstens 10 documenten toevoegen. Verwijder er een als u een ander document wilt toevoegen.",
       "documentAlreadyAttached": "Er is al een bijlage met deze naam. Verwijder die eerst, of geef het bestand een andere naam.",
-      "enterpriseNumberInvalidFormat": "Een ondernemingsnummer heeft 10 cijfers, zoals 0123.456.749.",
+      "enterpriseNumberInvalidFormat": "Een ondernemingsnummer, zoals 0123.456.749, heeft 10 cijfers.",
       "enterpriseNumberInvalidChecksum": "Dit ondernemingsnummer is niet geldig. Controleer het op tikfouten.",
       "organisationNameRequired": "Vul de naam van de organisatie in.",
       "organisationNameTooLong": "De naam van de organisatie mag hoogstens 200 tekens lang zijn.",

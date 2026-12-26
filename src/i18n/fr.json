@@ -219,7 +219,7 @@
       "legalForm": "Forme juridique"
     },
     "hints": {
-      "enterpriseNumber": "Tel qu'inscrit à la Banque-Carrefour des Entreprises, par exemple 0123.456.749."
+      "enterpriseNumber": "Par exemple 0123.456.749, tel qu'inscrit à la Banque-Carrefour des Entreprises."
     },
     "validation": {
       "enterpriseNumberRequired": "Indiquez le numéro d'entreprise.",
@@ -530,7 +530,7 @@
       "programmeManager": "Gestionnaire de programme"
     },
     "hint": {
-      "applicant": "Lotte introduit des demandes pour deux organisations. Commencez une demande, introduisez un brouillon ou répondez à une question.",
+      "applicant": "Mila introduit des demandes pour deux organisations. Commencez une demande, introduisez un brouillon ou répondez à une question.",
       "assessor": "Évaluez une demande introduite ou demandez d'abord les informations manquantes.",
       "decisionMaker": "Approuvez ou refusez une demande évaluée, avec une motivation.",
       "programmeManager": "Lancez un appel à projets. Vous pouvez encore le modifier jusqu'à son premier jour."
@@ -578,7 +578,7 @@
       "documentNameInvalid": "Le nom du fichier n'est pas valide. Renommez le fichier et réessayez.",
       "tooManyDocuments": "Vous pouvez joindre au maximum 10 documents. Supprimez-en un si vous voulez en joindre un autre.",
       "documentAlreadyAttached": "Une annexe porte déjà ce nom. Supprimez-la d'abord, ou renommez le fichier.",
-      "enterpriseNumberInvalidFormat": "Un numéro d'entreprise compte 10 chiffres, par exemple 0123.456.749.",
+      "enterpriseNumberInvalidFormat": "Un numéro d'entreprise, par exemple 0123.456.749, compte 10 chiffres.",
       "enterpriseNumberInvalidChecksum": "Ce numéro d'entreprise n'est pas valide. Vérifiez qu'il ne contient pas de faute de frappe.",
       "organisationNameRequired": "Indiquez le nom de l'organisation.",
       "organisationNameTooLong": "Le nom de l'organisation peut compter au maximum 200 caractères.",

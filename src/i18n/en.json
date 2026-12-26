@@ -219,7 +219,7 @@
       "legalForm": "Legal form"
     },
     "hints": {
-      "enterpriseNumber": "As in the Crossroads Bank for Enterprises, for example 0123.456.749."
+      "enterpriseNumber": "For example 0123.456.749, as in the Crossroads Bank for Enterprises."
     },
     "validation": {
       "enterpriseNumberRequired": "Enter the enterprise number.",
@@ -530,7 +530,7 @@
       "programmeManager": "Programme manager"
     },
     "hint": {
-      "applicant": "Lotte applies for two organisations. Start an application, submit a draft or answer a question.",
+      "applicant": "Mila applies for two organisations. Start an application, submit a draft or answer a question.",
       "assessor": "Assess a submitted application, or ask for missing information first.",
       "decisionMaker": "Approve or reject an assessed application, with the reasons for the decision.",
       "programmeManager": "Launch a funding call. You can still edit it until its first day."
@@ -578,7 +578,7 @@
       "documentNameInvalid": "The file name isn't valid. Rename the file and try again.",
       "tooManyDocuments": "You can attach at most 10 documents. Remove one if you want to attach another.",
       "documentAlreadyAttached": "A document with this name is already attached. Remove it first, or rename the file.",
-      "enterpriseNumberInvalidFormat": "An enterprise number has 10 digits, such as 0123.456.749.",
+      "enterpriseNumberInvalidFormat": "An enterprise number, such as 0123.456.749, has 10 digits.",
       "enterpriseNumberInvalidChecksum": "This enterprise number isn't valid. Check it for typing errors.",
       "organisationNameRequired": "Enter the organisation's name.",
       "organisationNameTooLong": "The organisation's name can be at most 200 characters long.",

@@ -7,7 +7,7 @@ export interface DemoPerson {
 }
 
 export const demoPeople: readonly DemoPerson[] = [
-  { role: 'APPLICANT', name: 'Lotte Peeters' },
+  { role: 'APPLICANT', name: 'Mila Peeters' },
   { role: 'ASSESSOR', name: 'Luca Moretti' },
   { role: 'DECISION_MAKER', name: 'Sofie Lambert' },
   { role: 'PROGRAMME_MANAGER', name: 'Thomas Claes' },
