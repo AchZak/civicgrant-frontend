@@ -1,40 +1,44 @@
 <ng-container *transloco="let t">
-  @if (calls.error(); as error) {
-    <app-load-error [error]="error" />
+  @if (calls.error()) {
+    <app-load-error [resource]="calls" />
   } @else if (calls.hasValue()) {
-    @let items = calls.value().items;
-    @if (items.length === 0) {
-      <p-card>{{ t(emptyKey()) }}</p-card>
+    @if (cards().length === 0) {
+      <app-panel>
+        <app-empty-state [message]="t('fundingCalls.list.empty.open')" />
+      </app-panel>
     } @else {
       <ul class="grid gap-6 lg:grid-cols-2">
-        @for (call of items; track call.id) {
-          <li>
-            <p-card class="block h-full">
-              <h3 class="text-lg font-semibold">
-                <a
-                  [routerLink]="call.id"
-                  [attr.lang]="localizedTextLang()"
-                  class="text-primary hover:underline"
-                  >{{ call.title | localized }}</a
-                >
-              </h3>
+        @for (call of cards(); track call.id) {
+          <!-- The link's after element covers the card, so the whole card opens the call. -->
+          <li
+            class="relative rounded-lg border border-surface bg-surface-0 p-5 shadow-xs transition-shadow hover:border-primary-300 hover:shadow-md sm:p-6"
+          >
+            <div class="flex min-h-7 flex-wrap items-center justify-between gap-x-4 gap-y-1">
               <p class="text-sm text-muted-color">{{ call.reference }}</p>
-              <dl class="my-6 grid grid-cols-2 gap-x-6 gap-y-4">
-                @if (upcoming()) {
-                  <div app-detail [label]="t('fundingCalls.fields.opensAt')">
-                    {{ call.opensAt | brusselsDate: 'date' }}
-                  </div>
-                } @else {
-                  <div app-detail [label]="t('fundingCalls.fields.lastDay')">
-                    {{ call.closesAt | lastDay | brusselsDate: 'date' }}
-                  </div>
-                }
-                <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
-                  {{ call.maxAmountPerApplication | money }}
-                </div>
-              </dl>
-              <app-funding-call-budget [call]="call" />
-            </p-card>
+              @if (stateOf(call) === 'BUDGET_USED_UP') {
+                <app-funding-call-status-tag state="BUDGET_USED_UP" />
+              } @else {
+                <app-funding-call-time-left [call]="call" />
+              }
+            </div>
+            <h3 class="mt-1 text-lg font-semibold">
+              <a
+                [routerLink]="call.id"
+                [attr.lang]="localizedTextLang()"
+                class="text-primary after:absolute after:inset-0 hover:underline"
+                >{{ call.title | localized }}</a
+              >
+            </h3>
+            <dl class="my-6 grid grid-cols-2 gap-x-6 gap-y-4">
+              <div app-detail [label]="t('fundingCalls.fields.lastDay')">
+                {{ call.closesAt | lastDay | brusselsDate: 'date' }}
+              </div>
+              <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
+                {{ call.maxAmountPerApplication | money }}
+              </div>
+            </dl>
+            <p class="text-sm text-muted-color">{{ t('fundingCalls.fields.committedBudget') }}</p>
+            <app-funding-call-budget class="mt-0.5 block" [call]="call" />
           </li>
         }
       </ul>

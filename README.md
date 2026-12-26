@@ -5,87 +5,99 @@
 
 The Angular app of CivicGrant, a grant application portal for a (fictional) Belgian public administration. Non-profits apply to a funding call, a civil servant assesses each application, and a separate decision maker approves or rejects it with a written motivation. The domain, the rules and the decisions behind them are described in the [backend's README](https://github.com/AchZak/civicgrant-backend).
 
+**[Try the demo](https://brave-flower-0010efc0f.6.azurestaticapps.net)**, no account needed. It's the same app on made-up data, and it runs in your browser only.
+
 The app is in Dutch, French and English, and it's a thin presentation layer: the backend enforces every business rule and access rule, and the app shows what the API answers.
 
 ## Screens
 
-One application from start to finish, in English: the applicant submits it, an assessor assesses it, a decision maker approves it, and the applicant reads the decision. The history on the right picks up each step, including the two e-mails the backend sends. The captions at the bottom were added for the recording and aren't part of the app.
+One application from start to finish, in English. An applicant reads a funding call and submits an application, an assessor asks for a missing document and assesses the application once it's there, and a decision maker approves it. The captions at the bottom were added for the recording and aren't part of the app.
 
-![A walkthrough in English: an applicant submits a draft, an assessor records an assessment, a decision maker approves it, and the applicant sees the decision and a history ending with the decision e-mail](docs/walkthrough.gif)
+![A walkthrough in English: an applicant looks at the open funding calls, reads one and submits a draft, an assessor asks a question with a date to answer by, the applicant answers it and attaches a PDF, the assessor checks the call's conditions and records an assessment, a decision maker approves it, and the applicant sees a history of nine steps ending with the decision e-mail](docs/walkthrough.gif)
 
-A programme manager's funding calls, in Dutch, open, not open yet and closed, each with a meter of how much of its budget has already been granted:
+|                                                                   A funding call, as an applicant sees it (Dutch)                                                                    |                                                                                                 All submitted applications, for staff (Dutch)                                                                                                 |
+| :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+|         ![An open funding call with its dates, its maximum amount, its purpose, who can apply, how to apply and a budget meter, in Dutch](docs/screenshots/funding-call.png)         | ![Ten applications with their organisation, amount and date, each status in its own colour: submitted, information requested with the last day to answer, assessed, rejected and approved, in Dutch](docs/screenshots/staff-applications.png) |
+|                                                                    **A decision maker about to approve (French)**                                                                    |                                                                                      **A new funding call, its reference refused by the API (English)**                                                                                       |
+|     ![The decision form with an approval, the granted amount above what's left in the call's budget, and the reasons for the decision, in French](docs/screenshots/decision.png)     |               ![The form to launch a funding call with its texts in Dutch and French side by side, and an error under the reference saying another call already has it, in English](docs/screenshots/launch-a-funding-call.png)               |
+|                                                               **Every funding call, for a programme manager (Dutch)**                                                                |                                                                                    **An applicant's list and an approved application, on a phone (Dutch)**                                                                                    |
+| ![Five funding calls in a table, each with its status, its deadline, its maximum per application and a meter of what has been granted, in Dutch](docs/screenshots/funding-calls.png) |                     ![Two phone screens: a list with a draft and an approved application, and that approved application with its four stages and its amounts, in Dutch](docs/screenshots/application-approved-phone.png)                      |
 
-![The funding calls as cards in three sections, each with its deadline, its maximum per application and a budget meter, in Dutch](docs/screenshots/funding-calls.png)
+The pictures come from the app running against a mocked API, filled with the backend's demo data.
 
-The applications to one funding call as an assessor sees them, in Dutch:
+## What each role does
 
-![The applications list filtered on one funding call, with submitted, assessed, approved and rejected applications, in Dutch](docs/screenshots/staff-applications.png)
+- **Applicant:** picks an open funding call, looks up or registers the organisation, saves a draft, attaches PDFs and submits. Afterwards they follow the application, answer a question if there is one, and read the decision with its reasons. After a rejection they also read how to appeal, because Belgian law requires a decision to say so.
+- **Assessor:** starts on the applications that have waited longest. Says for each of the call's conditions whether it's met, and recommends an outcome. If something is missing, they can ask the applicant one question first, with a last day to answer.
+- **Decision maker:** starts on the assessed applications and approves or rejects them, with a written motivation. A decision is final, so it's confirmed first, and the API refuses one from whoever assessed the application.
+- **Programme manager:** launches funding calls in Dutch and French, and can correct one until its first day.
 
-A decision maker about to approve a French application, under the assessor's assessment, with the application's history next to it:
+Everyone who may see an application also sees its history, including the e-mails the backend sent. It shows steps and times only: an applicant learns that their application was assessed, never what the assessor recommended.
 
-![A French application with its assessment, the decision form filled in with the proposed amount and a motivation, and its history up to the assessment](docs/screenshots/decision.png)
+## The demo version
 
-An approved application on an applicant's phone, in Dutch: the status first, and further down the history from creation to the e-mail about the decision:
+[The demo](https://brave-flower-0010efc0f.6.azurestaticapps.net) is the whole app without a backend and without an account. A bar at the top switches between the four roles, so one person can submit an application, assess it, approve it and read the decision. The data is the backend's demo data. Changes stay in the browser tab until it closes or until "Start again".
 
-<img src="docs/screenshots/application-approved-phone.png" width="600" alt="Two phone screens in Dutch: the top of an approved application with its status, and its history of six steps ending with the decision e-mail">
+It's the same app: only the entry point differs ([main.demo.ts](src/main.demo.ts)). A stand-in for Angular's HTTP backend ([demo-backend.ts](src/app/demo/demo-backend.ts)) answers the calls the API would get, typed by the same contract, so a new contract that changes an answer breaks the demo's build instead of the demo. It knows the refusals a visitor can run into, not every rule: those live in the backend. None of it is in the normal build, and the demo contains no sign-in.
 
-A programme manager launching a funding call, in English, with the backend's refusal of a reference that's already taken shown on the field it belongs to:
+It runs on a Static Web App of its own, defined in the backend repository's `infra/demo.bicep`. [deploy-demo.yaml](.github/workflows/deploy-demo.yaml) puts the build CI kept online. I start it by hand, so the demo can be behind `develop`.
 
-![The form to launch a funding call, filled in, with an error under the reference saying another call already has it, in English](docs/screenshots/launch-a-funding-call.png)
+On your own machine, `npm run start:demo` needs nothing but Node. Skip `public/config.json`: PrimeNG then shows a banner about its missing licence key.
 
-The screenshots and the walkthrough come from the app running against a mocked API, the same way the journeys run.
+## Where to look first
 
-## Status
-
-- [x] Scaffold: the shell, PrimeNG and Tailwind, types generated from the API contract, CI
-- [x] Three languages, switched at runtime
-- [x] Sign-in with Microsoft Entra ID
-- [x] Navigation and start page per role
-- [x] Applicant flow: funding calls, organisations, drafts, documents and submission
-- [x] Assessment and decision
-- [x] Opening a funding call
-- [x] Deployment to Azure Static Web Apps: test, and production after an approval
+- [server-errors.ts](src/app/shared/server-errors.ts) and [problem.ts](src/app/api/problem.ts): how an error from the API becomes a translated message on the right field.
+- [application-detail.ts](src/app/applications/application-detail/application-detail.ts): a page built from resources, with a draft that recovers from a change someone else made.
+- [decision-form.ts](src/app/applications/decision-form/decision-form.ts) and [decision.ts](src/app/applications/decision.ts): a form whose rules depend on the chosen outcome.
+- [brussels-day.ts](src/app/funding-calls/brussels-day.ts): a day picked in the browser turned into midnight in Brussels, summer time included.
+- [start-session.ts](src/app/auth/start-session.ts): the sign-in with Entra ID, before Angular starts.
+- [assessment-and-decision.spec.ts](e2e/assessment-and-decision.spec.ts): a journey through the two staff roles, tested the way a user sees it.
+- [ci.yaml](.github/workflows/ci.yaml) and [release.yaml](.github/workflows/release.yaml): the checks, a deployment that stores no credential, and a release that promotes what test already ran.
 
 ## How it's built
 
-Angular 22 with standalone components, signals and no zone.js. PrimeNG provides every widget and the look, through one theme preset; Tailwind is only used for layout.
+Angular 22 with standalone components, signals and no zone.js. PrimeNG provides the widgets, Tailwind the layout, and both take their colours from one theme preset.
 
-The API contract in the backend repository is the single source of truth. `npm run api:types` generates the TypeScript types from a tagged version of it, read from GitHub, so the app never declares an API shape by hand and always says which contract it was built against. The generated file is committed, CI fails when it doesn't match that tag, and Renovate opens a pull request when the backend tags a new contract. `npm run api:types:local` reads the backend checked out next to this repository instead, for a change that touches both. Pages read through `httpResource`, and each feature has one file that knows its URLs. Writes go through a small service per feature and return promises, so components never subscribe to anything.
+### The contract comes first
 
-The API answers with codes, never with text. Statuses, legal forms, rejection grounds and problem types are translated in the app, one list per kind, and an unknown code falls back to a generic message, so a new code in the backend never breaks a page. When the backend refuses a form, the problem's input issues and field-specific codes appear next to the field concerned, and everything else above the form. A change made by someone else at the same time gives a 409, and the page offers to reload.
+The OpenAPI contract in the backend repository is the single source of truth. `npm run api:types` generates the TypeScript types from a tagged version of it, so the app never declares an API shape by hand and always says which contract it was built against. CI fails when the generated file doesn't match that tag, and Renovate opens a pull request when the backend tags a new contract.
 
-Forms use Angular's Signal Forms with PrimeNG's inputs. The only rules checked in the browser are the ones the contract states (required fields, maximum lengths, the funding call's maximum amount, an amount only when approving), so the user sees them early; the backend still decides.
+Pages read through `httpResource`. Writes go through one small service per feature and return promises, so components never subscribe to anything.
 
-Staff work from the same application page as applicants. An assessor gets the assessment form while an application is submitted, and a decision maker the decision form once it's assessed, with the assessor's proposed amount filled in and a confirmation first, since a decision is final. The page can't know who assessed an application, so a decision maker who did sees the form and the backend's refusal above it. Staff can filter the list by status and by funding call, open or closed, and the filters stay in the address bar. A funding call's page links staff to its applications. Everyone who may see an application also sees its history: created, submitted, assessed, approved or rejected, and the e-mails to the applicant, from the backend's audit trail and the messages it handed to the e-mail queue. It shows steps and times only, so an applicant learns that their application was assessed but never what the assessor recommended.
+### The backend decides
 
-A programme manager opens funding calls: a reference, a title in Dutch and French, the first and last day for applications, the budget and the maximum per application. The API wants moments in UTC, so the app turns the chosen days into midnight in Brussels, at the start of the first day and at the end of the last, whatever time zone the browser is in. Summer time makes that easy to get wrong, so it has a unit test of its own. Programme managers and staff see every call on one page, open, opening later and closed, each status asked from the API on its own; applicants only see the calls they can apply to. A programme manager sees each call as a card with a meter of what's already been granted from its budget. The amounts come from the API as they are, so the browser never subtracts money.
+The browser only checks what the contract states: required fields, maximum lengths, a call's maximum amount. A new call's dates are the one place where the form is stricter than the API: it can't start in the past, and its deadline comes after its first day. Everything else is the backend's answer, shown where it belongs:
 
-The texts come from Transloco, in one JSON file per language with English as the reference. The switch in the header changes the language without a reload and remembers it; a first visit gets the browser's language if it's one of the three, else Dutch. Templates and code only hold keys, grouped by feature and then by screen, so the same field label is one key wherever it shows up. Each file is imported rather than fetched, so the build gives it a hashed name and a browser never keeps an old version after a deploy. Money, dates and PrimeNG's own texts follow the language too. A funding call's title only exists in Dutch and French, so the English pages show the Dutch one, marked as Dutch for screen readers.
+- The API answers with codes, never with text. The app translates them, and an unknown code gets a generic message, so a new one in the backend never breaks a page.
+- When a form is refused, each error appears next to its field and the first one gets the focus. The rest goes above the form.
+- When someone else changed the same application, the API answers 409 and the page offers to reload.
+- Amounts are shown as they come from the API. The browser never calculates with money.
 
-Nothing in the build fails on a missing translation, so two checks stand in: a unit test that the three files have the same keys, and the journeys fail when a screen they visit asks for a key that doesn't exist.
+### Lists
 
-Sign-in uses Microsoft Entra ID with MSAL, before Angular starts: the app either runs with a signed-in user or redirects to sign in. An interceptor adds the access token to API calls only. The user's roles come from the API's `/me`, read once at startup: each role gets its own start page and navigation, and a page outside the user's roles says so. That's a courtesy, not security: the API checks the role on every call.
+The API filters, sorts and sends one page at a time. The filters and the page are in the URL, so a reload, a shared link and the back button keep them. While the next page loads, the rows on screen stay.
 
-One build runs in every environment. The values that differ, the Entra registration, the API's address and PrimeNG's licence key, come from `/config.json`, which the app loads before it starts and the deployment writes.
+### Languages
 
-The app is hosted on Azure Static Web Apps, on the free plan, with one site for test and one for production. A push to `develop` deploys the build that passed the checks to the test site: the workflow writes `config.json` from the environment's GitHub variables, signs in to Azure with GitHub's OIDC token and reads the site's deployment token while it runs, so no credential is stored anywhere. Merging `develop` into `main` releases to production, after a manual approval on the GitHub environment. The release isn't a new build: it takes the files that passed the checks and ran on test, kept for 90 days, and refuses a commit that test never ran. Only `config.json` and the API's address in the security policy differ. Both sites, and the identities allowed to deploy to them and nothing else, are defined in the backend repository's Bicep. Static Web Apps aren't offered in Belgium or France Central, and West Europe refused the subscription, so the sites' metadata lives in East US 2; the files are served from Microsoft's edge, and the API and every piece of data stay in France Central. Each environment's API is on its own host and accepts its site's origin through CORS.
+The app switches between Dutch, French and English without a reload. The texts are in one JSON file per language, with English as the reference, and money and dates follow the language too. A funding call only exists in Dutch and French, so the English pages show its Dutch text and mark it as Dutch for screen readers.
 
-The site sends a Content Security Policy: scripts only come from the site itself, and the page may only talk to the site, Microsoft's sign-in and the API, whose address the deployment writes into the policy. Styles may be inline, because PrimeNG writes its theme into the page at runtime and a static host can't give each response its own nonce. The build doesn't inline critical CSS, which would otherwise add an inline script to `index.html`.
+### Sign-in and roles
+
+MSAL signs the user in with Microsoft Entra ID before Angular starts. The roles come from the API's `/me`, and each role gets its own start page and navigation. That's a courtesy, not security: the API checks the role on every call.
+
+### Hosting and releases
+
+One build runs in every environment. What differs (the Entra registration, the API's address and PrimeNG's licence key) comes from `/config.json`, which the deployment writes.
+
+A push to `develop` deploys the build that passed the checks to a test site on Azure Static Web Apps. GitHub signs in to Azure with OIDC, so no credential is stored for it. Merging `develop` into `main` releases to production after a manual approval. That isn't a new build: it takes the files that ran on test, and refuses a commit test never ran. The sites and the identities that deploy to them are defined in the backend repository's Bicep.
+
+The site sends a Content Security Policy: scripts only come from the site itself, and the page only talks to the site, Microsoft's sign-in and the API. Styles may be inline, because PrimeNG writes its theme into the page and a static host can't give each response its own nonce.
+
+Static Web Apps aren't offered in Belgium or France Central, and West Europe refused the subscription. So the sites' metadata lives in East US 2, while the API and all data stay in France Central.
 
 ### Tests
 
-The backend tests every business rule and access rule, so the frontend keeps its tests few. Unit tests cover what the compiler can't check: reading an error from the API, parsing enterprise numbers, turning a chosen day into Brussels time, and keeping the translation files in line. Playwright covers the journeys a user takes, in Dutch, with the API mocked and a fake signed-in user swapped in by a build configuration, so the production code has no test switch.
-
-### Where to look first
-
-- [problem.ts](src/app/api/problem.ts) and [server-errors.ts](src/app/shared/server-errors.ts): how an error from the API becomes a translated message on the right field.
-- [application-detail.ts](src/app/applications/application-detail/application-detail.ts): a page built from resources, with a draft form that reloads after a save and recovers from a concurrent change.
-- [start-session.ts](src/app/auth/start-session.ts) and [start-session.e2e.ts](src/app/auth/start-session.e2e.ts): the sign-in, and the fake user the journeys run with.
-- [error-handling.spec.ts](e2e/error-handling.spec.ts): a refused form and a concurrent change, tested the way a user sees them.
-- [decision.ts](src/app/applications/decision.ts) and [application-decision.ts](src/app/applications/application-decision/application-decision.ts): a form whose rules depend on the chosen outcome, and a final step confirmed before it's sent.
-- [brussels-day.ts](src/app/funding-calls/brussels-day.ts): a day picked in the browser turned into midnight in Brussels, summer time included.
-- [ci.yaml](.github/workflows/ci.yaml) and [release.yaml](.github/workflows/release.yaml): the checks, a deployment that stores no credential, and a release that promotes the build test ran instead of building again.
-- [current-language.ts](src/app/language/current-language.ts) and [en.json](src/i18n/en.json): how the language switches at runtime, and how the texts are organised.
+The backend tests every business rule and access rule, so the frontend keeps its tests few. Unit tests cover what the compiler can't check: reading an error from the API, enterprise numbers, days in Brussels time, and the three translation files having the same keys. Playwright covers the journeys a user takes, in Dutch, with the API mocked. A build configuration swaps in a fake signed-in user, so the production code has no test switch.
 
 ## Running it locally
 
@@ -108,5 +120,11 @@ The app runs on http://localhost:4200.
 | Unit tests                                   | `npm test`                |
 | Playwright journeys                          | `npm run e2e`             |
 | Build                                        | `npm run build`           |
+| Run the demo version                         | `npm run start:demo`      |
+| Build the demo version                       | `npm run build:demo`      |
 | Regenerate the API types from the pinned tag | `npm run api:types`       |
 | Regenerate them from the backend next door   | `npm run api:types:local` |
+
+## Licence
+
+[MIT](LICENSE). PrimeNG keeps its own licence: you need a key of your own to run the app without its banner. The Community licence is free for individuals.

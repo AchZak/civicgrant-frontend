@@ -1,24 +1,27 @@
 import { Component, inject, signal } from '@angular/core';
-import { form, FormField, FormRoot } from '@angular/forms/signals';
+import { apply, form, FormField, FormRoot } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { Megaphone } from '@primeicons/angular/megaphone';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
-import { Card } from 'primeng/card';
-import { DatePicker } from 'primeng/datepicker';
-import { InputNumber } from 'primeng/inputnumber';
 import { InputText } from 'primeng/inputtext';
-import { CurrentLanguage } from '../../language/current-language';
+import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
+import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
-import { serverErrors } from '../../shared/server-errors';
+import { resubmittable, serverErrors } from '../../shared/server-errors';
+import { warnIfUnsaved } from '../../shared/unsaved-changes';
 import {
-  emptyFundingCallOpening,
-  fundingCallOpeningFieldOfCode,
-  fundingCallOpeningFields,
-  fundingCallOpeningSchema,
-  openFundingCallRequestOf,
-} from '../funding-call-opening';
+  emptyFundingCallContent,
+  fundingCallContentFields,
+  fundingCallContentSchema,
+  fundingCallFieldOfCode,
+  FundingCallOpeningModel,
+  fundingCallReferenceSchema,
+  launchFundingCallRequestOf,
+} from '../funding-call-content';
+import { FundingCallForm } from '../funding-call-form/funding-call-form';
 import { FundingCallsApi } from '../funding-calls-api';
 
 @Component({
@@ -26,15 +29,16 @@ import { FundingCallsApi } from '../funding-calls-api';
     FormField,
     FormRoot,
     TranslocoDirective,
+    Megaphone,
     ButtonDirective,
     ButtonLabel,
-    Card,
-    DatePicker,
-    InputNumber,
     InputText,
+    BusyIcon,
     FormErrors,
     FormRow,
+    PageBody,
     PageHeader,
+    FundingCallForm,
   ],
   selector: 'app-new-funding-call',
   templateUrl: './new-funding-call.html',
@@ -43,15 +47,16 @@ export class NewFundingCall {
   private readonly api = inject(FundingCallsApi);
   private readonly router = inject(Router);
 
-  protected readonly locale = inject(CurrentLanguage).locale;
-
   protected readonly openingForm = form(
-    signal(emptyFundingCallOpening()),
-    fundingCallOpeningSchema,
+    signal<FundingCallOpeningModel>({ reference: '', content: emptyFundingCallContent() }),
+    (path) => {
+      apply(path.reference, fundingCallReferenceSchema);
+      apply(path.content, fundingCallContentSchema);
+    },
     {
-      submission: {
+      submission: resubmittable({
         action: async (fields) => {
-          const request = openFundingCallRequestOf(fields().value());
+          const request = launchFundingCallRequestOf(fields().value());
           if (!request) {
             return undefined;
           }
@@ -62,12 +67,16 @@ export class NewFundingCall {
           } catch (error) {
             return serverErrors(
               error,
-              fundingCallOpeningFields(fields),
-              fundingCallOpeningFieldOfCode,
+              { reference: fields.reference, ...fundingCallContentFields(fields.content) },
+              fundingCallFieldOfCode,
             );
           }
         },
-      },
+      }),
     },
   );
+
+  constructor() {
+    warnIfUnsaved(this.openingForm);
+  }
 }

@@ -12,25 +12,27 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * List the funding calls in one status
-         * @description Roles: any. The calls in the given status at the moment of the request, the
-         *     open calls when `status` is left out. Open calls come closing soonest first,
-         *     upcoming calls opening soonest first, closed calls most recently closed first.
+         * List the funding calls
+         * @description Roles: any. Every call, or only those in the given statuses at the moment of the
+         *     request. Open calls come first, closing soonest first, then upcoming calls,
+         *     opening soonest first, then closed calls, most recently closed first.
          */
         get: operations["listFundingCalls"];
         put?: never;
         /**
-         * Open a funding call
+         * Launch a funding call
          * @description Role: PROGRAMME_MANAGER. The call starts with nothing committed; applicants can
          *     submit from `opensAt` on, which may already have passed.
          *
          *     Problems: 400 `fundingCallReferenceInvalid`, `translationMissing`,
-         *     `fundingCallTitleTooLong`, `submissionPeriodClosesBeforeOpening`,
+         *     `fundingCallTitleTooLong`, `fundingCallPurposeTooLong`,
+         *     `eligibilityConditionRequired`, `tooManyEligibilityConditions`,
+         *     `eligibilityConditionTooLong`, `submissionPeriodClosesBeforeOpening`,
          *     `fundingCallAlreadyClosed`, `totalBudgetNotPositive`,
          *     `capPerApplicationNotPositive`, `capPerApplicationExceedsBudget`;
          *     409 `fundingCallReferenceTaken`.
          */
-        post: operations["openFundingCall"];
+        post: operations["launchFundingCall"];
         delete?: never;
         options?: never;
         head?: never;
@@ -52,7 +54,15 @@ export interface paths {
          * @description Roles: any.
          */
         get: operations["getFundingCall"];
-        put?: never;
+        /**
+         * Correct a funding call that hasn't opened yet
+         * @description Role: PROGRAMME_MANAGER. Everything but the reference can change until
+         *     `opensAt`; from then on people apply on these terms.
+         *
+         *     Problems: 400 as for launching a funding call, without the reference's;
+         *     409 `fundingCallAlreadyOpen`.
+         */
+        put: operations["correctFundingCall"];
         post?: never;
         delete?: never;
         options?: never;
@@ -126,7 +136,7 @@ export interface paths {
          * List the applications the caller may see
          * @description Roles: APPLICANT, ASSESSOR, DECISION_MAKER. Applicants see their own
          *     applications; assessors and decision makers see every application except
-         *     drafts. Most recently changed first.
+         *     drafts.
          */
         get: operations["listApplications"];
         put?: never;
@@ -136,9 +146,9 @@ export interface paths {
          *
          *     Problems: 400 `urn:problem-type:belgif:badRequest` with a
          *     `referencedResourceNotFound` issue when the funding call or the organisation
-         *     doesn't exist, `fundingCallClosed`, `legalFormNotEligible`,
-         *     `requestedAmountExceedsCap`, and the proposal problems listed on
-         *     `ProjectProposal`.
+         *     doesn't exist, `fundingCallClosed`, `fundingCallBudgetExhausted`,
+         *     `legalFormNotEligible`, `requestedAmountExceedsCap`, and the proposal
+         *     problems listed on `ProjectProposal`.
          */
         post: operations["createApplication"];
         delete?: never;
@@ -185,9 +195,9 @@ export interface paths {
          * Replace the project proposal of a draft
          * @description Role: APPLICANT, the application's own applicant.
          *
-         *     Problems: 400 `fundingCallClosed`, `requestedAmountExceedsCap`, and the
-         *     proposal problems listed on `ProjectProposal`; 403 `notTheApplicant`;
-         *     409 `applicationNotDraft`.
+         *     Problems: 400 `fundingCallClosed`, `fundingCallBudgetExhausted`,
+         *     `requestedAmountExceedsCap`, and the proposal problems listed on
+         *     `ProjectProposal`; 403 `notTheApplicant`; 409 `applicationNotDraft`.
          */
         put: operations["editApplication"];
         post?: never;
@@ -215,11 +225,13 @@ export interface paths {
         put?: never;
         /**
          * Submit a draft
-         * @description Role: APPLICANT, the application's own applicant. A submitted application
-         *     can no longer be changed.
+         * @description Role: APPLICANT, the application's own applicant. The project proposal and the
+         *     documents of a submitted application can no longer be changed; an applicant asked
+         *     for missing information can still add documents.
          *
          *     Problems: 400 `submissionBeforeOpeningDate`, `submissionAfterClosingDate`,
-         *     `supportingDocumentRequired`, `requestedAmountExceedsCap`;
+         *     `fundingCallBudgetExhausted`, `supportingDocumentRequired`,
+         *     `requestedAmountExceedsCap`;
          *     403 `notTheApplicant`; 409 `applicationNotDraft`.
          */
         post: operations["submitApplication"];
@@ -242,14 +254,19 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Attach a PDF document to a draft
-         * @description Role: APPLICANT, the application's own applicant. One PDF file of at most
-         *     10 MiB per request.
+         * Attach a PDF document
+         * @description Role: APPLICANT, the application's own applicant, to a draft or while an assessor
+         *     waits for missing information, even once the call has closed. One PDF file of at
+         *     most 10 MiB per request; at most ten documents with the application, and ten
+         *     more with the reply. Each has a file name of its own, whatever its capitals; a
+         *     document added with the reply may have the name of one already submitted.
          *
          *     Problems: 400 `documentNotPdf`, `documentEmpty`, `documentTooLarge`,
-         *     `documentNameInvalid`, `fundingCallClosed`; 403 `notTheApplicant`;
-         *     409 `applicationNotDraft`; 413 `urn:problem-type:belgif:payloadTooLarge`
-         *     when the request exceeds the upload limit.
+         *     `documentNameInvalid`, `tooManyDocuments`, `fundingCallClosed`,
+         *     `fundingCallBudgetExhausted`; 403 `notTheApplicant`;
+         *     409 `applicationNotDraft`, `documentAlreadyAttached`;
+         *     413 `urn:problem-type:belgif:payloadTooLarge` when the request exceeds the
+         *     upload limit.
          */
         post: operations["attachDocument"];
         delete?: never;
@@ -278,10 +295,12 @@ export interface paths {
         put?: never;
         post?: never;
         /**
-         * Remove a document from a draft
-         * @description Role: APPLICANT, the application's own applicant.
+         * Remove a document
+         * @description Role: APPLICANT, the application's own applicant, from a draft. While an assessor
+         *     waits for missing information, only a document added since the submission.
          *
-         *     Problems: 403 `notTheApplicant`; 409 `applicationNotDraft`.
+         *     Problems: 403 `notTheApplicant`; 409 `applicationNotDraft`,
+         *     `documentAlreadySubmitted`.
          */
         delete: operations["removeDocument"];
         options?: never;
@@ -314,6 +333,73 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/applications/{applicationId}/informationRequest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Get the request for information about an application
+         * @description Roles: APPLICANT, ASSESSOR, DECISION_MAKER, for an application the caller may see.
+         *     404 when nothing was asked.
+         */
+        get: operations["getInformationRequest"];
+        put?: never;
+        /**
+         * Ask the applicant for missing information
+         * @description Role: ASSESSOR, who may not be the application's applicant. The application
+         *     waits for the applicant's reply until `replyBy`; from then on it can be
+         *     assessed without one. An application gets one request at most.
+         *
+         *     Problems: 400 `questionRequired`, `questionTooLong`, `replyDateTooSoon`,
+         *     `replyDateTooLate`; 403 `conflictOfInterest`; 409 `applicationNotSubmitted`,
+         *     `informationAlreadyRequested`.
+         */
+        post: operations["requestInformation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/applications/{applicationId}/informationRequest/reply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Get the applicant's reply
+         * @description Roles: APPLICANT, ASSESSOR, DECISION_MAKER, for an application the caller may see.
+         *     404 while there's no reply.
+         */
+        get: operations["getInformationReply"];
+        put?: never;
+        /**
+         * Reply to the request for information
+         * @description Role: APPLICANT, the application's own applicant. The application goes back to the
+         *     assessors. Documents that belong to the reply are attached first. A reply after
+         *     `replyBy` still counts, as long as the application hasn't been assessed.
+         *
+         *     Problems: 400 `answerRequired`, `answerTooLong`; 403 `notTheApplicant`;
+         *     409 `informationNotAwaited`.
+         */
+        post: operations["replyToInformationRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/applications/{applicationId}/assessment": {
         parameters: {
             query?: never;
@@ -336,13 +422,16 @@ export interface paths {
         put?: never;
         /**
          * Assess a submitted application
-         * @description Role: ASSESSOR, who may not be the application's applicant.
+         * @description Role: ASSESSOR, who may not be the application's applicant. While the applicant
+         *     can still reply to a request for information, the assessment has to wait.
          *
-         *     Problems: 400 `assessmentCommentRequired`, `assessmentCommentTooLong`,
+         *     Problems: 400 `conditionChecksIncomplete` when the checks don't cover every
+         *     condition of the call once, `assessmentCommentRequired`, `assessmentCommentTooLong`,
          *     `approvalRecommendationRequiresEligibility`, `proposedAmountNotPositive`,
          *     `proposedAmountExceedsRequested`, and `urn:problem-type:belgif:badRequest`
          *     when `proposedAmount` is missing for APPROVE or present for REJECT;
-         *     403 `conflictOfInterest`; 409 `applicationNotSubmitted`.
+         *     403 `conflictOfInterest`; 409 `applicationNotSubmitted`,
+         *     `informationStillAwaited`.
          */
         post: operations["recordAssessment"];
         delete?: never;
@@ -400,8 +489,8 @@ export interface paths {
         /**
          * List the steps of an application
          * @description Roles: APPLICANT, ASSESSOR, DECISION_MAKER, for an application the caller may see.
-         *     Its milestones (created, submitted, assessed, approved or rejected) and the e-mails
-         *     sent to the applicant, oldest first. An e-mail's moment is when CivicGrant handed
+         *     Its milestones (created, submitted, information requested and provided, assessed,
+         *     approved or rejected) and the e-mails sent to the applicant, oldest first. An e-mail's moment is when CivicGrant handed
          *     it over for delivery, not when it reached the inbox, so it shows a few seconds
          *     after its step. Edits and documents aren't listed, and no step says who took it.
          */
@@ -458,8 +547,86 @@ export interface components {
         /**
          * @description A time-boxed call for projects with a fixed budget. The committed budget is the
          *     sum of the amounts granted so far; the remaining budget is the total minus it.
+         *     Once nothing remains the call takes no more applications, even while it's OPEN.
          */
         FundingCall: {
+            /** Format: uuid */
+            id: string;
+            /** @example CALL-2026-01 */
+            reference: string;
+            title: components["schemas"]["LocalizedText"];
+            purpose: components["schemas"]["LocalizedText"];
+            /** @description What an application must meet to be eligible, in the order the call gives them */
+            conditions: components["schemas"]["EligibilityCondition"][];
+            /** Format: date-time */
+            opensAt: string;
+            /** Format: date-time */
+            closesAt: string;
+            maxAmountPerApplication: components["schemas"]["Amount"];
+            totalBudget: components["schemas"]["Amount"];
+            committedBudget: components["schemas"]["Amount"];
+            remainingBudget: components["schemas"]["Amount"];
+        };
+        /** @description One condition an application must meet to be eligible for the funding call */
+        EligibilityCondition: {
+            /** Format: uuid */
+            id: string;
+            text: components["schemas"]["LocalizedText"];
+        };
+        /**
+         * @description Where a funding call's submission period stands at a given moment: UPCOMING
+         *     before `opensAt`, OPEN from `opensAt` until just before `closesAt`, CLOSED
+         *     from `closesAt` on
+         * @enum {string}
+         */
+        FundingCallStatus: "UPCOMING" | "OPEN" | "CLOSED";
+        /**
+         * @description The funding call to launch. Texts are measured after removing leading and
+         *     trailing spaces. In each language a title holds at most 200 characters, the
+         *     purpose 2000 and a condition 500.
+         */
+        LaunchFundingCallRequest: {
+            /**
+             * @description Unique. Capitals and digits in groups joined by single hyphens, at most
+             *     30 characters.
+             * @example GRN-2027
+             */
+            reference: string;
+            title: components["schemas"]["LocalizedText"];
+            purpose: components["schemas"]["LocalizedText"];
+            /** @description One to ten conditions an application must meet to be eligible */
+            conditions: components["schemas"]["LocalizedText"][];
+            /**
+             * Format: date-time
+             * @description From when applications can be submitted
+             */
+            opensAt: string;
+            /**
+             * Format: date-time
+             * @description Until when, excluded; after `opensAt` and still to come
+             */
+            closesAt: string;
+            totalBudget: components["schemas"]["Amount"];
+            maxAmountPerApplication: components["schemas"]["Amount"];
+        };
+        /** @description The funding call's new content, with the limits of `LaunchFundingCallRequest` */
+        CorrectFundingCallRequest: {
+            title: components["schemas"]["LocalizedText"];
+            purpose: components["schemas"]["LocalizedText"];
+            /** @description One to ten conditions, replacing the current ones in the same order */
+            conditions: components["schemas"]["LocalizedText"][];
+            /** Format: date-time */
+            opensAt: string;
+            /** Format: date-time */
+            closesAt: string;
+            totalBudget: components["schemas"]["Amount"];
+            maxAmountPerApplication: components["schemas"]["Amount"];
+        };
+        /**
+         * @description The main facts of a funding call, for lists. Its purpose and conditions come with
+         *     the call itself.
+         */
+        FundingCallSummary: {
             /** Format: uuid */
             id: string;
             /** @example CALL-2026-01 */
@@ -474,41 +641,42 @@ export interface components {
             committedBudget: components["schemas"]["Amount"];
             remainingBudget: components["schemas"]["Amount"];
         };
-        /**
-         * @description Where a funding call's submission period stands at a given moment: UPCOMING
-         *     before `opensAt`, OPEN from `opensAt` until just before `closesAt`, CLOSED
-         *     from `closesAt` on
-         * @enum {string}
-         */
-        FundingCallStatus: "UPCOMING" | "OPEN" | "CLOSED";
-        /**
-         * @description The funding call to open. Titles are measured after removing leading and
-         *     trailing spaces, and hold at most 200 characters in each language.
-         */
-        OpenFundingCallRequest: {
+        /** @description One page of funding calls */
+        FundingCallPage: {
+            items: components["schemas"]["FundingCallSummary"][];
             /**
-             * @description Unique. Capitals and digits in groups joined by single hyphens, at most
-             *     30 characters.
-             * @example GRN-2027
+             * Format: int32
+             * @description The index of this page, starting at 1
+             * @example 1
              */
-            reference: string;
-            title: components["schemas"]["LocalizedText"];
+            page: number;
             /**
-             * Format: date-time
-             * @description From when applications can be submitted
+             * Format: int32
+             * @description The maximum number of items per page
+             * @example 20
              */
-            opensAt: string;
+            pageSize: number;
             /**
-             * Format: date-time
-             * @description Until when, excluded; after `opensAt` and still to come
+             * Format: int64
+             * @description The number of matching funding calls, across all pages
+             * @example 42
              */
-            closesAt: string;
-            totalBudget: components["schemas"]["Amount"];
-            maxAmountPerApplication: components["schemas"]["Amount"];
-        };
-        /** @description A list of funding calls */
-        FundingCallCollection: {
-            items: components["schemas"]["FundingCall"][];
+            total: number;
+            /**
+             * Format: uri
+             * @description This page
+             */
+            self: string;
+            /**
+             * Format: uri
+             * @description The next page, absent on the last page
+             */
+            next?: string;
+            /**
+             * Format: uri
+             * @description The previous page, absent on the first page
+             */
+            prev?: string;
         };
         /**
          * @description The legal form of an organisation
@@ -577,10 +745,11 @@ export interface components {
             proposal: components["schemas"]["ProjectProposal"];
         };
         /**
-         * @description Where an application is in its lifecycle
+         * @description Where an application is in its lifecycle. INFORMATION_REQUESTED means an assessor
+         *     asked for something that's missing and the applicant hasn't replied.
          * @enum {string}
          */
-        ApplicationStatus: "DRAFT" | "SUBMITTED" | "ASSESSED" | "APPROVED" | "REJECTED";
+        ApplicationStatus: "DRAFT" | "SUBMITTED" | "INFORMATION_REQUESTED" | "ASSESSED" | "APPROVED" | "REJECTED";
         /** @description A PDF document attached to an application */
         SupportingDocument: {
             /** Format: uuid */
@@ -616,6 +785,11 @@ export interface components {
             fundingCallId: string;
             /** Format: uuid */
             organisationId: string;
+            /**
+             * @description Whether the caller is its applicant: the only one who may change it, and never
+             *     the one who assesses it or decides on it
+             */
+            ownApplication: boolean;
             status: components["schemas"]["ApplicationStatus"];
             proposal: components["schemas"]["ProjectProposal"];
             documents: components["schemas"]["SupportingDocument"][];
@@ -624,11 +798,17 @@ export interface components {
              * @description Absent while the application is a draft
              */
             submittedAt?: string;
+            informationRequest?: components["schemas"]["InformationRequest"];
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
         };
+        /**
+         * @default -updatedAt
+         * @enum {string}
+         */
+        ApplicationSort: "-updatedAt" | "submittedAt";
         /** @description The main facts of an application, for lists */
         ApplicationSummary: {
             /** Format: uuid */
@@ -639,6 +819,8 @@ export interface components {
             fundingCallId: string;
             /** Format: uuid */
             organisationId: string;
+            /** @example Buurtwerk vzw */
+            organisationName: string;
             status: components["schemas"]["ApplicationStatus"];
             /** @example Samen tuinieren in de wijk */
             projectTitle: string;
@@ -648,6 +830,12 @@ export interface components {
              * @description Absent while the application is a draft
              */
             submittedAt?: string;
+            /**
+             * Format: date-time
+             * @description Present while the application is INFORMATION_REQUESTED: from this moment on it
+             *     can be assessed without a reply
+             */
+            replyBy?: string;
             /** Format: date-time */
             updatedAt: string;
         };
@@ -693,18 +881,66 @@ export interface components {
             /** Format: date-time */
             submittedAt: string;
         };
+        /** @description What to ask the applicant */
+        RequestInformationRequest: {
+            /**
+             * @description At most 4000 characters
+             * @example Waar zijn de statuten van de vzw?
+             */
+            question: string;
+            /**
+             * Format: date-time
+             * @description Until when the applicant can count on being waited for, excluded: the end of a
+             *     day in Belgium, 7 to 30 days from today
+             */
+            replyBy: string;
+        };
+        /** @description The question an assessor asked about an application. An application without one leaves it out. */
+        InformationRequest: {
+            /** @example Waar zijn de statuten van de vzw? */
+            question: string;
+            /**
+             * Format: date-time
+             * @description From this moment on the application can be assessed without a reply
+             */
+            replyBy: string;
+            /** Format: date-time */
+            requestedAt: string;
+            reply?: components["schemas"]["InformationReply"];
+        };
+        /** @description The applicant's answer to the question */
+        InformationReplyRequest: {
+            /**
+             * @description At most 4000 characters
+             * @example De statuten zitten bij de documenten.
+             */
+            answer: string;
+        };
+        /** @description The applicant's reply. A request nobody replied to leaves it out. */
+        InformationReply: {
+            /** @example De statuten zitten bij de documenten. */
+            answer: string;
+            /** Format: date-time */
+            repliedAt: string;
+        };
         /**
          * @description The assessor's recommendation
          * @enum {string}
          */
         Recommendation: "APPROVE" | "REJECT";
+        /** @description Whether the application meets one of the funding call's conditions */
+        ConditionCheck: {
+            /** Format: uuid */
+            conditionId: string;
+            met: boolean;
+        };
         /**
          * @description The assessment to record. `proposedAmount` is required when recommending
          *     APPROVE and must be absent for REJECT.
          */
         AssessmentRequest: {
-            /** @description Whether the application meets the call's eligibility criteria */
-            eligible: boolean;
+            /** @description One check for each condition of the funding call */
+            conditionChecks: components["schemas"]["ConditionCheck"][];
             recommendation: components["schemas"]["Recommendation"];
             proposedAmount?: components["schemas"]["Amount"];
             /**
@@ -715,6 +951,12 @@ export interface components {
         };
         /** @description The assessment of an application. `proposedAmount` is present when the recommendation is APPROVE. */
         Assessment: {
+            /**
+             * @description One check for each condition of the funding call, in no particular order. Empty
+             *     for an assessment recorded before funding calls had conditions.
+             */
+            conditionChecks: components["schemas"]["ConditionCheck"][];
+            /** @description Whether the application meets every condition of the funding call */
             eligible: boolean;
             recommendation: components["schemas"]["Recommendation"];
             proposedAmount?: components["schemas"]["Amount"];
@@ -759,11 +1001,12 @@ export interface components {
             decidedAt: string;
         };
         /**
-         * @description A step in an application's history. RECEIPT_EMAILED and DECISION_EMAILED are the
-         *     e-mails to the applicant; the one about a decision never gives the outcome.
+         * @description A step in an application's history. RECEIPT_EMAILED, INFORMATION_REQUEST_EMAILED
+         *     and DECISION_EMAILED are the e-mails to the applicant; they never give the question
+         *     or the outcome.
          * @enum {string}
          */
-        HistoryStep: "CREATED" | "SUBMITTED" | "RECEIPT_EMAILED" | "ASSESSED" | "APPROVED" | "REJECTED" | "DECISION_EMAILED";
+        HistoryStep: "CREATED" | "SUBMITTED" | "RECEIPT_EMAILED" | "INFORMATION_REQUESTED" | "INFORMATION_REQUEST_EMAILED" | "INFORMATION_PROVIDED" | "ASSESSED" | "APPROVED" | "REJECTED" | "DECISION_EMAILED";
         /** @description One step in an application's history */
         HistoryEntry: {
             step: components["schemas"]["HistoryStep"];
@@ -983,12 +1226,18 @@ export interface components {
          *     are accepted.
          */
         EnterpriseNumber: string;
-        /** @description Only applications in this status */
-        StatusFilter: components["schemas"]["ApplicationStatus"];
-        /** @description Only funding calls in this status; the open calls when left out */
-        FundingCallStatusFilter: components["schemas"]["FundingCallStatus"];
+        /** @description Only applications in one of these statuses */
+        StatusFilter: components["schemas"]["ApplicationStatus"][];
+        /** @description Only funding calls in one of these statuses */
+        FundingCallStatusFilter: components["schemas"]["FundingCallStatus"][];
         /** @description Only applications to this funding call */
         FundingCallFilter: string;
+        /**
+         * @description `-updatedAt` lists the last changed first. `submittedAt` lists the first
+         *     submitted first: the order in which applications are handled. Drafts, which
+         *     have no submission date, then come last.
+         */
+        ApplicationSort: components["schemas"]["ApplicationSort"];
         /** @description The page to return, starting at 1 */
         Page: number;
         /** @description The maximum number of items per page */
@@ -1006,8 +1255,12 @@ export interface operations {
     listFundingCalls: {
         parameters: {
             query?: {
-                /** @description Only funding calls in this status; the open calls when left out */
+                /** @description Only funding calls in one of these statuses */
                 status?: components["parameters"]["FundingCallStatusFilter"];
+                /** @description The page to return, starting at 1 */
+                page?: components["parameters"]["Page"];
+                /** @description The maximum number of items per page */
+                pageSize?: components["parameters"]["PageSize"];
             };
             header?: never;
             path?: never;
@@ -1015,13 +1268,13 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The funding calls in that status */
+            /** @description The requested page of funding calls */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FundingCallCollection"];
+                    "application/json": components["schemas"]["FundingCallPage"];
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -1030,7 +1283,7 @@ export interface operations {
             default: components["responses"]["ProblemResponse"];
         };
     };
-    openFundingCall: {
+    launchFundingCall: {
         parameters: {
             query?: never;
             header?: never;
@@ -1039,11 +1292,11 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OpenFundingCallRequest"];
+                "application/json": components["schemas"]["LaunchFundingCallRequest"];
             };
         };
         responses: {
-            /** @description The opened funding call */
+            /** @description The launched funding call */
             201: {
                 headers: {
                     Location: components["headers"]["Location"];
@@ -1084,6 +1337,39 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            default: components["responses"]["ProblemResponse"];
+        };
+    };
+    correctFundingCall: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The funding call's id */
+                fundingCallId: components["parameters"]["FundingCallId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectFundingCallRequest"];
+            };
+        };
+        responses: {
+            /** @description The corrected funding call */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FundingCall"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
             default: components["responses"]["ProblemResponse"];
         };
     };
@@ -1177,10 +1463,16 @@ export interface operations {
     listApplications: {
         parameters: {
             query?: {
-                /** @description Only applications in this status */
+                /** @description Only applications in one of these statuses */
                 status?: components["parameters"]["StatusFilter"];
                 /** @description Only applications to this funding call */
                 fundingCallId?: components["parameters"]["FundingCallFilter"];
+                /**
+                 * @description `-updatedAt` lists the last changed first. `submittedAt` lists the first
+                 *     submitted first: the order in which applications are handled. Drafts, which
+                 *     have no submission date, then come last.
+                 */
+                sort?: components["parameters"]["ApplicationSort"];
                 /** @description The page to return, starting at 1 */
                 page?: components["parameters"]["Page"];
                 /** @description The maximum number of items per page */
@@ -1473,6 +1765,128 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            default: components["responses"]["ProblemResponse"];
+        };
+    };
+    getInformationRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The request for information */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InformationRequest"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            default: components["responses"]["ProblemResponse"];
+        };
+    };
+    requestInformation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestInformationRequest"];
+            };
+        };
+        responses: {
+            /** @description The request for information */
+            201: {
+                headers: {
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InformationRequest"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            default: components["responses"]["ProblemResponse"];
+        };
+    };
+    getInformationReply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The reply */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InformationReply"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            default: components["responses"]["ProblemResponse"];
+        };
+    };
+    replyToInformationRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application's id */
+                applicationId: components["parameters"]["ApplicationId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InformationReplyRequest"];
+            };
+        };
+        responses: {
+            /** @description The reply */
+            201: {
+                headers: {
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InformationReply"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
             default: components["responses"]["ProblemResponse"];
         };
     };

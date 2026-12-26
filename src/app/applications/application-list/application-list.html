@@ -1,16 +1,16 @@
 <ng-container *transloco="let t">
   <app-page-header [heading]="t(texts().heading)" [intro]="t(texts().intro)">
     @if (user.isApplicant()) {
-      <a pButton routerLink="/funding-calls">
+      <a pButton routerLink="new">
+        <svg data-p-icon="plus" [size]="14"></svg>
         <span pButtonLabel>{{ t('applications.list.actions.newApplication') }}</span>
       </a>
     }
   </app-page-header>
-
-  <p-card>
-    @if (user.isStaff()) {
-      <div class="mb-6 flex flex-wrap gap-x-6 gap-y-4">
-        <div class="w-full max-w-xs">
+  <app-page-body>
+    <app-panel flush>
+      @if (user.isStaff()) {
+        <div class="grid gap-x-6 gap-y-4 border-b border-surface p-5 sm:grid-cols-3">
           <app-form-row
             [label]="t('applications.list.filter.status')"
             controlId="status-filter"
@@ -27,9 +27,8 @@
               (onChange)="filterByStatus($event.value)"
             />
           </app-form-row>
-        </div>
-        <div class="w-full max-w-md">
           <app-form-row
+            class="sm:col-span-2"
             [label]="t('applications.list.filter.fundingCall')"
             controlId="funding-call-filter"
             [errors]="[]"
@@ -46,61 +45,94 @@
             />
           </app-form-row>
         </div>
-      </div>
-    }
+      }
 
-    @if (applications.error(); as error) {
-      <app-load-error [error]="error" />
-    } @else {
-      <p-table
-        [value]="items()"
-        [loading]="applications.isLoading()"
-        [lazy]="true"
-        [lazyLoadOnInit]="false"
-        [paginator]="total() > pageSize"
-        [first]="first()"
-        [rows]="pageSize"
-        [totalRecords]="total()"
-        (onLazyLoad)="showPage($event)"
-        dataKey="id"
+      <app-paged-list
+        [page]="page()"
+        [pageSize]="pageSize()"
+        [total]="shown()?.total"
+        [resource]="applications"
       >
-        <ng-template #header>
-          <tr>
-            <th scope="col">{{ t('applications.fields.reference') }}</th>
-            <th scope="col">{{ t('applications.fields.project') }}</th>
-            <th scope="col">{{ t('applications.fields.status') }}</th>
-            <th scope="col" class="text-right">{{ t('applications.fields.requestedAmount') }}</th>
-            <th scope="col">{{ t('applications.fields.updatedAt') }}</th>
-          </tr>
-        </ng-template>
-        <ng-template #body let-application>
-          <tr>
-            <td>
-              <a
-                [routerLink]="['/applications', application.id]"
-                class="font-semibold text-primary hover:underline"
-                >{{ application.reference }}</a
-              >
-            </td>
-            <td>{{ application.projectTitle }}</td>
-            <td><app-application-status-tag [status]="application.status" /></td>
-            <td class="text-right">{{ application.requestedAmount | money }}</td>
-            <td>{{ application.updatedAt | brusselsDate: 'date' }}</td>
-          </tr>
-        </ng-template>
-        <ng-template #emptymessage>
-          <tr>
-            <td colspan="5">
-              {{ t(texts().empty) }}
-              @if (!user.isStaff()) {
-                <a routerLink="/funding-calls" class="ml-1 text-primary hover:underline">{{
-                  t('applications.actions.seeOpenCalls')
-                }}</a>
+        <p-table [value]="shown()?.items ?? []" rowHover dataKey="id">
+          <ng-template #header>
+            <tr class="text-sm">
+              <th scope="col">{{ t('applications.fields.project') }}</th>
+              <th scope="col" class="hidden lg:table-cell">
+                {{ t('applications.fields.status') }}
+              </th>
+              <th scope="col" class="hidden text-right whitespace-nowrap md:table-cell">
+                {{ t('applications.fields.requestedAmount') }}
+              </th>
+              <th scope="col" class="hidden whitespace-nowrap md:table-cell">
+                {{
+                  longestWaitingFirst()
+                    ? t('applications.fields.submittedAt')
+                    : t('applications.fields.updatedAt')
+                }}
+              </th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-application>
+            @let date = longestWaitingFirst() ? application.submittedAt : application.updatedAt;
+            <ng-template #status>
+              <app-application-status-tag [status]="application.status" />
+              @if (application.replyBy; as replyBy) {
+                <p class="mt-1 text-sm text-muted-color sm:whitespace-nowrap">
+                  {{
+                    t('applications.list.replyBy', {
+                      date: (replyBy | lastDay | brusselsDate: 'date'),
+                    })
+                  }}
+                </p>
               }
-            </td>
-          </tr>
-        </ng-template>
-      </p-table>
-    }
-  </p-card>
+            </ng-template>
+            <tr class="relative last:*:border-b-0">
+              <td>
+                <!-- The link's after element covers the row, so the whole row opens it. -->
+                <a
+                  [routerLink]="['/applications', application.id]"
+                  class="font-semibold text-primary after:absolute after:inset-0 hover:underline"
+                  >{{ application.projectTitle }}</a
+                >
+                <p class="mt-0.5 flex flex-wrap gap-x-3 text-muted-color">
+                  <span class="whitespace-nowrap">{{ application.reference }}</span>
+                  <span>{{ application.organisationName }}</span>
+                </p>
+                <p class="mt-0.5 flex flex-wrap gap-x-3 text-muted-color md:hidden">
+                  <span>{{ application.requestedAmount | money }}</span><span>{{
+                    date | brusselsDate: 'date'
+                  }}</span>
+                </p>
+                <div class="mt-2 lg:hidden"><ng-container [ngTemplateOutlet]="status" /></div>
+              </td>
+              <td class="hidden lg:table-cell"><ng-container [ngTemplateOutlet]="status" /></td>
+              <td
+                class="hidden text-right font-medium whitespace-nowrap tabular-nums md:table-cell"
+              >
+                {{ application.requestedAmount | money }}
+              </td>
+              <td class="hidden whitespace-nowrap text-muted-color md:table-cell">
+                {{ date | brusselsDate: 'date' }}
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template #emptymessage>
+            <tr class="*:border-b-0">
+              <td colspan="4">
+                <app-empty-state [message]="t(texts().empty)">
+                  @if (!user.isStaff()) {
+                    <a
+                      routerLink="/funding-calls"
+                      class="font-medium text-primary hover:underline"
+                      >{{ t('applications.actions.seeOpenCalls') }}</a
+                    >
+                  }
+                </app-empty-state>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </app-paged-list>
+    </app-panel>
+  </app-page-body>
 </ng-container>

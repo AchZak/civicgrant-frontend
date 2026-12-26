@@ -1,66 +1,66 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { Params, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, translateSignal } from '@jsverse/transloco';
+import { Plus } from '@primeicons/angular/plus';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
-import { Card } from 'primeng/card';
 import { Select } from 'primeng/select';
-import { TableLazyLoadEvent, TableModule } from 'primeng/table';
+import { TableModule } from 'primeng/table';
 import { CurrentUser } from '../../auth/current-user';
-import { FundingCall, fundingCallsResource } from '../../funding-calls/funding-calls-api';
+import {
+  fundingCallPageResource,
+  fundingCallResource,
+  FundingCallSummary,
+  maxPageSize,
+} from '../../funding-calls/funding-calls-api';
+import { LastDayPipe } from '../../funding-calls/last-day-pipe';
 import { CurrentLanguage } from '../../language/current-language';
 import { Option, translatedOptions } from '../../language/translated-options';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
+import { EmptyState } from '../../shared/empty-state/empty-state';
 import { FormRow } from '../../shared/form-row/form-row';
-import { LoadError } from '../../shared/load-error/load-error';
 import { MoneyPipe } from '../../shared/money-pipe';
+import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
-import { applicationStatusKey } from '../application-status';
+import { latestValue } from '../../shared/paged-list/latest-value';
+import { PagedList } from '../../shared/paged-list/paged-list';
+import { defaultPageSize, pageOf, pageSizeOf } from '../../shared/paged-list/paging';
+import { Panel } from '../../shared/panel/panel';
 import { ApplicationStatusTag } from '../application-status-tag/application-status-tag';
-import { applicationPageResource, ApplicationsQuery, ApplicationStatus } from '../applications-api';
-
-const pageSize = 20;
-
-const applicantTexts = {
-  heading: 'applications.list.mine.heading',
-  intro: 'applications.list.mine.intro',
-  empty: 'applications.list.mine.empty',
-};
-
-const staffTexts = {
-  heading: 'applications.list.all.heading',
-  intro: 'applications.list.all.intro',
-  empty: 'applications.list.all.empty',
-};
-
-// Staff never see drafts, so those are the statuses they can filter on.
-const staffStatuses: readonly ApplicationStatus[] = [
-  'SUBMITTED',
-  'ASSESSED',
-  'APPROVED',
-  'REJECTED',
-];
+import { applicationPageResource, ApplicationsQuery } from '../applications-api';
+import {
+  isWaiting,
+  StatusChoice,
+  statusChoiceKey,
+  statusChoiceOf,
+  statusChoices,
+  statusesOf,
+} from '../status-choice';
 
 const all = 'ALL';
-
-type StatusChoice = ApplicationStatus | typeof all;
 
 // One list for everyone, like the API's: applicants see their own, staff every submitted one.
 @Component({
   imports: [
+    NgTemplateOutlet,
     FormField,
     RouterLink,
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,
-    Card,
+    Plus,
     Select,
     TableModule,
     BrusselsDatePipe,
+    EmptyState,
     FormRow,
-    LoadError,
+    LastDayPipe,
     MoneyPipe,
+    PageBody,
+    PagedList,
     PageHeader,
+    Panel,
     ApplicationStatusTag,
   ],
   selector: 'app-application-list',
@@ -69,58 +69,81 @@ type StatusChoice = ApplicationStatus | typeof all;
 export class ApplicationList {
   readonly status = input<string>();
   readonly fundingCallId = input<string>();
+  readonly page = input(1, { transform: pageOf });
+  readonly pageSize = input(defaultPageSize, { transform: pageSizeOf });
 
   private readonly router = inject(Router);
   private readonly titleLanguage = inject(CurrentLanguage).localizedTextLanguage;
 
   protected readonly user = inject(CurrentUser);
-  protected readonly pageSize = pageSize;
 
-  private readonly statusFilter = computed(() =>
-    staffStatuses.find((status) => status === this.status()),
-  );
+  // Staff start on the work that waits for them.
+  private readonly statusChoice = computed<StatusChoice>(() => {
+    if (!this.user.isStaff()) {
+      return all;
+    }
+    return statusChoiceOf(this.status()) ?? (this.user.isAssessor() ? 'TO_ASSESS' : 'ASSESSED');
+  });
   private readonly fundingCallFilter = computed(() =>
     this.user.isStaff() ? this.fundingCallId() || undefined : undefined,
   );
-  private readonly query = linkedSignal<ApplicationsQuery>(() => ({
-    page: 1,
-    pageSize,
-    status: this.statusFilter(),
+  protected readonly longestWaitingFirst = computed(() => isWaiting(this.statusChoice()));
+  private readonly query = computed<ApplicationsQuery>(() => ({
+    page: this.page(),
+    pageSize: this.pageSize(),
+    sort: this.longestWaitingFirst() ? 'submittedAt' : '-updatedAt',
+    statuses: statusesOf(this.statusChoice()),
     fundingCallId: this.fundingCallFilter(),
   }));
 
   protected readonly applications = applicationPageResource(this.query);
-  protected readonly items = computed(() => this.applications.value()?.items ?? []);
-  protected readonly total = computed(() => this.applications.value()?.total ?? 0);
-  protected readonly first = computed(() => (this.query().page - 1) * this.query().pageSize);
-  protected readonly texts = computed(() => (this.user.isStaff() ? staffTexts : applicantTexts));
+  protected readonly shown = latestValue(this.applications);
+  protected readonly texts = computed(() => {
+    if (!this.user.isStaff()) {
+      return {
+        heading: 'applications.list.mine.heading',
+        intro: 'applications.list.mine.intro',
+        empty: 'applications.list.mine.empty',
+      };
+    }
+    const unfiltered = this.statusChoice() === all && this.fundingCallFilter() === undefined;
+    return {
+      heading: 'applications.list.all.heading',
+      intro: this.longestWaitingFirst()
+        ? 'applications.list.all.introWaiting'
+        : 'applications.list.all.intro',
+      empty: unfiltered ? 'applications.list.all.empty' : 'applications.list.all.emptyFilter',
+    };
+  });
 
   protected readonly filter = form(
     linkedSignal(() => ({
-      status: (this.statusFilter() ?? all) as StatusChoice,
+      status: this.statusChoice(),
       fundingCallId: this.fundingCallFilter() ?? all,
     })),
   );
-  protected readonly statusOptions = translatedOptions<StatusChoice>(
-    [all, ...staffStatuses],
-    (choice) =>
-      choice === all ? 'applications.list.filter.allStatuses' : applicationStatusKey(choice),
-  );
+  protected readonly statusOptions = translatedOptions(statusChoices, statusChoiceKey);
 
   // Nobody can apply to a call before it opens, so upcoming calls have no applications.
-  private readonly openCalls = fundingCallsResource(() =>
-    this.user.isStaff() ? 'OPEN' : undefined,
+  private readonly firstCalls = fundingCallPageResource(() =>
+    this.user.isStaff()
+      ? { page: 1, pageSize: maxPageSize, statuses: ['OPEN', 'CLOSED'] }
+      : undefined,
   );
-  private readonly closedCalls = fundingCallsResource(() =>
-    this.user.isStaff() ? 'CLOSED' : undefined,
-  );
+  // The URL can name a call that isn't among those first hundred.
+  private readonly otherCall = fundingCallResource(() => {
+    const id = this.fundingCallFilter();
+    const missing =
+      this.firstCalls.hasValue() && !this.firstCalls.value().items.some((call) => call.id === id);
+    return missing ? id : undefined;
+  });
   private readonly allFundingCallsLabel = translateSignal(
     'applications.list.filter.allFundingCalls',
   );
   protected readonly fundingCallOptions = computed<Option<string>[]>(() => {
     const calls = [
-      ...(this.openCalls.hasValue() ? this.openCalls.value().items : []),
-      ...(this.closedCalls.hasValue() ? this.closedCalls.value().items : []),
+      ...(this.firstCalls.hasValue() ? this.firstCalls.value().items : []),
+      ...(this.otherCall.hasValue() ? [this.otherCall.value()] : []),
     ];
     return [
       { label: this.allFundingCallsLabel(), value: all },
@@ -129,27 +152,21 @@ export class ApplicationList {
   });
 
   protected filterByStatus(choice: StatusChoice): void {
-    this.filterBy({ status: choice === all ? null : choice });
+    this.filterBy({ status: choice });
   }
 
   protected filterByFundingCall(choice: string): void {
     this.filterBy({ fundingCallId: choice === all ? null : choice });
   }
 
-  protected showPage(event: TableLazyLoadEvent): void {
-    const rows = event.rows ?? pageSize;
-    this.query.update((query) => ({
-      ...query,
-      page: Math.floor((event.first ?? 0) / rows) + 1,
-      pageSize: rows,
-    }));
-  }
-
   private filterBy(queryParams: Params): void {
-    void this.router.navigate([], { queryParams, queryParamsHandling: 'merge' });
+    void this.router.navigate([], {
+      queryParams: { ...queryParams, page: null },
+      queryParamsHandling: 'merge',
+    });
   }
 
-  private fundingCallLabel(call: FundingCall): string {
+  private fundingCallLabel(call: FundingCallSummary): string {
     return `${call.reference} – ${call.title[this.titleLanguage()]}`;
   }
 }

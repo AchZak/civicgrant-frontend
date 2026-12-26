@@ -1,0 +1,82 @@
+<ng-container *transloco="let t">
+  <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+    <p class="text-muted-color sm:flex-1">{{ t('applications.informationRequest.askIntro') }}</p>
+    <button
+      pButton
+      outlined
+      type="button"
+      aria-controls="question-form"
+      [attr.aria-expanded]="asking()"
+      (click)="asking.set(!asking())"
+    >
+      @if (asking()) {
+        <svg data-p-icon="chevron-up" [size]="14"></svg>
+      } @else {
+        <svg data-p-icon="chevron-down" [size]="14"></svg>
+      }
+      <span pButtonLabel>{{ t('applications.informationRequest.actions.request') }}</span>
+    </button>
+  </div>
+
+  @if (asking()) {
+    <form
+      id="question-form"
+      [formRoot]="questionForm"
+      class="mt-6 flex max-w-3xl flex-col gap-6 border-t border-surface pt-6"
+    >
+      <app-form-row
+        [label]="t('applications.informationRequest.fields.question')"
+        controlId="question"
+        [errors]="questionForm.question().errors()"
+      >
+        <textarea
+          pTextarea
+          fluid
+          autoResize
+          rows="3"
+          id="question"
+          aria-describedby="question-errors"
+          [attr.aria-invalid]="questionForm.question().invalid()"
+          [formField]="questionForm.question"
+        ></textarea>
+      </app-form-row>
+
+      <app-form-row
+        [label]="t('applications.informationRequest.fields.replyBy')"
+        controlId="reply-by"
+        [hint]="t('applications.informationRequest.hints.replyBy')"
+        [errors]="questionForm.lastDay().errors()"
+      >
+        <p-datepicker
+          inputId="reply-by"
+          showIcon
+          fluid
+          class="sm:w-1/2"
+          [minDate]="firstDay"
+          [maxDate]="lastDay"
+          [pt]="{
+            pcInputText: {
+              root: {
+                'aria-describedby': 'reply-by-hint reply-by-errors',
+                'aria-invalid': questionForm.lastDay().invalid(),
+              },
+            },
+          }"
+          [formField]="questionForm.lastDay"
+        />
+      </app-form-row>
+
+      <app-form-errors [errors]="questionForm().errors()" />
+      <div>
+        <button pButton outlined type="submit" [disabled]="questionForm().submitting()">
+          @if (questionForm().submitting()) {
+            <app-busy-icon />
+          } @else {
+            <svg data-p-icon="send" [size]="14"></svg>
+          }
+          <span pButtonLabel>{{ t('applications.informationRequest.actions.ask') }}</span>
+        </button>
+      </div>
+    </form>
+  }
+</ng-container>

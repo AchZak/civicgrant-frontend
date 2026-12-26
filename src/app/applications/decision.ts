@@ -30,11 +30,14 @@ export function outcomeKey(outcome: DecisionOutcome): string {
 }
 
 // The assessor's proposed amount is the obvious start for an approval.
-export function emptyDecision(proposedAmount: number | undefined): DecisionModel {
+export function emptyDecision(
+  eligible: boolean,
+  proposedAmount: number | undefined,
+): DecisionModel {
   return {
-    outcome: null,
+    outcome: eligible ? null : 'REJECTED',
     grantedAmount: proposedAmount ?? null,
-    rejectionGround: null,
+    rejectionGround: eligible ? null : 'INELIGIBLE',
     motivation: '',
   };
 }

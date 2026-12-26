@@ -1,62 +1,169 @@
 <ng-container *transloco="let t">
   @if (call.hasValue()) {
     @let fundingCall = call.value();
+    @let state = stateOf(fundingCall);
     <app-page-header
+      backLink="/funding-calls"
+      [backLabel]="t('fundingCalls.detail.actions.backToList')"
       [heading]="fundingCall.title | localized"
       [headingLang]="localizedTextLang()"
       [intro]="fundingCall.reference"
     >
-      @if (user.isApplicant()) {
-        <button
-          pButton
-          type="button"
-          [disabled]="!acceptsApplications()"
-          [attr.aria-describedby]="acceptsApplications() ? null : 'call-not-open'"
-          (click)="apply(fundingCall.id)"
-        >
+      @if (canApply()) {
+        <button pButton type="button" (click)="apply(fundingCall.id)">
+          <svg data-p-icon="file-plus" [size]="14"></svg>
           <span pButtonLabel>{{ t('fundingCalls.detail.actions.apply') }}</span>
         </button>
       }
-      @if (user.isStaff()) {
-        <a pButton routerLink="/applications" [queryParams]="{ fundingCallId: fundingCall.id }">
-          <span pButtonLabel>{{ t('fundingCalls.detail.actions.applications') }}</span>
+      @if (user.isProgrammeManager() && state === 'UPCOMING') {
+        <a pButton outlined routerLink="edit">
+          <svg data-p-icon="pencil" [size]="14"></svg>
+          <span pButtonLabel>{{ t('fundingCalls.detail.actions.edit') }}</span>
         </a>
       }
+      <div slot="below" class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <app-funding-call-status-tag [state]="state" />
+        <app-funding-call-time-left [call]="fundingCall" />
+        @if (user.isStaff() && state !== 'UPCOMING') {
+          <a
+            routerLink="/applications"
+            [queryParams]="{ fundingCallId: fundingCall.id, status: 'ALL' }"
+            class="flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+          >
+            <svg data-p-icon="list" [size]="14"></svg>
+            {{ t('fundingCalls.detail.actions.applications') }}
+          </a>
+        }
+        @if (localizedTextLang()) {
+          <p class="flex items-center gap-1.5 text-sm text-muted-color">
+            <svg data-p-icon="language" [size]="14"></svg>
+            {{ t('fundingCalls.detail.publishedLanguages') }}
+          </p>
+        }
+      </div>
     </app-page-header>
+    <app-page-body>
+      @if (user.isApplicant() && state !== 'OPEN') {
+        <app-notice class="mb-6">
+          @switch (state) {
+            @case ('UPCOMING') {
+              {{
+                t('fundingCalls.detail.notOpenYet', {
+                  day: (fundingCall.opensAt | brusselsDate: 'date'),
+                })
+              }}
+            }
+            @case ('BUDGET_USED_UP') {
+              {{ t('fundingCalls.detail.budgetUsedUp') }}
+            }
+            @case ('CLOSED') {
+              {{
+                t('fundingCalls.detail.closed', {
+                  day: (fundingCall.closesAt | lastDay | brusselsDate: 'date'),
+                })
+              }}
+            }
+          }
+        </app-notice>
+      }
 
-    @if (!acceptsApplications()) {
-      <p-message id="call-not-open" severity="info" class="mb-8">{{
-        t('fundingCalls.detail.notOpen')
-      }}</p-message>
-    }
-
-    <div class="flex flex-col gap-6">
-      <p-card>
-        <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-3">
-          <div app-detail [label]="t('fundingCalls.fields.opensAt')">
+      <app-panel flush>
+        <dl class="grid gap-px bg-surface-200 sm:grid-cols-3">
+          <div
+            app-detail
+            prominent
+            class="bg-surface-0 px-5 py-4"
+            [label]="t('fundingCalls.fields.opensAt')"
+          >
             {{ fundingCall.opensAt | brusselsDate: 'date' }}
           </div>
-          <div app-detail [label]="t('fundingCalls.fields.lastDay')">
+          <div
+            app-detail
+            prominent
+            class="bg-surface-0 px-5 py-4"
+            [label]="t('fundingCalls.fields.lastDay')"
+          >
             {{ fundingCall.closesAt | lastDay | brusselsDate: 'date' }}
           </div>
-          <div app-detail [label]="t('fundingCalls.fields.maxAmountPerApplication')">
+          <div
+            app-detail
+            prominent
+            class="bg-surface-0 px-5 py-4"
+            [label]="t('fundingCalls.fields.maxAmountPerApplication')"
+          >
             {{ fundingCall.maxAmountPerApplication | money }}
           </div>
         </dl>
-      </p-card>
+      </app-panel>
 
-      <section aria-labelledby="budget-heading">
-        <p-card>
-          <h2 id="budget-heading" class="mb-4 text-lg font-semibold">
-            {{ t('fundingCalls.detail.sections.budget') }}
-          </h2>
-          <app-funding-call-budget [call]="fundingCall" />
-        </p-card>
-      </section>
-    </div>
-  } @else if (call.error(); as error) {
-    <app-load-error [error]="error" />
+      <div class="mt-6 grid items-start gap-6 lg:grid-cols-3">
+        <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
+          <app-panel
+            headingId="purpose-heading"
+            [heading]="t('fundingCalls.detail.sections.purpose')"
+          >
+            <p class="leading-relaxed whitespace-pre-line" [attr.lang]="localizedTextLang()">
+              {{ fundingCall.purpose | localized }}
+            </p>
+          </app-panel>
+
+          <app-panel
+            headingId="conditions-heading"
+            [heading]="t('fundingCalls.detail.sections.conditions')"
+          >
+            <app-funding-call-conditions [conditions]="fundingCall.conditions" />
+          </app-panel>
+        </div>
+
+        <div class="flex min-w-0 flex-col gap-6">
+          <app-panel
+            headingId="budget-heading"
+            [heading]="t('fundingCalls.detail.sections.budget')"
+          >
+            <app-funding-call-budget-meter [call]="fundingCall" />
+            <dl class="mt-6 grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+              <div app-detail [label]="t('fundingCalls.fields.committedBudget')">
+                {{ fundingCall.committedBudget | money }}
+              </div>
+              <div app-detail [label]="t('fundingCalls.fields.remainingBudget')">
+                {{ fundingCall.remainingBudget | money }}
+              </div>
+              <div app-detail [label]="t('fundingCalls.fields.totalBudget')">
+                {{ fundingCall.totalBudget | money }}
+              </div>
+            </dl>
+          </app-panel>
+
+          @if (canApply()) {
+            <app-panel
+              headingId="steps-heading"
+              [heading]="t('fundingCalls.detail.sections.steps')"
+            >
+              <ol class="grid gap-6 sm:grid-cols-3 lg:grid-cols-1">
+                @for (step of steps; track step) {
+                  <li class="flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      class="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary-50 text-sm font-semibold text-primary"
+                      >{{ $index + 1 }}</span
+                    >
+                    <div class="text-sm">
+                      <h3 class="mt-1 font-semibold text-surface-900">
+                        {{ t(step + '.heading') }}
+                      </h3>
+                      <p class="mt-1 text-muted-color">{{ t(step + '.text') }}</p>
+                    </div>
+                  </li>
+                }
+              </ol>
+            </app-panel>
+          }
+        </div>
+      </div>
+    </app-page-body>
+  } @else if (call.error()) {
+    <app-page-body><app-load-error [resource]="call" /></app-page-body>
   } @else {
-    <p-skeleton width="24rem" height="2rem" />
+    <app-page-skeleton />
   }
 </ng-container>

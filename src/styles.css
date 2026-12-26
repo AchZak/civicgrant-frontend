@@ -1,3 +1,8 @@
+@import '@fontsource-variable/public-sans';
 @import 'tailwindcss' source('./app');
 @import 'tailwindcss-primeui';
 @source './index.html';
+
+@theme {
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+}

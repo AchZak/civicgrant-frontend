@@ -33,5 +33,6 @@ async function start(): Promise<void> {
 
 start().catch((error: unknown) => {
   console.error(error);
-  document.body.textContent = unavailable[language];
+  document.getElementById('app-spinner')?.remove();
+  (document.getElementById('app-loading') ?? document.body).textContent = unavailable[language];
 });

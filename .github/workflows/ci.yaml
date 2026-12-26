@@ -61,6 +61,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Nothing else runs the demo, so this is where a change that breaks it shows up.
+      - name: Build the demo
+        run: npm run build:demo
+
       # release.yaml deploys this same artifact to prd, so it's kept for the repository's maximum.
       - name: Keep the build for the deployments
         if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
@@ -68,6 +72,15 @@ jobs:
         with:
           name: site
           path: dist/civicgrant-frontend/browser
+          retention-days: 90
+
+      # deploy-demo.yaml puts this one online, when someone starts it.
+      - name: Keep the demo
+        if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: demo
+          path: dist/civicgrant-demo/browser
           retention-days: 90
 
   end-to-end:

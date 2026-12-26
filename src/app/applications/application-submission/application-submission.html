@@ -10,10 +10,15 @@
     [attr.aria-describedby]="obstacleKey() === undefined ? null : 'submit-obstacle'"
     (click)="confirmSubmission()"
   >
+    @if (submitting()) {
+      <app-busy-icon />
+    } @else {
+      <svg data-p-icon="send" [size]="14"></svg>
+    }
     <span pButtonLabel>{{ t('applications.submission.actions.submit') }}</span>
   </button>
   @if (problemKey(); as key) {
-    <p-message severity="error" class="mt-4">{{ t(key) }}</p-message>
+    <app-notice severity="error" class="mt-4">{{ t(key) }}</app-notice>
   }
 </ng-container>
 <p-confirmdialog />

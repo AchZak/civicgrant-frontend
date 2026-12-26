@@ -6,8 +6,15 @@ import {
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideRouter, TitleStrategy, withComponentInputBinding } from '@angular/router';
+import {
+  provideRouter,
+  TitleStrategy,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+  withRouterConfig,
+} from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
+import { ConfirmationService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
 import { API_BASE_URL, apiBaseUrlInterceptor } from './api/api-base-url';
 import { routes } from './app.routes';
@@ -29,7 +36,13 @@ export function appConfig(
   return {
     providers: [
       provideBrowserGlobalErrorListeners(),
-      provideRouter(routes, withComponentInputBinding()),
+      provideRouter(
+        routes,
+        withComponentInputBinding(),
+        withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+        // Staying on a page after the browser's back button keeps the history as it was.
+        withRouterConfig({ canceledNavigationResolution: 'computed' }),
+      ),
       { provide: TitleStrategy, useExisting: TranslatedTitleStrategy },
       provideHttpClient(
         // Fetch, Angular's default, can't report upload progress.
@@ -50,8 +63,12 @@ export function appConfig(
       }),
       provideAppInitializer(() => inject(CurrentLanguage).use(language)),
       provideAppInitializer(() => inject(CurrentUser).load()),
+      ConfirmationService,
       providePrimeNG({
         license: config.primeUiLicenseKey,
+        // A panel clips what sticks out of it, so menus and calendars open on the body.
+        overlayAppendTo: 'body',
+        pt: { dialog: { root: { class: 'mx-4 max-w-lg' } } },
         theme: {
           preset: civicGrantPreset,
           options: {

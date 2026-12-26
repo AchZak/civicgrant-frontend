@@ -1,17 +1,26 @@
 {
   "common": {
     "actions": {
-      "backToStart": "Terug naar de startpagina"
+      "backToStart": "Terug naar de startpagina",
+      "tryAgain": "Opnieuw proberen"
     },
     "answers": {
       "yes": "Ja",
       "no": "Nee"
+    },
+    "pages": {
+      "label": "Pagina's",
+      "rowsPerPage": "Rijen per pagina",
+      "range": "{{ first }}–{{ last }} van {{ total }}",
+      "pastTheEnd": "Op deze pagina staat niets meer.",
+      "toFirst": "Naar de eerste pagina"
     }
   },
   "layout": {
     "shell": {
       "actions": {
-        "skipToMain": "Naar de hoofdinhoud"
+        "skipToMain": "Naar de hoofdinhoud",
+        "sourceCode": "Broncode op GitHub"
       },
       "navigation": {
         "allApplications": "Aanvragen",
@@ -20,7 +29,8 @@
       },
       "ariaLabels": {
         "navigation": "Hoofdmenu"
-      }
+      },
+      "footer": "Demoproject voor een fictieve Belgische overheid."
     },
     "languageSwitch": {
       "ariaLabels": {
@@ -32,6 +42,14 @@
         "signOut": "Afmelden"
       }
     },
+    "unsavedChanges": {
+      "confirm": {
+        "heading": "Weggaan zonder op te slaan?",
+        "message": "Uw wijzigingen op deze pagina zijn nog niet opgeslagen. Als u weggaat, gaan ze verloren.",
+        "accept": "Pagina verlaten",
+        "reject": "Op deze pagina blijven"
+      }
+    },
     "notFound": {
       "title": "Pagina niet gevonden",
       "heading": "Pagina niet gevonden",
@@ -40,15 +58,21 @@
     "noAccess": {
       "title": "Geen toegang",
       "heading": "Geen toegang",
-      "intro": "Uw account heeft niet de rol die deze pagina vraagt. Denkt u dat dat niet klopt, neem dan contact op met de administratie."
+      "intro": "Uw account heeft niet de rol die deze pagina vraagt. Denkt u dat dat niet klopt, neem dan contact op met de administratie.",
+      "introWithoutRole": "Uw account heeft nog geen rol in CivicGrant. Neem contact op met de administratie, of meld u af om een andere account te gebruiken."
     }
   },
   "fundingCalls": {
     "fields": {
       "title": "Projectoproep",
       "reference": "Referentie",
+      "status": "Status",
       "titleNl": "Titel in het Nederlands",
       "titleFr": "Titel in het Frans",
+      "purposeNl": "Doel in het Nederlands",
+      "purposeFr": "Doel in het Frans",
+      "conditionNl": "Voorwaarde in het Nederlands",
+      "conditionFr": "Voorwaarde in het Frans",
       "opensAt": "Aanvragen mogelijk vanaf",
       "lastDay": "Uiterste indiendatum",
       "totalBudget": "Totaalbudget",
@@ -58,64 +82,133 @@
     },
     "hints": {
       "reference": "Hoofdletters, cijfers en koppeltekens, bijvoorbeeld GRN-2027. Elke referentie kan maar één keer gebruikt worden.",
-      "firstDay": "Vanaf middernacht bij het begin van deze dag, Brusselse tijd.",
-      "lastDay": "Tot middernacht aan het einde van deze dag, Brusselse tijd."
+      "purpose": "Wat de oproep steunt, en waarom. Aanvragers lezen dit eerst.",
+      "conditions": "Hoogstens tien voorwaarden, elk in één korte zin: waaraan moet de aanvrager of het project voldoen? Aanvragers lezen ze op de pagina van de oproep, en een dossierbehandelaar gaat voor elke voorwaarde na of eraan voldaan is. Dat alleen organisaties zonder winstoogmerk kunnen indienen, hoeft u niet te vermelden.",
+      "submissionPeriod": "Van middernacht bij het begin van de eerste dag tot middernacht aan het einde van de laatste dag, Brusselse tijd."
     },
     "validation": {
       "referenceRequired": "Vul de referentie in.",
       "titleRequired": "Vul de titel in.",
+      "purposeRequired": "Vul het doel in.",
+      "conditionRequired": "Vul de voorwaarde in.",
       "firstDayRequired": "Kies de eerste dag.",
       "lastDayRequired": "Kies de uiterste indiendatum.",
+      "lastDayNotAfterFirstDay": "De uiterste indiendatum moet na de eerste dag liggen.",
       "totalBudgetRequired": "Vul het totaalbudget in.",
       "maxAmountPerApplicationRequired": "Vul het maximumbedrag per aanvraag in."
+    },
+    "status": {
+      "open": "Open voor aanvragen",
+      "budgetUsedUp": "Budget uitgeput",
+      "upcoming": "Nog niet open",
+      "closed": "Afgesloten"
+    },
+    "timeLeft": {
+      "opens": "Opent {{ when }}",
+      "closes": "Sluit {{ when }}"
     },
     "list": {
       "open": {
         "title": "Open projectoproepen",
         "heading": "Open projectoproepen",
-        "intro": "Kies een projectoproep om de voorwaarden te lezen en een aanvraag in te dienen."
+        "intro": "Een aanvraag hoort altijd bij een projectoproep. Kies er een om de voorwaarden te lezen en uw aanvraag te starten."
       },
       "all": {
         "title": "Projectoproepen",
         "heading": "Projectoproepen",
         "intro": "Alle projectoproepen: open, nog niet open en afgesloten.",
-        "managerIntro": "Alle projectoproepen: open, nog niet open en afgesloten. Een oproep die u lanceert, staat bij Nog niet open tot de eerste dag."
+        "managerIntro": "Alle projectoproepen: open, nog niet open en afgesloten. Een oproep die u lanceert, staat op Nog niet open tot de eerste dag."
       },
       "sections": {
-        "open": "Open voor aanvragen",
-        "upcoming": "Nog niet open",
-        "closed": "Afgesloten"
+        "open": "Open voor aanvragen"
       },
       "empty": {
+        "all": "Er zijn nog geen projectoproepen.",
         "open": "Er zijn momenteel geen open projectoproepen.",
         "upcoming": "Er staat geen projectoproep gepland.",
         "closed": "Er is nog geen projectoproep afgesloten."
       },
+      "filter": {
+        "allStatuses": "Alle statussen",
+        "ongoing": "Lopend"
+      },
+      "applicationPeriod": "Aanvragen mogelijk",
+      "fromDay": "Vanaf {{ day }}",
+      "untilDay": "Tot en met {{ day }}",
+      "maxPerApplication": "Max. per aanvraag",
+      "ofTotalBudget": "van {{ total }}",
       "actions": {
         "openCall": "Projectoproep lanceren"
       }
     },
     "detail": {
       "title": "Projectoproep",
-      "notOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
+      "notOpenYet": "Deze projectoproep is nog niet open. U kunt een aanvraag indienen vanaf {{ day }}.",
+      "budgetUsedUp": "Het budget van deze projectoproep is uitgeput. De oproep aanvaardt geen aanvragen meer.",
+      "closed": "Deze projectoproep is afgesloten. De uiterste indiendatum was {{ day }}.",
+      "publishedLanguages": "Alleen gepubliceerd in het Nederlands en het Frans",
+      "nonProfitsOnly": "Alleen organisaties zonder winstoogmerk kunnen een aanvraag indienen: verenigingen en stichtingen. De voorwaarden van deze oproep:",
       "sections": {
-        "budget": "Budget"
+        "purpose": "Waarvoor dient deze oproep",
+        "conditions": "Wie kan een aanvraag indienen",
+        "budget": "Budget",
+        "steps": "Zo dient u een aanvraag in"
+      },
+      "steps": {
+        "draft": {
+          "heading": "Bereid uw aanvraag voor",
+          "text": "Kies uw organisatie en beschrijf uw project. U kunt een concept opslaan en later verder afwerken."
+        },
+        "submission": {
+          "heading": "Voeg bijlagen toe en dien in",
+          "text": "Voeg uw bijlagen toe als pdf en dien de aanvraag in, ten laatste op de uiterste indiendatum."
+        },
+        "decision": {
+          "heading": "Volg de beslissing op",
+          "text": "U volgt de status online en krijgt een e-mail zodra er een beslissing is."
+        }
       },
       "actions": {
         "apply": "Aanvraag starten",
-        "applications": "Aanvragen voor deze oproep"
+        "applications": "Ingediende aanvragen bekijken",
+        "edit": "Projectoproep wijzigen",
+        "backToList": "Terug naar de projectoproepen"
       },
       "ariaLabels": {
         "budgetMeter": "Reeds toegekend budget",
         "budgetMeterValue": "{{ committed }} van {{ total }}"
       }
     },
+    "form": {
+      "sections": {
+        "content": "Titel en doel",
+        "conditions": "Voorwaarden",
+        "periodAndBudget": "Periode en budget"
+      },
+      "condition": "Voorwaarde {{ number }}",
+      "actions": {
+        "addCondition": "Voorwaarde toevoegen",
+        "removeCondition": "Verwijderen"
+      },
+      "ariaLabels": {
+        "removeCondition": "Voorwaarde {{ number }} verwijderen"
+      }
+    },
     "new": {
       "title": "Projectoproep lanceren",
       "heading": "Projectoproep lanceren",
-      "intro": "De oproep aanvaardt aanvragen van de eerste tot de laatste dag, Brusselse tijd. Eens ze gelanceerd is, kan ze niet meer gewijzigd worden.",
+      "intro": "De oproep aanvaardt aanvragen van de eerste tot de laatste dag, Brusselse tijd. Tot de eerste dag kunt u ze nog wijzigen.",
       "actions": {
         "open": "Projectoproep lanceren"
+      }
+    },
+    "edit": {
+      "title": "Projectoproep wijzigen",
+      "heading": "Projectoproep wijzigen",
+      "intro": "U kunt {{ reference }} wijzigen tot de eerste dag. Alleen de referentie blijft zoals ze is.",
+      "actions": {
+        "save": "Wijzigingen opslaan",
+        "backToCall": "Terug naar de projectoproep"
       }
     }
   },
@@ -126,7 +219,7 @@
       "legalForm": "Rechtsvorm"
     },
     "hints": {
-      "enterpriseNumber": "Zoals in de Kruispuntbank van Ondernemingen, bijvoorbeeld 0123.456.749."
+      "enterpriseNumber": "Bijvoorbeeld 0123.456.749, zoals in de Kruispuntbank van Ondernemingen."
     },
     "validation": {
       "enterpriseNumberRequired": "Vul het ondernemingsnummer in.",
@@ -161,7 +254,6 @@
       "totalProjectBudget": "Totale projectbegroting",
       "language": "Taal van het project",
       "status": "Status",
-      "createdAt": "Aangemaakt op",
       "submittedAt": "Ingediend op",
       "updatedAt": "Laatst gewijzigd"
     },
@@ -177,6 +269,7 @@
     "status": {
       "draft": "Concept",
       "submitted": "Ingediend",
+      "informationRequested": "Informatie gevraagd",
       "assessed": "Beoordeeld",
       "approved": "Goedgekeurd",
       "rejected": "Afgewezen",
@@ -205,6 +298,9 @@
       "created": "Aanvraag aangemaakt",
       "submitted": "Aanvraag ingediend",
       "receiptEmailed": "Ontvangstbevestiging per e-mail verstuurd",
+      "informationRequested": "Ontbrekende informatie gevraagd",
+      "informationRequestEmailed": "Aanvrager per e-mail verwittigd van de vraag",
+      "informationProvided": "Antwoord van de aanvrager ontvangen",
       "assessed": "Aanvraag beoordeeld",
       "approved": "Aanvraag goedgekeurd",
       "rejected": "Aanvraag afgewezen",
@@ -224,15 +320,19 @@
       "all": {
         "title": "Aanvragen",
         "heading": "Aanvragen",
+        "introWaiting": "Aanvragen worden behandeld in de volgorde waarin ze zijn ingediend: de langst wachtende eerst.",
         "intro": "Ingediende aanvragen, de laatst gewijzigde eerst.",
-        "empty": "Er zijn nog geen ingediende aanvragen."
+        "empty": "Er zijn nog geen ingediende aanvragen.",
+        "emptyFilter": "Er zijn geen aanvragen die aan deze filters voldoen."
       },
       "filter": {
-        "status": "Status",
+        "status": "Status van de aanvraag",
         "allStatuses": "Alle statussen",
+        "toAssess": "Te beoordelen",
         "fundingCall": "Projectoproep",
         "allFundingCalls": "Alle projectoproepen"
       },
+      "replyBy": "Antwoorden tot en met {{ date }}",
       "actions": {
         "newApplication": "Nieuwe aanvraag"
       }
@@ -240,42 +340,58 @@
     "new": {
       "title": "Nieuwe aanvraag",
       "heading": "Nieuwe aanvraag",
-      "forCall": {
-        "before": "Voor de projectoproep",
-        "after": "."
-      },
-      "noCall": "Kies eerst een projectoproep.",
+      "intro": "Een aanvraag hoort altijd bij een projectoproep. Kies de oproep die bij uw project past.",
       "organisationFirst": "Kies eerst uw organisatie.",
       "afterSaving": "Zodra het concept is opgeslagen, kunt u bijlagen toevoegen en de aanvraag indienen.",
       "sections": {
+        "fundingCall": "Kies een projectoproep",
         "organisation": "1. Uw organisatie",
         "project": "2. Uw project"
       },
       "actions": {
+        "chooseAnotherCall": "Andere projectoproep kiezen",
         "saveDraft": "Opslaan als concept"
       }
     },
     "detail": {
       "title": "Aanvraag",
+      "budgetUsedUp": "Het budget van de projectoproep is uitgeput. U kunt dit concept nog lezen, maar niet meer wijzigen of indienen.",
       "submitted": "Uw aanvraag is ingediend. U vindt hier haar status en later de beslissing.",
       "saved": "Uw wijzigingen zijn opgeslagen.",
       "sections": {
         "proposal": "Uw project",
         "documents": "Bijlagen",
+        "informationRequest": "Ontbrekende informatie",
         "submission": "Indienen",
         "assessment": "Beoordeling",
         "decision": "Beslissing",
+        "appeal": "Niet akkoord met de beslissing?",
         "overview": "Overzicht",
         "history": "Historiek"
       },
       "actions": {
         "save": "Wijzigingen opslaan",
-        "reload": "Aanvraag opnieuw laden"
+        "reload": "Aanvraag opnieuw laden",
+        "backToList": "Terug naar de aanvragen"
+      }
+    },
+    "progress": {
+      "stages": {
+        "draft": "Concept",
+        "submission": "Indiening",
+        "assessment": "Beoordeling",
+        "decision": "Beslissing"
+      },
+      "current": "Bezig",
+      "waiting": "Wacht op antwoord",
+      "upcoming": "Nog niet gestart",
+      "ariaLabels": {
+        "stages": "Voortgang van de aanvraag"
       }
     },
     "documents": {
       "empty": "Nog geen bijlagen toegevoegd.",
-      "hint": "Telkens één pdf-bestand van hoogstens 10 MB.",
+      "hint": "Tot 10 pdf-bestanden van elk hoogstens 10 MB, één per keer.",
       "invalidFileSize": {
         "summary": "{0} is te groot.",
         "detail": "Een document mag hoogstens {0} zijn."
@@ -292,25 +408,57 @@
         "download": "{{ fileName }} downloaden",
         "remove": "{{ fileName }} verwijderen",
         "uploadProgress": "Voortgang van de upload"
+      },
+      "confirm": {
+        "heading": "Deze bijlage verwijderen?",
+        "message": "{{ fileName }} wordt uit de aanvraag verwijderd. U kunt het bestand later opnieuw toevoegen.",
+        "accept": "Verwijderen",
+        "reject": "Behouden"
       }
     },
     "submission": {
-      "intro": "Na het indienen beoordeelt een dossierbehandelaar de aanvraag en beslist een beslissingsnemer erover. U volgt de status hier op.",
-      "callNotOpen": "Deze projectoproep aanvaardt momenteel geen aanvragen.",
+      "intro": "Na het indienen beoordeelt een dossierbehandelaar de aanvraag en beslist een beslissingsnemer erover. Ontbreekt er iets, dan kan de dossierbehandelaar het u vragen. U volgt de status hier op.",
       "saveFirst": "Sla uw wijzigingen op voor u indient.",
       "actions": {
         "submit": "Aanvraag indienen"
       },
       "confirm": {
         "heading": "De aanvraag indienen?",
-        "message": "Na het indienen kunt u de aanvraag en haar bijlagen niet meer wijzigen.",
+        "message": "Na het indienen kunt u de aanvraag en haar bijlagen niet meer wijzigen, tenzij we u ontbrekende informatie vragen.",
         "accept": "Indienen",
         "reject": "Nog niet"
+      }
+    },
+    "informationRequest": {
+      "askIntro": "Ontbreekt er iets in deze aanvraag? Vraag het aan de aanvrager voor u ze beoordeelt. Dat kan maar één keer, dus vermeld alles wat u nodig hebt.",
+      "awaited": "De aanvraag kan beoordeeld worden zodra de aanvrager geantwoord heeft, of zodra deze datum voorbij is.",
+      "unanswered": "Er is geen antwoord ontvangen.",
+      "replyIntro": "De dossierbehandelaar heeft dit nodig om uw aanvraag te beoordelen. Voeg eerst de gevraagde documenten toe en verstuur dan uw antwoord. U kunt maar één keer antwoorden, en de rest van uw aanvraag blijft zoals u ze hebt ingediend.",
+      "overdue": "De datum is voorbij, maar u kunt nog antwoorden zolang uw aanvraag niet beoordeeld is.",
+      "fields": {
+        "question": "Vraag",
+        "requestedAt": "Gevraagd op",
+        "replyBy": "Antwoorden tot en met",
+        "documents": "Extra bijlagen",
+        "answer": "Antwoord",
+        "repliedAt": "Beantwoord op"
+      },
+      "hints": {
+        "replyBy": "Tussen 7 en 30 dagen vanaf vandaag. Na deze dag kunt u de aanvraag zonder antwoord beoordelen."
+      },
+      "validation": {
+        "lastDayRequired": "Kies de laatste dag om te antwoorden."
+      },
+      "actions": {
+        "request": "Informatie vragen",
+        "ask": "Vraag versturen",
+        "reply": "Antwoord versturen"
       }
     },
     "assessment": {
       "fields": {
         "eligible": "Komt in aanmerking",
+        "conditions": "Voorwaarden van de projectoproep",
         "recommendation": "Advies",
         "proposedAmount": "Voorgesteld bedrag",
         "comment": "Toelichting",
@@ -319,8 +467,12 @@
       "hints": {
         "proposedAmount": "Hoogstens het gevraagde bedrag, {{ amount }}."
       },
+      "conditionCheck": {
+        "met": "Voldaan",
+        "notMet": "Niet voldaan"
+      },
       "validation": {
-        "eligibleRequired": "Geef aan of de aanvraag in aanmerking komt.",
+        "conditionCheckRequired": "Geef aan of de aanvraag aan deze voorwaarde voldoet.",
         "recommendationRequired": "Kies een advies.",
         "proposedAmountRequired": "Vul het voorgestelde bedrag in."
       },
@@ -355,6 +507,47 @@
         "accept": "Beslissing registreren",
         "reject": "Nog niet"
       }
+    },
+    "appeal": {
+      "deadline": "U kunt de Raad van State vragen deze beslissing te vernietigen. Dien uw beroep in binnen 60 dagen na de kennisgeving van de beslissing, op een van deze manieren:",
+      "byPost": "per aangetekende brief aan de Raad van State, Griffie van de afdeling Bestuursrechtspraak, Wetenschapsstraat 33, 1040 Brussel;",
+      "online": "elektronisch, via",
+      "scope": "De Raad van State gaat na of de beslissing wettig is. Hij beslist niet zelf over uw aanvraag.",
+      "actions": {
+        "howItWorks": "Hoe u een beroep instelt"
+      }
+    }
+  },
+  "demo": {
+    "intro": "Demo met fictieve gegevens. Er wordt niets verstuurd en uw wijzigingen blijven in dit tabblad.",
+    "fields": {
+      "role": "Bekijken als"
+    },
+    "role": {
+      "applicant": "Aanvrager",
+      "assessor": "Dossierbehandelaar",
+      "decisionMaker": "Beslissingsnemer",
+      "programmeManager": "Programmabeheerder"
+    },
+    "hint": {
+      "applicant": "Mila dient aanvragen in voor twee organisaties. Start een aanvraag, dien een concept in of beantwoord een vraag.",
+      "assessor": "Beoordeel een ingediende aanvraag of vraag eerst ontbrekende informatie.",
+      "decisionMaker": "Keur een beoordeelde aanvraag goed of wijs ze af, met een motivering.",
+      "programmeManager": "Lanceer een projectoproep. Tot de eerste dag kunt u de oproep nog wijzigen."
+    },
+    "actions": {
+      "startAgain": "Opnieuw beginnen"
+    },
+    "startAgain": {
+      "confirm": {
+        "heading": "Demo opnieuw beginnen?",
+        "message": "Uw wijzigingen in de demo gaan verloren.",
+        "accept": "Opnieuw beginnen",
+        "reject": "Wijzigingen behouden"
+      }
+    },
+    "ariaLabels": {
+      "bar": "Demo"
     }
   },
   "problems": {
@@ -365,6 +558,7 @@
       "notTheApplicant": "Alleen wie deze aanvraag heeft aangemaakt, kan ze wijzigen.",
       "applicationNotDraft": "Deze aanvraag is ingediend en kan niet meer gewijzigd worden.",
       "fundingCallClosed": "Deze projectoproep is afgesloten.",
+      "fundingCallBudgetExhausted": "Het budget van deze projectoproep is uitgeput. De oproep aanvaardt geen aanvragen meer.",
       "submissionBeforeOpeningDate": "Deze projectoproep staat nog niet open voor aanvragen.",
       "submissionAfterClosingDate": "Deze projectoproep is afgesloten en aanvaardt geen aanvragen meer.",
       "supportingDocumentRequired": "Voeg minstens één pdf-document toe voor u indient.",
@@ -382,7 +576,9 @@
       "documentEmpty": "Dit bestand is leeg.",
       "documentTooLarge": "Een document mag hoogstens 10 MB zijn.",
       "documentNameInvalid": "De bestandsnaam is niet geldig. Geef het bestand een andere naam en probeer het opnieuw.",
-      "enterpriseNumberInvalidFormat": "Een ondernemingsnummer heeft 10 cijfers, zoals 0123.456.749.",
+      "tooManyDocuments": "U kunt hoogstens 10 documenten toevoegen. Verwijder er een als u een ander document wilt toevoegen.",
+      "documentAlreadyAttached": "Er is al een bijlage met deze naam. Verwijder die eerst, of geef het bestand een andere naam.",
+      "enterpriseNumberInvalidFormat": "Een ondernemingsnummer, zoals 0123.456.749, heeft 10 cijfers.",
       "enterpriseNumberInvalidChecksum": "Dit ondernemingsnummer is niet geldig. Controleer het op tikfouten.",
       "organisationNameRequired": "Vul de naam van de organisatie in.",
       "organisationNameTooLong": "De naam van de organisatie mag hoogstens 200 tekens lang zijn.",
@@ -390,6 +586,7 @@
       "schemaViolation": "Deze waarde is niet geldig.",
       "invalidInput": "Deze waarde is niet geldig.",
       "referencedResourceNotFound": "Dit bestaat niet meer. Laad de pagina opnieuw en probeer het opnieuw.",
+      "conditionChecksIncomplete": "Geef voor elke voorwaarde aan of de aanvraag eraan voldoet. Laad de pagina opnieuw als er een voorwaarde ontbreekt.",
       "assessmentCommentRequired": "Schrijf een toelichting bij de beoordeling.",
       "assessmentCommentTooLong": "De toelichting mag hoogstens 4.000 tekens lang zijn.",
       "approvalRecommendationRequiresEligibility": "Alleen een aanvraag die in aanmerking komt, kan een gunstig advies krijgen.",
@@ -397,6 +594,16 @@
       "proposedAmountExceedsRequested": "Het voorgestelde bedrag mag niet hoger zijn dan het gevraagde bedrag.",
       "conflictOfInterest": "U kunt een aanvraag die u zelf hebt ingediend niet beoordelen of erover beslissen.",
       "applicationNotSubmitted": "Deze aanvraag wacht niet meer op een beoordeling. Laad de pagina opnieuw om haar status te zien.",
+      "informationAlreadyRequested": "Voor deze aanvraag werd al informatie gevraagd, en dat kan maar één keer. Laad de pagina opnieuw om de vraag te zien.",
+      "informationStillAwaited": "De aanvrager kan de vraag nog beantwoorden. U kunt de aanvraag beoordelen zodra dat gebeurd is, of zodra de datum voorbij is.",
+      "questionRequired": "Schrijf uw vraag.",
+      "questionTooLong": "De vraag mag hoogstens 4.000 tekens lang zijn.",
+      "replyDateTooSoon": "Geef de aanvrager minstens 7 dagen om te antwoorden.",
+      "replyDateTooLate": "De laatste dag om te antwoorden mag hoogstens 30 dagen na vandaag liggen.",
+      "answerRequired": "Schrijf uw antwoord.",
+      "answerTooLong": "Het antwoord mag hoogstens 4.000 tekens lang zijn.",
+      "documentAlreadySubmitted": "Dit document hoort bij de aanvraag die u hebt ingediend en kan dus niet verwijderd worden.",
+      "informationNotAwaited": "Deze aanvraag wacht niet meer op een antwoord. Laad de pagina opnieuw om haar status te zien.",
       "motivationRequired": "Schrijf de motivering van de beslissing.",
       "motivationTooLong": "De motivering mag hoogstens 4.000 tekens lang zijn.",
       "ineligibleApplicationCannotBeApproved": "Deze aanvraag werd beoordeeld als niet in aanmerking komend, dus ze kan alleen afgewezen worden.",
@@ -407,10 +614,15 @@
       "applicationNotAssessed": "Deze aanvraag wacht niet meer op een beslissing. Laad de pagina opnieuw om haar status te zien.",
       "fundingCallReferenceInvalid": "Een referentie bestaat uit hoofdletters en cijfers in groepen, verbonden door één koppelteken, en telt hoogstens 30 tekens, bijvoorbeeld GRN-2027.",
       "fundingCallReferenceTaken": "Een andere projectoproep heeft al deze referentie. Kies een andere.",
-      "translationMissing": "Vul de titel in het Nederlands en in het Frans in.",
+      "translationMissing": "Vul elke tekst in het Nederlands en in het Frans in.",
       "fundingCallTitleTooLong": "Een titel kan in elke taal hoogstens 200 tekens lang zijn.",
+      "fundingCallPurposeTooLong": "Een doel kan in elke taal hoogstens 2.000 tekens lang zijn.",
+      "eligibilityConditionRequired": "Vul minstens één voorwaarde in.",
+      "eligibilityConditionTooLong": "Een voorwaarde kan in elke taal hoogstens 500 tekens lang zijn.",
+      "tooManyEligibilityConditions": "Een projectoproep kan hoogstens tien voorwaarden hebben.",
       "submissionPeriodClosesBeforeOpening": "De uiterste indiendatum kan niet vóór de eerste dag liggen.",
       "fundingCallAlreadyClosed": "De uiterste indiendatum is al voorbij.",
+      "fundingCallAlreadyOpen": "Deze projectoproep is al open voor aanvragen en kan dus niet meer gewijzigd worden.",
       "totalBudgetNotPositive": "Het totaalbudget moet meer dan nul zijn.",
       "capPerApplicationNotPositive": "Het maximumbedrag per aanvraag moet meer dan nul zijn.",
       "capPerApplicationExceedsBudget": "Het maximumbedrag per aanvraag kan niet hoger zijn dan het totaalbudget."

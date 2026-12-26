@@ -1,19 +1,15 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { Plus } from '@primeicons/angular/plus';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
-import { Card } from 'primeng/card';
 import { CurrentUser } from '../../auth/current-user';
+import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
+import { defaultPageSize, pageOf, pageSizeOf } from '../../shared/paged-list/paging';
+import { Panel } from '../../shared/panel/panel';
 import { FundingCallCards } from '../funding-call-cards/funding-call-cards';
 import { FundingCallTable } from '../funding-call-table/funding-call-table';
-import { FundingCallStatus } from '../funding-calls-api';
-
-const sections: readonly { status: FundingCallStatus; heading: string }[] = [
-  { status: 'OPEN', heading: 'fundingCalls.list.sections.open' },
-  { status: 'UPCOMING', heading: 'fundingCalls.list.sections.upcoming' },
-  { status: 'CLOSED', heading: 'fundingCalls.list.sections.closed' },
-];
 
 const applicantTexts = {
   heading: 'fundingCalls.list.open.heading',
@@ -30,16 +26,18 @@ const managerTexts = {
   intro: 'fundingCalls.list.all.managerIntro',
 };
 
-// Applicants see the calls they can apply to; staff and programme managers follow every call,
-// the programme manager as cards with each call's budget.
+// Applicants choose a call to apply to, so they get cards; staff and programme managers compare
+// every call, so they get a table.
 @Component({
   imports: [
     RouterLink,
     TranslocoDirective,
     ButtonDirective,
     ButtonLabel,
-    Card,
+    Plus,
+    PageBody,
     PageHeader,
+    Panel,
     FundingCallCards,
     FundingCallTable,
   ],
@@ -47,8 +45,11 @@ const managerTexts = {
   templateUrl: './funding-call-list.html',
 })
 export class FundingCallList {
+  readonly status = input<string>();
+  readonly page = input(1, { transform: pageOf });
+  readonly pageSize = input(defaultPageSize, { transform: pageSizeOf });
+
   protected readonly user = inject(CurrentUser);
-  protected readonly sections = sections;
   protected readonly texts = computed(() => {
     if (this.user.isProgrammeManager()) {
       return managerTexts;

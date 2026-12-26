@@ -1,17 +1,26 @@
 {
   "common": {
     "actions": {
-      "backToStart": "Retour à la page d'accueil"
+      "backToStart": "Retour à la page d'accueil",
+      "tryAgain": "Réessayer"
     },
     "answers": {
       "yes": "Oui",
       "no": "Non"
+    },
+    "pages": {
+      "label": "Pages",
+      "rowsPerPage": "Lignes par page",
+      "range": "{{ first }}–{{ last }} sur {{ total }}",
+      "pastTheEnd": "Il n'y a plus rien sur cette page.",
+      "toFirst": "Aller à la première page"
     }
   },
   "layout": {
     "shell": {
       "actions": {
-        "skipToMain": "Aller au contenu principal"
+        "skipToMain": "Aller au contenu principal",
+        "sourceCode": "Code source sur GitHub"
       },
       "navigation": {
         "allApplications": "Demandes",
@@ -20,7 +29,8 @@
       },
       "ariaLabels": {
         "navigation": "Menu principal"
-      }
+      },
+      "footer": "Projet de démonstration pour une administration publique belge fictive."
     },
     "languageSwitch": {
       "ariaLabels": {
@@ -32,6 +42,14 @@
         "signOut": "Se déconnecter"
       }
     },
+    "unsavedChanges": {
+      "confirm": {
+        "heading": "Quitter sans enregistrer ?",
+        "message": "Vos modifications sur cette page ne sont pas encore enregistrées. Si vous quittez la page, elles seront perdues.",
+        "accept": "Quitter la page",
+        "reject": "Rester sur la page"
+      }
+    },
     "notFound": {
       "title": "Page introuvable",
       "heading": "Page introuvable",
@@ -40,15 +58,21 @@
     "noAccess": {
       "title": "Accès refusé",
       "heading": "Accès refusé",
-      "intro": "Votre compte n'a pas le rôle requis pour cette page. Si vous pensez qu'il devrait l'avoir, contactez l'administration."
+      "intro": "Votre compte n'a pas le rôle requis pour cette page. Si vous pensez qu'il devrait l'avoir, contactez l'administration.",
+      "introWithoutRole": "Votre compte n'a pas encore de rôle dans CivicGrant. Contactez l'administration, ou déconnectez-vous pour utiliser un autre compte."
     }
   },
   "fundingCalls": {
     "fields": {
       "title": "Appel à projets",
       "reference": "Référence",
+      "status": "Statut",
       "titleNl": "Titre en néerlandais",
       "titleFr": "Titre en français",
+      "purposeNl": "Objectif en néerlandais",
+      "purposeFr": "Objectif en français",
+      "conditionNl": "Condition en néerlandais",
+      "conditionFr": "Condition en français",
       "opensAt": "Introduction des demandes à partir du",
       "lastDay": "Date limite d'introduction des demandes",
       "totalBudget": "Budget total",
@@ -58,22 +82,36 @@
     },
     "hints": {
       "reference": "Majuscules, chiffres et traits d'union, par exemple GRN-2027. Chaque référence ne peut servir qu'une fois.",
-      "firstDay": "À partir de minuit au début de ce jour, heure de Bruxelles.",
-      "lastDay": "Jusqu'à minuit à la fin de ce jour, heure de Bruxelles."
+      "purpose": "Ce que l'appel soutient, et pourquoi. Les demandeurs lisent ceci en premier.",
+      "conditions": "Dix conditions au maximum, chacune en une phrase courte : à quoi le demandeur ou le projet doit-il satisfaire ? Les demandeurs les lisent sur la page de l'appel, et un agent traitant vérifie si chacune est remplie. Inutile de préciser que seules les organisations sans but lucratif peuvent introduire une demande.",
+      "submissionPeriod": "De minuit au début du premier jour à minuit à la fin du dernier jour, heure de Bruxelles."
     },
     "validation": {
       "referenceRequired": "Indiquez la référence.",
       "titleRequired": "Indiquez le titre.",
+      "purposeRequired": "Indiquez l'objectif.",
+      "conditionRequired": "Indiquez la condition.",
       "firstDayRequired": "Choisissez le premier jour.",
       "lastDayRequired": "Choisissez la date limite d'introduction des demandes.",
+      "lastDayNotAfterFirstDay": "La date limite d'introduction doit être postérieure au premier jour.",
       "totalBudgetRequired": "Indiquez le budget total.",
       "maxAmountPerApplicationRequired": "Indiquez le montant maximal par demande."
+    },
+    "status": {
+      "open": "Ouvert aux demandes",
+      "budgetUsedUp": "Budget épuisé",
+      "upcoming": "Pas encore ouvert",
+      "closed": "Clôturé"
+    },
+    "timeLeft": {
+      "opens": "Ouvre {{ when }}",
+      "closes": "Se clôture {{ when }}"
     },
     "list": {
       "open": {
         "title": "Appels à projets ouverts",
         "heading": "Appels à projets ouverts",
-        "intro": "Choisissez un appel à projets pour en lire les conditions et introduire une demande."
+        "intro": "Chaque demande est liée à un appel à projets. Choisissez-en un pour en lire les conditions et commencer votre demande."
       },
       "all": {
         "title": "Appels à projets",
@@ -82,40 +120,95 @@
         "managerIntro": "Tous les appels à projets : ouverts, pas encore ouverts et clôturés. Un appel que vous lancez figure parmi les appels pas encore ouverts jusqu'à son premier jour."
       },
       "sections": {
-        "open": "Ouverts aux demandes",
-        "upcoming": "Pas encore ouverts",
-        "closed": "Clôturés"
+        "open": "Ouverts aux demandes"
       },
       "empty": {
+        "all": "Il n'y a pas encore d'appel à projets.",
         "open": "Il n'y a pas d'appel à projets ouvert pour le moment.",
         "upcoming": "Aucun appel à projets n'est prévu.",
         "closed": "Aucun appel à projets n'est encore clôturé."
       },
+      "filter": {
+        "allStatuses": "Tous les statuts",
+        "ongoing": "En cours"
+      },
+      "applicationPeriod": "Introduction des demandes",
+      "fromDay": "À partir du {{ day }}",
+      "untilDay": "Jusqu'au {{ day }}",
+      "maxPerApplication": "Max. par demande",
+      "ofTotalBudget": "sur {{ total }}",
       "actions": {
         "openCall": "Lancer un appel à projets"
       }
     },
     "detail": {
       "title": "Appel à projets",
-      "notOpen": "Cet appel à projets n'accepte pas de demandes pour le moment.",
+      "notOpenYet": "Cet appel à projets n'est pas encore ouvert. Vous pourrez introduire une demande à partir du {{ day }}.",
+      "budgetUsedUp": "Le budget de cet appel à projets est épuisé. L'appel n'accepte plus de demandes.",
+      "closed": "Cet appel à projets est clôturé. La date limite d'introduction des demandes était le {{ day }}.",
+      "publishedLanguages": "Publié en néerlandais et en français uniquement",
+      "nonProfitsOnly": "Seules les organisations sans but lucratif peuvent introduire une demande : associations et fondations. Les conditions de cet appel :",
       "sections": {
-        "budget": "Budget"
+        "purpose": "À quoi sert cet appel",
+        "conditions": "Qui peut introduire une demande",
+        "budget": "Budget",
+        "steps": "Comment introduire une demande"
+      },
+      "steps": {
+        "draft": {
+          "heading": "Préparez votre demande",
+          "text": "Choisissez votre organisation et décrivez votre projet. Vous pouvez enregistrer un brouillon et le terminer plus tard."
+        },
+        "submission": {
+          "heading": "Joignez vos annexes et introduisez",
+          "text": "Joignez vos annexes au format PDF et introduisez la demande au plus tard à la date limite."
+        },
+        "decision": {
+          "heading": "Suivez la décision",
+          "text": "Vous suivez le statut en ligne et recevez un e-mail dès qu'une décision est prise."
+        }
       },
       "actions": {
         "apply": "Commencer une demande",
-        "applications": "Demandes pour cet appel"
+        "applications": "Voir les demandes introduites",
+        "edit": "Modifier l'appel à projets",
+        "backToList": "Retour aux appels à projets"
       },
       "ariaLabels": {
         "budgetMeter": "Budget déjà octroyé",
         "budgetMeterValue": "{{ committed }} sur {{ total }}"
       }
     },
+    "form": {
+      "sections": {
+        "content": "Titre et objectif",
+        "conditions": "Conditions",
+        "periodAndBudget": "Période et budget"
+      },
+      "condition": "Condition {{ number }}",
+      "actions": {
+        "addCondition": "Ajouter une condition",
+        "removeCondition": "Supprimer"
+      },
+      "ariaLabels": {
+        "removeCondition": "Supprimer la condition {{ number }}"
+      }
+    },
     "new": {
       "title": "Lancer un appel à projets",
       "heading": "Lancer un appel à projets",
-      "intro": "L'appel accepte des demandes du premier au dernier jour, heure de Bruxelles. Une fois lancé, il ne peut plus être modifié.",
+      "intro": "L'appel accepte des demandes du premier au dernier jour, heure de Bruxelles. Vous pouvez encore le modifier jusqu'à son premier jour.",
       "actions": {
         "open": "Lancer l'appel à projets"
+      }
+    },
+    "edit": {
+      "title": "Modifier l'appel à projets",
+      "heading": "Modifier l'appel à projets",
+      "intro": "Vous pouvez modifier {{ reference }} jusqu'à son premier jour. Seule la référence reste inchangée.",
+      "actions": {
+        "save": "Enregistrer les modifications",
+        "backToCall": "Retour à l'appel à projets"
       }
     }
   },
@@ -126,7 +219,7 @@
       "legalForm": "Forme juridique"
     },
     "hints": {
-      "enterpriseNumber": "Tel qu'inscrit à la Banque-Carrefour des Entreprises, par exemple 0123.456.749."
+      "enterpriseNumber": "Par exemple 0123.456.749, tel qu'inscrit à la Banque-Carrefour des Entreprises."
     },
     "validation": {
       "enterpriseNumberRequired": "Indiquez le numéro d'entreprise.",
@@ -161,7 +254,6 @@
       "totalProjectBudget": "Budget total du projet",
       "language": "Langue du projet",
       "status": "Statut",
-      "createdAt": "Date de création",
       "submittedAt": "Date d'introduction",
       "updatedAt": "Dernière mise à jour"
     },
@@ -177,6 +269,7 @@
     "status": {
       "draft": "Brouillon",
       "submitted": "Introduite",
+      "informationRequested": "Informations demandées",
       "assessed": "Évaluée",
       "approved": "Approuvée",
       "rejected": "Refusée",
@@ -205,6 +298,9 @@
       "created": "Demande créée",
       "submitted": "Demande introduite",
       "receiptEmailed": "Accusé de réception envoyé par e-mail",
+      "informationRequested": "Informations manquantes demandées",
+      "informationRequestEmailed": "Demandeur informé de la question par e-mail",
+      "informationProvided": "Réponse du demandeur reçue",
       "assessed": "Demande évaluée",
       "approved": "Demande approuvée",
       "rejected": "Demande refusée",
@@ -224,15 +320,19 @@
       "all": {
         "title": "Demandes",
         "heading": "Demandes",
+        "introWaiting": "Les demandes sont traitées dans l'ordre de leur introduction : celles qui attendent depuis le plus longtemps d'abord.",
         "intro": "Demandes introduites, les plus récemment modifiées d'abord.",
-        "empty": "Il n'y a pas encore de demande introduite."
+        "empty": "Il n'y a pas encore de demande introduite.",
+        "emptyFilter": "Aucune demande ne correspond à ces filtres."
       },
       "filter": {
-        "status": "Statut",
+        "status": "Statut de la demande",
         "allStatuses": "Tous les statuts",
+        "toAssess": "À évaluer",
         "fundingCall": "Appel à projets",
         "allFundingCalls": "Tous les appels à projets"
       },
+      "replyBy": "Réponse au plus tard le {{ date }}",
       "actions": {
         "newApplication": "Nouvelle demande"
       }
@@ -240,42 +340,58 @@
     "new": {
       "title": "Nouvelle demande",
       "heading": "Nouvelle demande",
-      "forCall": {
-        "before": "Pour l'appel à projets",
-        "after": "."
-      },
-      "noCall": "Choisissez d'abord un appel à projets.",
+      "intro": "Chaque demande est liée à un appel à projets. Choisissez celui qui correspond à votre projet.",
       "organisationFirst": "Choisissez d'abord votre organisation.",
       "afterSaving": "Une fois le brouillon enregistré, vous pourrez joindre des documents et introduire la demande.",
       "sections": {
+        "fundingCall": "Choisissez un appel à projets",
         "organisation": "1. Votre organisation",
         "project": "2. Votre projet"
       },
       "actions": {
+        "chooseAnotherCall": "Choisir un autre appel à projets",
         "saveDraft": "Enregistrer comme brouillon"
       }
     },
     "detail": {
       "title": "Demande",
+      "budgetUsedUp": "Le budget de l'appel à projets est épuisé. Vous pouvez encore lire ce brouillon, mais vous ne pouvez plus le modifier ni l'introduire.",
       "submitted": "Votre demande est introduite. Vous trouverez ici son statut et, plus tard, la décision.",
       "saved": "Vos modifications sont enregistrées.",
       "sections": {
         "proposal": "Votre projet",
         "documents": "Annexes",
+        "informationRequest": "Informations manquantes",
         "submission": "Introduire",
         "assessment": "Évaluation",
         "decision": "Décision",
+        "appeal": "Pas d'accord avec la décision ?",
         "overview": "Aperçu",
         "history": "Historique"
       },
       "actions": {
         "save": "Enregistrer les modifications",
-        "reload": "Recharger la demande"
+        "reload": "Recharger la demande",
+        "backToList": "Retour aux demandes"
+      }
+    },
+    "progress": {
+      "stages": {
+        "draft": "Brouillon",
+        "submission": "Introduction",
+        "assessment": "Évaluation",
+        "decision": "Décision"
+      },
+      "current": "En cours",
+      "waiting": "En attente de réponse",
+      "upcoming": "Pas encore commencé",
+      "ariaLabels": {
+        "stages": "Avancement de la demande"
       }
     },
     "documents": {
       "empty": "Aucune annexe jointe pour l'instant.",
-      "hint": "Un fichier PDF de 10 Mo au maximum à la fois.",
+      "hint": "Jusqu'à 10 fichiers PDF de 10 Mo au maximum chacun, un à la fois.",
       "invalidFileSize": {
         "summary": "{0} est trop volumineux.",
         "detail": "Un document peut faire au maximum {0}."
@@ -292,25 +408,57 @@
         "download": "Télécharger {{ fileName }}",
         "remove": "Supprimer {{ fileName }}",
         "uploadProgress": "Progression de l'envoi"
+      },
+      "confirm": {
+        "heading": "Supprimer cette annexe ?",
+        "message": "{{ fileName }} sera supprimé de la demande. Vous pourrez joindre le fichier à nouveau plus tard.",
+        "accept": "Supprimer",
+        "reject": "Conserver"
       }
     },
     "submission": {
-      "intro": "Après l'introduction, un agent traitant évalue la demande et un décideur statue sur celle-ci. Vous en suivez le statut ici.",
-      "callNotOpen": "Cet appel à projets n'accepte pas de demandes pour le moment.",
+      "intro": "Après l'introduction, un agent traitant évalue la demande et un décideur statue sur celle-ci. S'il manque quelque chose, l'agent traitant peut vous le demander. Vous en suivez le statut ici.",
       "saveFirst": "Enregistrez vos modifications avant d'introduire la demande.",
       "actions": {
         "submit": "Introduire la demande"
       },
       "confirm": {
         "heading": "Introduire la demande ?",
-        "message": "Une fois la demande introduite, vous ne pourrez plus la modifier ni changer ses annexes.",
+        "message": "Une fois la demande introduite, vous ne pourrez plus la modifier ni changer ses annexes, sauf si nous vous demandons des informations manquantes.",
         "accept": "Introduire",
         "reject": "Pas encore"
+      }
+    },
+    "informationRequest": {
+      "askIntro": "Manque-t-il quelque chose dans cette demande ? Interrogez le demandeur avant de l'évaluer. Vous ne pouvez le faire qu'une seule fois : mentionnez tout ce dont vous avez besoin.",
+      "awaited": "La demande pourra être évaluée dès que le demandeur aura répondu, ou une fois cette date passée.",
+      "unanswered": "Aucune réponse n'a été reçue.",
+      "replyIntro": "L'agent traitant en a besoin pour évaluer votre demande. Joignez d'abord les documents demandés, puis envoyez votre réponse. Vous ne pouvez répondre qu'une seule fois, et le reste de votre demande reste tel que vous l'avez introduit.",
+      "overdue": "La date est passée, mais vous pouvez encore répondre tant que votre demande n'a pas été évaluée.",
+      "fields": {
+        "question": "Question",
+        "requestedAt": "Date de la question",
+        "replyBy": "Date limite de réponse",
+        "documents": "Annexes supplémentaires",
+        "answer": "Réponse",
+        "repliedAt": "Date de la réponse"
+      },
+      "hints": {
+        "replyBy": "Entre 7 et 30 jours à partir d'aujourd'hui. Passé ce jour, vous pouvez évaluer la demande sans réponse."
+      },
+      "validation": {
+        "lastDayRequired": "Choisissez le dernier jour pour répondre."
+      },
+      "actions": {
+        "request": "Demander des informations",
+        "ask": "Envoyer la question",
+        "reply": "Envoyer la réponse"
       }
     },
     "assessment": {
       "fields": {
         "eligible": "Éligible",
+        "conditions": "Conditions de l'appel à projets",
         "recommendation": "Avis",
         "proposedAmount": "Montant proposé",
         "comment": "Commentaire",
@@ -319,8 +467,12 @@
       "hints": {
         "proposedAmount": "Au maximum le montant demandé, {{ amount }}."
       },
+      "conditionCheck": {
+        "met": "Remplie",
+        "notMet": "Non remplie"
+      },
       "validation": {
-        "eligibleRequired": "Indiquez si la demande est éligible.",
+        "conditionCheckRequired": "Indiquez si la demande remplit cette condition.",
         "recommendationRequired": "Choisissez un avis.",
         "proposedAmountRequired": "Indiquez le montant proposé."
       },
@@ -355,6 +507,47 @@
         "accept": "Enregistrer la décision",
         "reject": "Pas encore"
       }
+    },
+    "appeal": {
+      "deadline": "Vous pouvez demander au Conseil d'État d'annuler cette décision. Introduisez votre recours dans les 60 jours suivant la notification de la décision, de l'une de ces manières :",
+      "byPost": "par lettre recommandée au Conseil d'État, Greffe de la section du contentieux administratif, Rue de la Science 33, 1040 Bruxelles ;",
+      "online": "par voie électronique, via",
+      "scope": "Le Conseil d'État vérifie si la décision est légale. Il ne se prononce pas lui-même sur votre demande.",
+      "actions": {
+        "howItWorks": "Comment introduire un recours"
+      }
+    }
+  },
+  "demo": {
+    "intro": "Démo avec des données fictives. Rien n'est envoyé et vos modifications restent dans cet onglet.",
+    "fields": {
+      "role": "Voir en tant que"
+    },
+    "role": {
+      "applicant": "Demandeur",
+      "assessor": "Agent traitant",
+      "decisionMaker": "Décideur",
+      "programmeManager": "Gestionnaire de programme"
+    },
+    "hint": {
+      "applicant": "Mila introduit des demandes pour deux organisations. Commencez une demande, introduisez un brouillon ou répondez à une question.",
+      "assessor": "Évaluez une demande introduite ou demandez d'abord les informations manquantes.",
+      "decisionMaker": "Approuvez ou refusez une demande évaluée, avec une motivation.",
+      "programmeManager": "Lancez un appel à projets. Vous pouvez encore le modifier jusqu'à son premier jour."
+    },
+    "actions": {
+      "startAgain": "Recommencer"
+    },
+    "startAgain": {
+      "confirm": {
+        "heading": "Recommencer la démo ?",
+        "message": "Vos modifications dans la démo seront perdues.",
+        "accept": "Recommencer",
+        "reject": "Conserver mes modifications"
+      }
+    },
+    "ariaLabels": {
+      "bar": "Démo"
     }
   },
   "problems": {
@@ -365,6 +558,7 @@
       "notTheApplicant": "Seule la personne qui a créé cette demande peut la modifier.",
       "applicationNotDraft": "Cette demande a été introduite et ne peut plus être modifiée.",
       "fundingCallClosed": "Cet appel à projets est clôturé.",
+      "fundingCallBudgetExhausted": "Le budget de cet appel à projets est épuisé. L'appel n'accepte plus de demandes.",
       "submissionBeforeOpeningDate": "Cet appel à projets n'est pas encore ouvert.",
       "submissionAfterClosingDate": "Cet appel à projets est clôturé et n'accepte plus de demandes.",
       "supportingDocumentRequired": "Joignez au moins un document PDF avant d'introduire votre demande.",
@@ -382,7 +576,9 @@
       "documentEmpty": "Ce fichier est vide.",
       "documentTooLarge": "Un document peut faire au maximum 10 Mo.",
       "documentNameInvalid": "Le nom du fichier n'est pas valide. Renommez le fichier et réessayez.",
-      "enterpriseNumberInvalidFormat": "Un numéro d'entreprise compte 10 chiffres, par exemple 0123.456.749.",
+      "tooManyDocuments": "Vous pouvez joindre au maximum 10 documents. Supprimez-en un si vous voulez en joindre un autre.",
+      "documentAlreadyAttached": "Une annexe porte déjà ce nom. Supprimez-la d'abord, ou renommez le fichier.",
+      "enterpriseNumberInvalidFormat": "Un numéro d'entreprise, par exemple 0123.456.749, compte 10 chiffres.",
       "enterpriseNumberInvalidChecksum": "Ce numéro d'entreprise n'est pas valide. Vérifiez qu'il ne contient pas de faute de frappe.",
       "organisationNameRequired": "Indiquez le nom de l'organisation.",
       "organisationNameTooLong": "Le nom de l'organisation peut compter au maximum 200 caractères.",
@@ -390,6 +586,7 @@
       "schemaViolation": "Cette valeur n'est pas valide.",
       "invalidInput": "Cette valeur n'est pas valide.",
       "referencedResourceNotFound": "Cet élément n'existe plus. Rechargez la page et réessayez.",
+      "conditionChecksIncomplete": "Indiquez pour chaque condition si la demande la remplit. Rechargez la page s'il manque une condition.",
       "assessmentCommentRequired": "Rédigez un commentaire pour l'évaluation.",
       "assessmentCommentTooLong": "Le commentaire peut compter au maximum 4 000 caractères.",
       "approvalRecommendationRequiresEligibility": "Seule une demande éligible peut recevoir un avis favorable.",
@@ -397,6 +594,16 @@
       "proposedAmountExceedsRequested": "Le montant proposé ne peut pas dépasser le montant demandé.",
       "conflictOfInterest": "Vous ne pouvez pas évaluer une demande que vous avez introduite vous-même, ni statuer sur celle-ci.",
       "applicationNotSubmitted": "Cette demande n'attend plus d'évaluation. Rechargez la page pour voir son statut.",
+      "informationAlreadyRequested": "Des informations ont déjà été demandées pour cette demande, ce qui n'est possible qu'une seule fois. Rechargez la page pour voir la question.",
+      "informationStillAwaited": "Le demandeur peut encore répondre à la question. Vous pourrez évaluer la demande dès qu'il l'aura fait, ou une fois la date passée.",
+      "questionRequired": "Rédigez votre question.",
+      "questionTooLong": "La question peut compter au maximum 4 000 caractères.",
+      "replyDateTooSoon": "Laissez au demandeur au moins 7 jours pour répondre.",
+      "replyDateTooLate": "Le dernier jour pour répondre peut être fixé au maximum à 30 jours à partir d'aujourd'hui.",
+      "answerRequired": "Rédigez votre réponse.",
+      "answerTooLong": "La réponse peut compter au maximum 4 000 caractères.",
+      "documentAlreadySubmitted": "Ce document fait partie de la demande que vous avez introduite : il ne peut pas être supprimé.",
+      "informationNotAwaited": "Cette demande n'attend plus de réponse. Rechargez la page pour voir son statut.",
       "motivationRequired": "Rédigez la motivation de la décision.",
       "motivationTooLong": "La motivation peut compter au maximum 4 000 caractères.",
       "ineligibleApplicationCannotBeApproved": "Cette demande a été jugée non éligible : elle ne peut qu'être refusée.",
@@ -407,10 +614,15 @@
       "applicationNotAssessed": "Cette demande n'attend plus de décision. Rechargez la page pour voir son statut.",
       "fundingCallReferenceInvalid": "Une référence se compose de majuscules et de chiffres en groupes reliés par un seul trait d'union, et compte au maximum 30 caractères, par exemple GRN-2027.",
       "fundingCallReferenceTaken": "Un autre appel à projets porte déjà cette référence. Choisissez-en une autre.",
-      "translationMissing": "Indiquez le titre en néerlandais et en français.",
+      "translationMissing": "Indiquez chaque texte en néerlandais et en français.",
       "fundingCallTitleTooLong": "Un titre peut compter au maximum 200 caractères dans chaque langue.",
+      "fundingCallPurposeTooLong": "Un objectif peut compter au maximum 2 000 caractères dans chaque langue.",
+      "eligibilityConditionRequired": "Indiquez au moins une condition.",
+      "eligibilityConditionTooLong": "Une condition peut compter au maximum 500 caractères dans chaque langue.",
+      "tooManyEligibilityConditions": "Un appel à projets peut avoir au maximum dix conditions.",
       "submissionPeriodClosesBeforeOpening": "La date limite d'introduction ne peut pas précéder le premier jour.",
       "fundingCallAlreadyClosed": "La date limite d'introduction est déjà passée.",
+      "fundingCallAlreadyOpen": "Cet appel à projets est déjà ouvert aux demandes : il ne peut plus être modifié.",
       "totalBudgetNotPositive": "Le budget total doit être supérieur à zéro.",
       "capPerApplicationNotPositive": "Le montant maximal par demande doit être supérieur à zéro.",
       "capPerApplicationExceedsBudget": "Le montant maximal par demande ne peut pas dépasser le budget total."

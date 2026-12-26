@@ -1,5 +1,5 @@
 <ng-container *transloco="let t">
   @for (error of errors(); track $index) {
-    <p-message severity="error">{{ t(error.message ?? '') }}</p-message>
+    <app-notice severity="error">{{ t(error.message ?? '') }}</app-notice>
   }
 </ng-container>

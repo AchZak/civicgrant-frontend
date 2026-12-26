@@ -1,24 +1,21 @@
 <nav
   *transloco="let t"
   [attr.aria-label]="t('layout.languageSwitch.ariaLabels.navigation')"
-  class="flex gap-2"
+  class="flex gap-1 text-xs font-semibold"
 >
-  @for (choice of choices; track choice.language; let last = $last) {
+  @for (choice of choices; track choice.language) {
     @if (choice.language === language()) {
-      <span aria-current="true" class="font-semibold">{{ choice.code }}</span>
+      <span aria-current="true" class="rounded-sm bg-primary-800 px-2 py-1">{{ choice.code }}</span>
     } @else {
       <button
         type="button"
-        class="cursor-pointer text-primary hover:underline"
+        class="cursor-pointer rounded-sm px-2 py-1 text-primary-200 hover:bg-primary-900 hover:text-surface-0"
         [lang]="localeOf[choice.language]"
         [title]="choice.name"
         (click)="choose(choice.language)"
       >
         {{ choice.code }}
       </button>
-    }
-    @if (!last) {
-      <span aria-hidden="true">|</span>
     }
   }
 </nav>

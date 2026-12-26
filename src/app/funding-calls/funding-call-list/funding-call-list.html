@@ -2,38 +2,21 @@
   <app-page-header [heading]="t(texts().heading)" [intro]="t(texts().intro)">
     @if (user.isProgrammeManager()) {
       <a pButton routerLink="new">
+        <svg data-p-icon="plus" [size]="14"></svg>
         <span pButtonLabel>{{ t('fundingCalls.list.actions.openCall') }}</span>
       </a>
     }
   </app-page-header>
-
-  @if (user.isProgrammeManager()) {
-    <div class="flex flex-col gap-10">
-      @for (section of sections; track section.status) {
-        <section [attr.aria-labelledby]="'calls-' + section.status">
-          <h2 [id]="'calls-' + section.status" class="mb-4 text-lg font-semibold">
-            {{ t(section.heading) }}
-          </h2>
-          <app-funding-call-cards [status]="section.status" />
-        </section>
-      }
-    </div>
-  } @else if (user.followsEveryFundingCall()) {
-    <div class="flex flex-col gap-6">
-      @for (section of sections; track section.status) {
-        <section [attr.aria-labelledby]="'calls-' + section.status">
-          <p-card>
-            <h2 [id]="'calls-' + section.status" class="mb-4 text-lg font-semibold">
-              {{ t(section.heading) }}
-            </h2>
-            <app-funding-call-table [status]="section.status" />
-          </p-card>
-        </section>
-      }
-    </div>
-  } @else {
-    <p-card>
-      <app-funding-call-table status="OPEN" />
-    </p-card>
-  }
+  <app-page-body>
+    @if (user.followsEveryFundingCall()) {
+      <app-panel flush
+        ><app-funding-call-table [status]="status()" [page]="page()" [pageSize]="pageSize()"
+      /></app-panel>
+    } @else {
+      <section aria-labelledby="open-calls">
+        <h2 id="open-calls" class="sr-only">{{ t('fundingCalls.list.sections.open') }}</h2>
+        <app-funding-call-cards />
+      </section>
+    }
+  </app-page-body>
 </ng-container>

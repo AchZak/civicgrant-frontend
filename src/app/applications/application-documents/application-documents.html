@@ -1,22 +1,25 @@
 <ng-container *transloco="let t">
-  <ul class="flex flex-col gap-2">
-    @for (document of application().documents; track document.id) {
-      <li class="flex flex-wrap items-center gap-x-2">
-        <button
-          pButton
-          link
-          type="button"
-          class="p-0"
-          [attr.aria-label]="
-            t('applications.documents.ariaLabels.download', { fileName: document.fileName })
-          "
-          (click)="download(document)"
-        >
-          <span pButtonLabel>{{ document.fileName }}</span>
-        </button>
-        <span class="text-sm text-muted-color"
-          >{{ document.sizeInBytes | fileSize }} · {{ document.uploadedAt | brusselsDate }}</span
-        >
+  <ul class="flex flex-col divide-y divide-surface-200">
+    @for (document of documents(); track document.id) {
+      <li class="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+        <span class="rounded-md bg-primary-50 p-2 text-primary">
+          <svg data-p-icon="file-pdf" [size]="18"></svg>
+        </span>
+        <div class="min-w-0 flex-1 text-sm">
+          <button
+            type="button"
+            class="max-w-full cursor-pointer truncate font-semibold text-primary hover:underline"
+            [attr.aria-label]="
+              t('applications.documents.ariaLabels.download', { fileName: document.fileName })
+            "
+            (click)="download(document)"
+          >
+            {{ document.fileName }}
+          </button>
+          <p class="text-muted-color">
+            {{ document.sizeInBytes | fileSize }} · {{ document.uploadedAt | brusselsDate }}
+          </p>
+        </div>
         @if (editable()) {
           <button
             pButton
@@ -27,9 +30,17 @@
             [attr.aria-label]="
               t('applications.documents.ariaLabels.remove', { fileName: document.fileName })
             "
-            (click)="remove(document)"
+            [disabled]="removing() !== undefined"
+            (click)="confirmRemoval(document)"
           >
-            <span pButtonLabel>{{ t('applications.documents.actions.remove') }}</span>
+            @if (removing() === document.id) {
+              <app-busy-icon />
+            } @else {
+              <svg data-p-icon="trash" [size]="14"></svg>
+            }
+            <span pButtonLabel class="hidden sm:inline">{{
+              t('applications.documents.actions.remove')
+            }}</span>
           </button>
         }
       </li>
@@ -39,13 +50,14 @@
   </ul>
 
   @if (editable()) {
-    <div class="mt-4 flex flex-col items-start gap-2">
+    <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
       <p-fileupload
         #uploader
         mode="basic"
         accept="application/pdf"
         auto
         customUpload
+        [chooseButtonProps]="{ outlined: true }"
         [chooseLabel]="t('applications.documents.actions.attach')"
         [invalidFileSizeMessageSummary]="t('applications.documents.invalidFileSize.summary')"
         [invalidFileSizeMessageDetail]="t('applications.documents.invalidFileSize.detail')"
@@ -58,7 +70,7 @@
       <small class="text-muted-color">{{ t('applications.documents.hint') }}</small>
       @if (progress() !== undefined) {
         <p-progressbar
-          class="w-full max-w-sm"
+          class="w-full"
           [attr.aria-label]="t('applications.documents.ariaLabels.uploadProgress')"
           [value]="progress()"
         />
@@ -67,6 +79,7 @@
   }
 
   @if (problemKey(); as key) {
-    <p-message severity="error" class="mt-4">{{ t(key) }}</p-message>
+    <app-notice severity="error" class="mt-4">{{ t(key) }}</app-notice>
   }
 </ng-container>
+<p-confirmdialog />

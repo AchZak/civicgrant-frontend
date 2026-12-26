@@ -1,0 +1,79 @@
+<ng-container *transloco="let t">
+  @if (resource().error()) {
+    <div class="p-5"><app-load-error [resource]="resource()" /></div>
+  } @else if (nothingToShowYet()) {
+    <div aria-busy="true" class="divide-y divide-surface-200">
+      @for (row of [1, 2, 3, 4, 5]; track row) {
+        <div class="flex items-center justify-between gap-6 px-5 py-4">
+          <div class="flex grow flex-col gap-2">
+            <p-skeleton width="min(20rem, 100%)" />
+            <p-skeleton width="8rem" />
+          </div>
+          <p-skeleton width="6rem" />
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="relative" [attr.aria-busy]="loading()">
+      @if (loading()) {
+        <p-progressbar
+          mode="indeterminate"
+          aria-hidden="true"
+          class="absolute inset-x-0 top-0 z-10 h-0.5 rounded-none opacity-100 transition-opacity delay-200 starting:opacity-0"
+        />
+      }
+      <div class="transition-opacity" [class.opacity-50]="loading()" [class.delay-200]="loading()">
+        @if (pastTheEnd()) {
+          <app-empty-state [message]="t('common.pages.pastTheEnd')">
+            <a
+              [routerLink]="[]"
+              [queryParams]="{ page: null }"
+              queryParamsHandling="merge"
+              class="font-medium text-primary hover:underline"
+              >{{ t('common.pages.toFirst') }}</a
+            >
+          </app-empty-state>
+        } @else {
+          <ng-content />
+        }
+      </div>
+    </div>
+    @if (total()) {
+      <div
+        class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-surface px-5 py-3"
+      >
+        <div class="flex items-center gap-3">
+          <span id="page-size-label" class="text-sm text-muted-color">{{
+            t('common.pages.rowsPerPage')
+          }}</span>
+          <p-select
+            inputId="page-size"
+            ariaLabelledBy="page-size-label"
+            optionLabel="label"
+            optionValue="value"
+            size="small"
+            [options]="pageSizeOptions"
+            [formField]="choice.pageSize"
+            (onChange)="resize($event.value)"
+          />
+        </div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p role="status" class="text-sm text-muted-color">
+            @if (!pastTheEnd()) {
+              {{ t('common.pages.range', { first: first() + 1, last: last(), total: total() }) }}
+            }
+          </p>
+          <nav [attr.aria-label]="t('common.pages.label')">
+            <p-paginator
+              [first]="first()"
+              [rows]="pageSize()"
+              [totalRecords]="total() ?? 0"
+              [showFirstLastIcon]="false"
+              (onPageChange)="showPage(($event.page ?? 0) + 1)"
+            />
+          </nav>
+        </div>
+      </div>
+    }
+  }
+</ng-container>

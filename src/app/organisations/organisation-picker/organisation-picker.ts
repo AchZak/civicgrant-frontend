@@ -1,15 +1,19 @@
 import { Component, inject, model, signal } from '@angular/core';
 import { form, FormField, FormRoot, maxLength, required } from '@angular/forms/signals';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { ArrowRightArrowLeft } from '@primeicons/angular/arrow-right-arrow-left';
+import { Plus } from '@primeicons/angular/plus';
+import { Search } from '@primeicons/angular/search';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
-import { Message } from 'primeng/message';
 import { Select } from 'primeng/select';
 import { codeKey } from '../../api/problem-messages';
 import { translatedOptions } from '../../language/translated-options';
+import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
-import { onceTouched, serverErrors } from '../../shared/server-errors';
+import { Notice } from '../../shared/notice/notice';
+import { onceTouched, resubmittable, serverErrors } from '../../shared/server-errors';
 import { formatEnterpriseNumber, parseEnterpriseNumber } from '../enterprise-number';
 import { legalFormKey, legalForms } from '../legal-form';
 import { LegalForm, Organisation, OrganisationsApi } from '../organisations-api';
@@ -24,11 +28,15 @@ const enterpriseNumberCodes = {
     FormField,
     FormRoot,
     TranslocoDirective,
+    ArrowRightArrowLeft,
+    Plus,
+    Search,
     ButtonDirective,
     ButtonLabel,
     InputText,
-    Message,
+    Notice,
     Select,
+    BusyIcon,
     FormErrors,
     FormRow,
   ],
@@ -46,7 +54,7 @@ export class OrganisationPicker {
   protected readonly unregisteredNumber = signal<string | undefined>(undefined);
 
   protected readonly lookupForm = form(
-    signal({ enterpriseNumber: '' }),
+    signal<{ enterpriseNumber: string }>({ enterpriseNumber: '' }),
     (path) => {
       required(path.enterpriseNumber, {
         when: onceTouched,
@@ -54,7 +62,7 @@ export class OrganisationPicker {
       });
     },
     {
-      submission: {
+      submission: resubmittable({
         action: async (fields) => {
           const enterpriseNumber = parseEnterpriseNumber(fields.enterpriseNumber().value());
           if (enterpriseNumber === undefined) {
@@ -77,7 +85,7 @@ export class OrganisationPicker {
             );
           }
         },
-      },
+      }),
     },
   );
 
@@ -95,7 +103,7 @@ export class OrganisationPicker {
       });
     },
     {
-      submission: {
+      submission: resubmittable({
         action: async (fields) => {
           const { name, legalForm } = fields().value();
           const enterpriseNumber = this.unregisteredNumber();
@@ -117,7 +125,7 @@ export class OrganisationPicker {
             );
           }
         },
-      },
+      }),
     },
   );
 

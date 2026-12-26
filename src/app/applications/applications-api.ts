@@ -6,10 +6,14 @@ import { components } from '../api/schema';
 export type Application = components['schemas']['Application'];
 export type ApplicationSummary = components['schemas']['ApplicationSummary'];
 export type ApplicationStatus = components['schemas']['ApplicationStatus'];
+export type ApplicationSort = components['schemas']['ApplicationSort'];
 export type ProjectProposal = components['schemas']['ProjectProposal'];
 export type Assessment = components['schemas']['Assessment'];
 export type AssessmentRequest = components['schemas']['AssessmentRequest'];
 export type Recommendation = components['schemas']['Recommendation'];
+export type InformationRequest = components['schemas']['InformationRequest'];
+export type RequestInformationRequest = components['schemas']['RequestInformationRequest'];
+export type InformationReplyRequest = components['schemas']['InformationReplyRequest'];
 export type Decision = components['schemas']['Decision'];
 export type DecisionRequest = components['schemas']['DecisionRequest'];
 export type DecisionOutcome = components['schemas']['DecisionOutcome'];
@@ -24,7 +28,8 @@ type CreateApplicationRequest = components['schemas']['CreateApplicationRequest'
 export interface ApplicationsQuery {
   readonly page: number;
   readonly pageSize: number;
-  readonly status?: ApplicationStatus;
+  readonly sort: ApplicationSort;
+  readonly statuses: readonly ApplicationStatus[];
   readonly fundingCallId?: string;
 }
 
@@ -32,11 +37,13 @@ const applicationsUrl = '/api/v1/applications';
 
 export function applicationPageResource(query: () => ApplicationsQuery) {
   return httpResource<ApplicationPage>(() => {
-    const { page, pageSize, status, fundingCallId } = query();
-    const params: Record<string, string | number> = { page, pageSize };
-    if (status !== undefined) {
-      params['status'] = status;
-    }
+    const { page, pageSize, sort, statuses, fundingCallId } = query();
+    const params: Record<string, string | number | readonly string[]> = {
+      status: statuses,
+      sort,
+      page,
+      pageSize,
+    };
     if (fundingCallId !== undefined) {
       params['fundingCallId'] = fundingCallId;
     }
@@ -84,6 +91,24 @@ export class ApplicationsApi {
 
   async submit(applicationId: string): Promise<void> {
     await firstValueFrom(this.http.post(`${applicationsUrl}/${applicationId}/submission`, null));
+  }
+
+  async requestInformation(
+    applicationId: string,
+    request: RequestInformationRequest,
+  ): Promise<void> {
+    await firstValueFrom(
+      this.http.post(`${applicationsUrl}/${applicationId}/informationRequest`, request),
+    );
+  }
+
+  async replyToInformationRequest(
+    applicationId: string,
+    request: InformationReplyRequest,
+  ): Promise<void> {
+    await firstValueFrom(
+      this.http.post(`${applicationsUrl}/${applicationId}/informationRequest/reply`, request),
+    );
   }
 
   async recordAssessment(applicationId: string, request: AssessmentRequest): Promise<void> {

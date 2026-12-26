@@ -4,16 +4,32 @@ import { firstValueFrom } from 'rxjs';
 import { components } from '../api/schema';
 
 export type FundingCall = components['schemas']['FundingCall'];
+export type FundingCallSummary = components['schemas']['FundingCallSummary'];
 export type FundingCallStatus = components['schemas']['FundingCallStatus'];
-export type OpenFundingCallRequest = components['schemas']['OpenFundingCallRequest'];
-type FundingCallCollection = components['schemas']['FundingCallCollection'];
+export type EligibilityCondition = components['schemas']['EligibilityCondition'];
+export type CorrectFundingCallRequest = components['schemas']['CorrectFundingCallRequest'];
+export type LaunchFundingCallRequest = components['schemas']['LaunchFundingCallRequest'];
+type FundingCallPage = components['schemas']['FundingCallPage'];
+
+export interface FundingCallsQuery {
+  readonly page: number;
+  readonly pageSize: number;
+  readonly statuses: readonly FundingCallStatus[];
+}
+
+// The most the API gives in one page.
+export const maxPageSize = 100;
 
 const fundingCallsUrl = '/api/v1/fundingCalls';
 
-export function fundingCallsResource(status: () => FundingCallStatus | undefined) {
-  return httpResource<FundingCallCollection>(() => {
-    const wanted = status();
-    return wanted === undefined ? undefined : { url: fundingCallsUrl, params: { status: wanted } };
+export function fundingCallPageResource(query: () => FundingCallsQuery | undefined) {
+  return httpResource<FundingCallPage>(() => {
+    const wanted = query();
+    if (wanted === undefined) {
+      return undefined;
+    }
+    const { page, pageSize, statuses } = wanted;
+    return { url: fundingCallsUrl, params: { status: statuses, page, pageSize } };
   });
 }
 
@@ -28,7 +44,13 @@ export function fundingCallResource(fundingCallId: () => string | undefined) {
 export class FundingCallsApi {
   private readonly http = inject(HttpClient);
 
-  open(request: OpenFundingCallRequest): Promise<FundingCall> {
+  open(request: LaunchFundingCallRequest): Promise<FundingCall> {
     return firstValueFrom(this.http.post<FundingCall>(fundingCallsUrl, request));
+  }
+
+  correct(fundingCallId: string, request: CorrectFundingCallRequest): Promise<FundingCall> {
+    return firstValueFrom(
+      this.http.put<FundingCall>(`${fundingCallsUrl}/${fundingCallId}`, request),
+    );
   }
 }

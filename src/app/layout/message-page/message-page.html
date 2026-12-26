@@ -1,0 +1,16 @@
+<div
+  *transloco="let t"
+  class="mx-auto flex max-w-xl flex-col items-center px-4 py-16 text-center sm:py-24"
+>
+  <span class="rounded-full bg-primary-50 p-4 text-primary">
+    <ng-content />
+  </span>
+  <h1 class="mt-6 text-2xl font-bold tracking-tight text-surface-900">{{ heading() }}</h1>
+  <p class="mt-3 mb-8 text-muted-color">{{ intro() }}</p>
+  <ng-content select="[slot=action]">
+    <a pButton outlined routerLink="/">
+      <svg data-p-icon="home" [size]="14"></svg>
+      <span pButtonLabel>{{ t('common.actions.backToStart') }}</span>
+    </a>
+  </ng-content>
+</div>

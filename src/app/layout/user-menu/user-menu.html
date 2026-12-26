@@ -1,13 +1,18 @@
 <button
-  pButton
-  text
   type="button"
   aria-haspopup="menu"
   aria-controls="user-menu"
+  class="flex cursor-pointer items-center gap-2 rounded-full py-1 pr-2 pl-1 text-sm font-medium hover:bg-primary-900"
   [attr.aria-expanded]="open()"
   (click)="menu.toggle($event)"
 >
-  <span pButtonLabel>{{ userName }}</span>
+  <span
+    aria-hidden="true"
+    class="flex size-8 items-center justify-center rounded-full bg-primary-200 text-xs font-bold text-primary-900"
+    >{{ initials }}</span
+  >
+  <span class="sr-only sm:not-sr-only">{{ userName }}</span>
+  <svg data-p-icon="chevron-down" [size]="12"></svg>
 </button>
 <p-menu
   #menu

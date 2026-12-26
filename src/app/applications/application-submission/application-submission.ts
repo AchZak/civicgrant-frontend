@@ -1,16 +1,26 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { Send } from '@primeicons/angular/send';
 import { ConfirmationService } from 'primeng/api';
 import { ButtonDirective, ButtonLabel } from 'primeng/button';
 import { ConfirmDialog } from 'primeng/confirmdialog';
-import { Message } from 'primeng/message';
 import { problemFrom } from '../../api/http-problem';
 import { codeKey, problemKey } from '../../api/problem-messages';
+import { BusyIcon } from '../../shared/busy-icon/busy-icon';
+import { confirmTexts } from '../../shared/confirm';
+import { Notice } from '../../shared/notice/notice';
 import { Application, ApplicationsApi } from '../applications-api';
-import { confirmTexts } from '../confirm-texts';
 
 @Component({
-  imports: [TranslocoDirective, ButtonDirective, ButtonLabel, ConfirmDialog, Message],
+  imports: [
+    TranslocoDirective,
+    ButtonDirective,
+    ButtonLabel,
+    ConfirmDialog,
+    Notice,
+    Send,
+    BusyIcon,
+  ],
   providers: [ConfirmationService],
   selector: 'app-application-submission',
   templateUrl: './application-submission.html',
@@ -31,7 +41,7 @@ export class ApplicationSubmission {
   // Hints only: the backend checks all of this again when the application is submitted.
   protected readonly obstacleKey = computed(() => {
     if (!this.callOpen()) {
-      return 'applications.submission.callNotOpen';
+      return codeKey('fundingCallClosed');
     }
     if (this.application().documents.length === 0) {
       return codeKey('supportingDocumentRequired');

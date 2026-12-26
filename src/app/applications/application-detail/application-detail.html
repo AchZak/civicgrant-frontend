@@ -1,40 +1,153 @@
 <ng-container *transloco="let t">
   @if (application.hasValue()) {
     @let current = application.value();
-    <app-page-header [heading]="current.proposal.title" [intro]="current.reference">
-      <app-application-status-tag [status]="current.status" />
+    <app-page-header
+      backLink="/applications"
+      [backLabel]="t('applications.detail.actions.backToList')"
+      [heading]="current.proposal.title"
+      [intro]="current.reference"
+    >
+      <div slot="below" class="mt-4">
+        <app-application-status-tag [status]="current.status" />
+        <app-application-progress
+          [application]="current"
+          [history]="history.hasValue() ? history.value().items : []"
+        />
+      </div>
     </app-page-header>
+    <app-page-body>
+      @if (justSubmitted()) {
+        <app-notice severity="success" class="mb-6">{{
+          t('applications.detail.submitted')
+        }}</app-notice>
+      }
 
-    @if (justSubmitted()) {
-      <p-message severity="success" class="mb-8">{{
-        t('applications.detail.submitted')
-      }}</p-message>
-    }
+      @if (conflictOfInterest()) {
+        <app-notice class="mb-6">{{ t('problems.code.conflictOfInterest') }}</app-notice>
+      }
 
-    <div class="grid items-start gap-6 lg:grid-cols-3">
-      <div class="flex flex-col gap-6 lg:col-span-2">
-        @if (isDraft()) {
-          <section aria-labelledby="proposal-heading">
-            <p-card>
-              <h2 id="proposal-heading" class="mb-4 text-lg font-semibold">
-                {{ t('applications.detail.sections.proposal') }}
-              </h2>
+      @if (isDraft() && budgetUsedUp()) {
+        <app-notice class="mb-6">{{ t('applications.detail.budgetUsedUp') }}</app-notice>
+      }
+
+      @if (!editable()) {
+        <app-panel flush class="mb-6">
+          <dl class="grid gap-px bg-surface-200 sm:auto-cols-fr sm:grid-flow-col">
+            @if (approved() && !decision.error()) {
+              <div
+                app-detail
+                prominent
+                class="bg-surface-0 px-5 py-4"
+                [label]="t('applications.decision.fields.grantedAmount')"
+              >
+                @if (grantedAmount(); as granted) {
+                  {{ granted | money }}
+                } @else {
+                  <p-skeleton width="8rem" height="1.75rem" />
+                }
+              </div>
+            }
+            <div
+              app-detail
+              prominent
+              class="bg-surface-0 px-5 py-4"
+              [label]="t('applications.fields.requestedAmount')"
+            >
+              {{ current.proposal.requestedAmount | money }}
+            </div>
+            <div
+              app-detail
+              prominent
+              class="bg-surface-0 px-5 py-4"
+              [label]="t('applications.fields.totalProjectBudget')"
+            >
+              {{ current.proposal.totalProjectBudget | money }}
+            </div>
+            @if (!decided()) {
+              @if (proposedAmount(); as proposed) {
+                <div
+                  app-detail
+                  prominent
+                  class="bg-surface-0 px-5 py-4"
+                  [label]="t('applications.assessment.fields.proposedAmount')"
+                >
+                  {{ proposed | money }}
+                </div>
+              }
+            }
+          </dl>
+        </app-panel>
+      }
+
+      <div class="grid items-start gap-6 lg:grid-cols-3">
+        <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
+          @if (decided()) {
+            <app-panel
+              headingId="decision-heading"
+              [heading]="t('applications.detail.sections.decision')"
+            >
+              @if (decision.hasValue()) {
+                <app-application-decision [decision]="decision.value()" />
+              } @else if (decision.error()) {
+                <app-load-error [resource]="decision" />
+              } @else {
+                <p-skeleton height="8rem" />
+              }
+            </app-panel>
+          }
+
+          @if (showsAppeal()) {
+            <app-panel
+              headingId="appeal-heading"
+              [heading]="t('applications.detail.sections.appeal')"
+            >
+              <app-application-appeal />
+            </app-panel>
+          }
+
+          @if (current.informationRequest; as request) {
+            <app-panel
+              headingId="information-request-heading"
+              [heading]="t('applications.detail.sections.informationRequest')"
+            >
+              <app-application-information-request
+                [application]="current"
+                [request]="request"
+                [canReply]="canReply()"
+                (documentsChanged)="application.reload()"
+                (replied)="onStepTaken()"
+              />
+            </app-panel>
+          }
+
+          @if (editable()) {
+            <app-panel
+              headingId="proposal-heading"
+              [heading]="t('applications.detail.sections.proposal')"
+            >
               <form [formRoot]="proposalForm" class="flex flex-col gap-6">
                 <app-proposal-form [fields]="proposalForm" [capPerApplication]="cap()" />
                 <app-form-errors [errors]="proposalForm().errors()" />
                 @if (concurrentUpdate()) {
                   <div>
                     <button pButton type="button" outlined (click)="reload()">
-                      <span pButtonLabel>{{ t('applications.detail.actions.reload') }}</span>
+                      <svg data-p-icon="refresh" [size]="14"></svg
+                      ><span pButtonLabel>{{ t('applications.detail.actions.reload') }}</span>
                     </button>
                   </div>
                 }
                 <div class="flex flex-wrap items-center gap-4">
                   <button
                     pButton
+                    outlined
                     type="submit"
                     [disabled]="proposalForm().submitting() || !proposalForm().dirty()"
                   >
+                    @if (proposalForm().submitting()) {
+                      <app-busy-icon />
+                    } @else {
+                      <svg data-p-icon="save" [size]="14"></svg>
+                    }
                     <span pButtonLabel>{{ t('applications.detail.actions.save') }}</span>
                   </button>
                   <span role="status" class="text-sm text-muted-color">
@@ -44,86 +157,95 @@
                   </span>
                 </div>
               </form>
-            </p-card>
-          </section>
-        } @else {
-          <section aria-labelledby="description-heading">
-            <p-card>
-              <h2 id="description-heading" class="mb-2 text-lg font-semibold">
-                {{ t('applications.fields.description') }}
-              </h2>
-              <p class="whitespace-pre-line">{{ current.proposal.description }}</p>
-            </p-card>
-          </section>
-        }
+            </app-panel>
+          } @else {
+            <app-panel
+              headingId="description-heading"
+              [heading]="t('applications.fields.description')"
+            >
+              <p class="leading-relaxed whitespace-pre-line">{{ current.proposal.description }}</p>
+            </app-panel>
+          }
 
-        <section aria-labelledby="documents-heading">
-          <p-card>
-            <h2 id="documents-heading" class="mb-2 text-lg font-semibold">
-              {{ t('applications.detail.sections.documents') }}
-            </h2>
+          <app-panel
+            headingId="documents-heading"
+            [heading]="t('applications.detail.sections.documents')"
+          >
             <app-application-documents
-              [application]="current"
-              [editable]="isDraft()"
+              [applicationId]="current.id"
+              [documents]="documents()"
+              [editable]="editable()"
               (changed)="application.reload()"
             />
-          </p-card>
-        </section>
+          </app-panel>
 
-        @if (isDraft()) {
-          <section aria-labelledby="submit-heading">
-            <p-card>
-              <h2 id="submit-heading" class="mb-4 text-lg font-semibold">
-                {{ t('applications.detail.sections.submission') }}
-              </h2>
+          @if (editable()) {
+            <app-panel
+              headingId="submit-heading"
+              [heading]="t('applications.detail.sections.submission')"
+            >
               <app-application-submission
                 [application]="current"
                 [unsavedChanges]="proposalForm().dirty()"
                 [callOpen]="callOpen()"
                 (submitted)="onSubmitted()"
               />
-            </p-card>
-          </section>
-        }
+            </app-panel>
+          }
 
-        @if (showsAssessment()) {
-          <section aria-labelledby="assessment-heading">
-            <p-card>
-              <h2 id="assessment-heading" class="mb-4 text-lg font-semibold">
-                {{ t('applications.detail.sections.assessment') }}
-              </h2>
-              <app-application-assessment
-                [application]="current"
-                [assessment]="assessment"
-                (changed)="onAssessed()"
+          @if (canRequestInformation()) {
+            <app-panel
+              headingId="request-information-heading"
+              [heading]="t('applications.detail.sections.informationRequest')"
+            >
+              <app-information-request-form
+                [applicationId]="current.id"
+                (requested)="onStepTaken()"
               />
-            </p-card>
-          </section>
-        }
+            </app-panel>
+          }
 
-        @if (showsDecision()) {
-          <section aria-labelledby="decision-heading">
-            <p-card>
-              <h2 id="decision-heading" class="mb-4 text-lg font-semibold">
-                {{ t('applications.detail.sections.decision') }}
-              </h2>
-              <app-application-decision
+          @if (showsAssessment()) {
+            <app-panel
+              headingId="assessment-heading"
+              [heading]="t('applications.detail.sections.assessment')"
+            >
+              @if (fundingCall.hasValue()) {
+                <app-application-assessment
+                  [application]="current"
+                  [assessment]="assessment"
+                  [conditions]="fundingCall.value().conditions"
+                  (changed)="onStepTaken()"
+                />
+              } @else if (fundingCall.error()) {
+                <app-load-error [resource]="fundingCall" />
+              } @else {
+                <p-skeleton height="8rem" />
+              }
+            </app-panel>
+          }
+
+          @if (canDecide()) {
+            <app-panel
+              headingId="decision-heading"
+              [heading]="t('applications.detail.sections.decision')"
+            >
+              <app-decision-form
                 [application]="current"
+                [eligible]="eligible()"
                 [proposedAmount]="proposedAmount()"
                 [remainingBudget]="remainingBudget()"
                 (changed)="onDecided()"
               />
-            </p-card>
-          </section>
-        }
-      </div>
+            </app-panel>
+          }
+        </div>
 
-      <div class="flex flex-col gap-6">
-        <section aria-labelledby="overview-heading">
-          <p-card>
-            <h2 id="overview-heading" class="mb-4 text-lg font-semibold">
-              {{ t('applications.detail.sections.overview') }}
-            </h2>
+        <div class="flex min-w-0 flex-col gap-6">
+          <app-panel
+            headingId="overview-heading"
+            [heading]="t('applications.detail.sections.overview')"
+          >
             <dl class="flex flex-col gap-4">
               <div app-detail [label]="t('applications.fields.fundingCall')">
                 @if (fundingCall.hasValue()) {
@@ -133,6 +255,8 @@
                     class="text-primary hover:underline"
                     >{{ fundingCall.value().title | localized }}</a
                   >
+                } @else if (fundingCall.error()) {
+                  <app-load-error [resource]="fundingCall" />
                 } @else {
                   <p-skeleton width="12rem" />
                 }
@@ -140,53 +264,46 @@
               <div app-detail [label]="t('applications.fields.organisation')">
                 @if (organisation.hasValue()) {
                   {{ organisation.value().name }}
+                } @else if (organisation.error()) {
+                  <app-load-error [resource]="organisation" />
                 } @else {
                   <p-skeleton width="12rem" />
                 }
               </div>
-              @if (!isDraft()) {
-                <div app-detail [label]="t('applications.fields.requestedAmount')">
-                  {{ current.proposal.requestedAmount | money }}
+              @if (organisation.hasValue()) {
+                <div app-detail [label]="t('organisations.fields.enterpriseNumber')">
+                  {{ formatEnterpriseNumber(organisation.value().enterpriseNumber) }}
                 </div>
-                <div app-detail [label]="t('applications.fields.totalProjectBudget')">
-                  {{ current.proposal.totalProjectBudget | money }}
+                <div app-detail [label]="t('organisations.fields.legalForm')">
+                  {{ t(legalFormKey(organisation.value().legalForm)) }}
                 </div>
+              }
+              @if (!editable()) {
                 <div app-detail [label]="t('applications.fields.language')">
                   {{ t(languageKey(current.proposal.language)) }}
                 </div>
               }
-              @if (current.submittedAt; as submittedAt) {
-                <div app-detail [label]="t('applications.fields.submittedAt')">
-                  {{ submittedAt | brusselsDate }}
-                </div>
-              } @else {
-                <div app-detail [label]="t('applications.fields.createdAt')">
-                  {{ current.createdAt | brusselsDate }}
-                </div>
-              }
             </dl>
-          </p-card>
-        </section>
+          </app-panel>
 
-        <section aria-labelledby="history-heading">
-          <p-card>
-            <h2 id="history-heading" class="mb-4 text-lg font-semibold">
-              {{ t('applications.detail.sections.history') }}
-            </h2>
+          <app-panel
+            headingId="history-heading"
+            [heading]="t('applications.detail.sections.history')"
+          >
             @if (history.hasValue()) {
               <app-application-timeline [entries]="history.value().items" />
-            } @else if (history.error(); as error) {
-              <app-load-error [error]="error" />
+            } @else if (history.error()) {
+              <app-load-error [resource]="history" />
             } @else {
               <p-skeleton width="12rem" />
             }
-          </p-card>
-        </section>
+          </app-panel>
+        </div>
       </div>
-    </div>
-  } @else if (application.error(); as error) {
-    <app-load-error [error]="error" />
+    </app-page-body>
+  } @else if (application.error()) {
+    <app-page-body><app-load-error [resource]="application" /></app-page-body>
   } @else {
-    <p-skeleton width="24rem" height="2rem" />
+    <app-page-skeleton />
   }
 </ng-container>

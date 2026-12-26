@@ -1,0 +1,50 @@
+<div *transloco="let t" class="flex flex-col gap-6">
+  <p class="text-muted-color">
+    @if (overdue()) {
+      {{ t('applications.informationRequest.overdue') }}
+    }
+    {{ t('applications.informationRequest.replyIntro') }}
+  </p>
+
+  <div role="group" aria-labelledby="reply-documents-label">
+    <p id="reply-documents-label" class="mb-3 text-sm font-semibold text-surface-900">
+      {{ t('applications.informationRequest.fields.documents') }}
+    </p>
+    <app-application-documents
+      [applicationId]="application().id"
+      [documents]="documents()"
+      [editable]="true"
+      (changed)="documentsChanged.emit()"
+    />
+  </div>
+
+  <form [formRoot]="answerForm" class="flex flex-col gap-6">
+    <app-form-row
+      [label]="t('applications.informationRequest.fields.answer')"
+      controlId="answer"
+      [errors]="answerForm.answer().errors()"
+    >
+      <textarea
+        pTextarea
+        fluid
+        autoResize
+        rows="4"
+        id="answer"
+        aria-describedby="answer-errors"
+        [attr.aria-invalid]="answerForm.answer().invalid()"
+        [formField]="answerForm.answer"
+      ></textarea>
+    </app-form-row>
+    <app-form-errors [errors]="answerForm().errors()" />
+    <div>
+      <button pButton type="submit" [disabled]="answerForm().submitting()">
+        @if (answerForm().submitting()) {
+          <app-busy-icon />
+        } @else {
+          <svg data-p-icon="reply" [size]="14"></svg>
+        }
+        <span pButtonLabel>{{ t('applications.informationRequest.actions.reply') }}</span>
+      </button>
+    </div>
+  </form>
+</div>

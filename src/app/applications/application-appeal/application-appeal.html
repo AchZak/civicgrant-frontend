@@ -1,0 +1,20 @@
+<ng-container *transloco="let t">
+  <div class="flex max-w-3xl flex-col gap-4 leading-relaxed">
+    <p>{{ t('applications.appeal.deadline') }}</p>
+    <ul class="flex list-disc flex-col gap-2 pl-5">
+      <li>{{ t('applications.appeal.byPost') }}</li>
+      <li>
+        {{ t('applications.appeal.online') }}
+        <a href="https://eproadmin.raadvst-consetat.be/" class="text-primary hover:underline"
+          >eProadmin</a
+        >
+      </li>
+    </ul>
+    <p>{{ t('applications.appeal.scope') }}</p>
+    <p>
+      <a [href]="appealPage()" class="font-medium text-primary hover:underline">{{
+        t('applications.appeal.actions.howItWorks')
+      }}</a>
+    </p>
+  </div>
+</ng-container>

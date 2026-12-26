@@ -24,9 +24,12 @@ export const test = base.extend<{ translationsComplete: void }>({
 export type Application = components['schemas']['Application'];
 export type ApplicationPage = components['schemas']['ApplicationPage'];
 export type Assessment = components['schemas']['Assessment'];
+export type AssessmentRequest = components['schemas']['AssessmentRequest'];
 export type Decision = components['schemas']['Decision'];
 export type FundingCall = components['schemas']['FundingCall'];
+type FundingCallPage = components['schemas']['FundingCallPage'];
 export type HistoryEntryCollection = components['schemas']['HistoryEntryCollection'];
+export type InformationRequest = components['schemas']['InformationRequest'];
 export type Organisation = components['schemas']['Organisation'];
 export type ProjectProposal = components['schemas']['ProjectProposal'];
 export type SupportingDocument = components['schemas']['SupportingDocument'];
@@ -37,6 +40,26 @@ export const fundingCall: FundingCall = {
   id: '8a1f0c2e-1d3b-4c5a-9e7f-0a1b2c3d4e5f',
   reference: 'BUURT-2026',
   title: { nl: 'Buurtprojecten 2026', fr: 'Projets de quartier 2026' },
+  purpose: {
+    nl: 'Voor projecten waarmee buurtbewoners elkaar leren kennen.',
+    fr: "Pour des projets qui rapprochent les habitants d'un quartier.",
+  },
+  conditions: [
+    {
+      id: '5b1d0c3e-0001-4a5b-8c6d-7e8f9a0b1c2d',
+      text: {
+        nl: 'Het project vindt plaats in Brussel.',
+        fr: 'Le projet se déroule à Bruxelles.',
+      },
+    },
+    {
+      id: '5b1d0c3e-0002-4a5b-8c6d-7e8f9a0b1c2d',
+      text: {
+        nl: 'De activiteiten zijn gratis voor de deelnemers.',
+        fr: 'Les activités sont gratuites pour les participants.',
+      },
+    },
+  ],
   opensAt: '2026-01-01T07:00:00Z',
   closesAt: '2099-12-31T22:59:59Z',
   maxAmountPerApplication: 15000,
@@ -66,6 +89,7 @@ export function aDraft(changes: Partial<Application> = {}): Application {
     reference: 'CG-2026-000042',
     fundingCallId: fundingCall.id,
     organisationId: organisation.id,
+    ownApplication: true,
     status: 'DRAFT',
     proposal,
     documents: [],
@@ -84,8 +108,15 @@ export function aSubmittedApplication(changes: Partial<Application> = {}): Appli
   });
 }
 
+export function aSubmittedApplicationOfSomeoneElse(
+  changes: Partial<Application> = {},
+): Application {
+  return aSubmittedApplication({ ownApplication: false, ...changes });
+}
+
 export function anApprovalAssessment(): Assessment {
   return {
+    conditionChecks: fundingCall.conditions.map(({ id }) => ({ conditionId: id, met: true })),
     eligible: true,
     recommendation: 'APPROVE',
     proposedAmount: 7500,
@@ -100,10 +131,15 @@ export function aSummaryOf(application: Application): ApplicationPage['items'][n
     reference: application.reference,
     fundingCallId: application.fundingCallId,
     organisationId: application.organisationId,
+    organisationName: organisation.name,
     status: application.status,
     projectTitle: application.proposal.title,
     requestedAmount: application.proposal.requestedAmount,
     submittedAt: application.submittedAt,
+    replyBy:
+      application.status === 'INFORMATION_REQUESTED'
+        ? application.informationRequest?.replyBy
+        : undefined,
     updatedAt: application.updatedAt,
   };
 }
@@ -128,6 +164,27 @@ export function aPageOf(...items: ApplicationPage['items']): ApplicationPage {
     pageSize: 20,
     total: items.length,
     self: 'https://api.test/api/v1/applications?page=1&pageSize=20',
+  };
+}
+
+export function aFundingCallPageOf(...items: FundingCallPage['items']): FundingCallPage {
+  return {
+    items,
+    page: 1,
+    pageSize: 20,
+    total: items.length,
+    self: 'https://api.test/api/v1/fundingCalls?page=1&pageSize=20',
+  };
+}
+
+// Keeps to the statuses asked for, like the API.
+export function listOf(applications: () => Application[]): Handler {
+  return (route) => {
+    const statuses = new URL(route.request().url()).searchParams.getAll('status');
+    const matching = applications().filter(
+      ({ status }) => statuses.length === 0 || statuses.includes(status),
+    );
+    return route.fulfill({ json: aPageOf(...matching.map(aSummaryOf)) });
   };
 }
 

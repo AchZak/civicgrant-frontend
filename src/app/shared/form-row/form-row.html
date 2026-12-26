@@ -1,10 +1,13 @@
 <div class="flex flex-col gap-2">
-  <label [id]="controlId() + '-label'" [attr.for]="controlId()" class="font-semibold">{{
-    label()
-  }}</label>
+  <label
+    [id]="controlId() + '-label'"
+    [attr.for]="controlId()"
+    class="text-sm font-semibold text-surface-900"
+    >{{ label() }}</label
+  >
+  <ng-content />
   @if (hint(); as hint) {
     <small [id]="controlId() + '-hint'" class="text-muted-color">{{ hint }}</small>
   }
-  <ng-content />
   <app-field-errors [id]="controlId() + '-errors'" [errors]="errors()" />
 </div>

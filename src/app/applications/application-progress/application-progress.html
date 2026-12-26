@@ -1,0 +1,53 @@
+<ol
+  *transloco="let t"
+  class="mt-6 grid grid-cols-2 gap-x-3 gap-y-5 text-sm sm:grid-cols-4"
+  [attr.aria-label]="t('applications.progress.ariaLabels.stages')"
+>
+  @for (stage of stages(); track stage.labelKey) {
+    @let underway = stage.state === 'current' || stage.state === 'waiting';
+    <li
+      class="border-t-3 border-primary pt-3 data-[state=done]:border-primary-300 data-[state=upcoming]:border-surface data-[state=waiting]:border-dashed"
+      [attr.data-state]="stage.state"
+      [attr.aria-current]="underway ? 'step' : null"
+    >
+      <p
+        class="flex items-center gap-2 font-semibold"
+        [class]="stage.state === 'upcoming' ? 'text-muted-color' : 'text-surface-900'"
+      >
+        @switch (stage.state) {
+          @case ('done') {
+            <svg data-p-icon="check" [size]="14" class="text-primary"></svg>
+          }
+          @case ('approved') {
+            <svg data-p-icon="check-circle" [size]="16" class="text-primary"></svg>
+          }
+          @case ('rejected') {
+            <svg data-p-icon="times-circle" [size]="16" class="text-primary"></svg>
+          }
+          @case ('waiting') {
+            <svg data-p-icon="clock" [size]="16" class="text-primary"></svg>
+          }
+        }
+        {{ t(stage.labelKey) }}
+      </p>
+      <p class="mt-0.5" [class]="underway ? 'font-medium text-primary' : 'text-muted-color'">
+        @switch (stage.state) {
+          @case ('current') {
+            {{ t('applications.progress.current') }}
+          }
+          @case ('waiting') {
+            {{ t('applications.progress.waiting') }}
+          }
+          @case ('upcoming') {
+            {{ t('applications.progress.upcoming') }}
+          }
+          @default {
+            @if (stage.doneAt; as doneAt) {
+              {{ doneAt | brusselsDate: 'date' }}
+            }
+          }
+        }
+      </p>
+    </li>
+  }
+</ol>
