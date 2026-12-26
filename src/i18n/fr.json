@@ -134,7 +134,7 @@
       },
       "applicationPeriod": "Introduction des demandes",
       "fromDay": "À partir du {{ day }}",
-      "untilDay": "Jusqu'au {{ day }}",
+      "untilDay": "Jusqu'au {{ day }} inclus",
       "maxPerApplication": "Max. par demande",
       "ofTotalBudget": "sur {{ total }}",
       "actions": {
@@ -145,7 +145,7 @@
       "title": "Appel à projets",
       "notOpenYet": "Cet appel à projets n'est pas encore ouvert. Vous pourrez introduire une demande à partir du {{ day }}.",
       "budgetUsedUp": "Le budget de cet appel à projets est épuisé. L'appel n'accepte plus de demandes.",
-      "closed": "Cet appel à projets est clôturé. La date limite d'introduction des demandes était le {{ day }}.",
+      "closed": "Cet appel à projets est clôturé. La date limite d'introduction des demandes était fixée au {{ day }}.",
       "publishedLanguages": "Publié en néerlandais et en français uniquement",
       "nonProfitsOnly": "Seules les organisations sans but lucratif peuvent introduire une demande : associations et fondations. Les conditions de cet appel :",
       "sections": {
@@ -576,7 +576,7 @@
       "documentEmpty": "Ce fichier est vide.",
       "documentTooLarge": "Un document peut faire au maximum 10 Mo.",
       "documentNameInvalid": "Le nom du fichier n'est pas valide. Renommez le fichier et réessayez.",
-      "tooManyDocuments": "Vous pouvez joindre au maximum 10 documents. Supprimez-en un si vous voulez en joindre un autre.",
+      "tooManyDocuments": "Vous pouvez joindre au maximum 10 annexes. Supprimez-en une si vous voulez en joindre une autre.",
       "documentAlreadyAttached": "Une annexe porte déjà ce nom. Supprimez-la d'abord, ou renommez le fichier.",
       "enterpriseNumberInvalidFormat": "Un numéro d'entreprise, par exemple 0123.456.749, compte 10 chiffres.",
       "enterpriseNumberInvalidChecksum": "Ce numéro d'entreprise n'est pas valide. Vérifiez qu'il ne contient pas de faute de frappe.",

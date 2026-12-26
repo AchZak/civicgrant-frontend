@@ -44,8 +44,8 @@
     },
     "unsavedChanges": {
       "confirm": {
-        "heading": "Weggaan zonder op te slaan?",
-        "message": "Uw wijzigingen op deze pagina zijn nog niet opgeslagen. Als u weggaat, gaan ze verloren.",
+        "heading": "Pagina verlaten zonder op te slaan?",
+        "message": "Uw wijzigingen op deze pagina zijn nog niet opgeslagen. Als u de pagina verlaat, gaan ze verloren.",
         "accept": "Pagina verlaten",
         "reject": "Op deze pagina blijven"
       }
@@ -117,7 +117,7 @@
         "title": "Projectoproepen",
         "heading": "Projectoproepen",
         "intro": "Alle projectoproepen: open, nog niet open en afgesloten.",
-        "managerIntro": "Alle projectoproepen: open, nog niet open en afgesloten. Een oproep die u lanceert, staat op Nog niet open tot de eerste dag."
+        "managerIntro": "Alle projectoproepen: open, nog niet open en afgesloten. Een oproep die u lanceert, blijft \"Nog niet open\" tot de eerste dag."
       },
       "sections": {
         "open": "Open voor aanvragen"
@@ -576,7 +576,7 @@
       "documentEmpty": "Dit bestand is leeg.",
       "documentTooLarge": "Een document mag hoogstens 10 MB zijn.",
       "documentNameInvalid": "De bestandsnaam is niet geldig. Geef het bestand een andere naam en probeer het opnieuw.",
-      "tooManyDocuments": "U kunt hoogstens 10 documenten toevoegen. Verwijder er een als u een ander document wilt toevoegen.",
+      "tooManyDocuments": "U kunt hoogstens 10 bijlagen toevoegen. Verwijder er een als u een andere bijlage wilt toevoegen.",
       "documentAlreadyAttached": "Er is al een bijlage met deze naam. Verwijder die eerst, of geef het bestand een andere naam.",
       "enterpriseNumberInvalidFormat": "Een ondernemingsnummer, zoals 0123.456.749, heeft 10 cijfers.",
       "enterpriseNumberInvalidChecksum": "Dit ondernemingsnummer is niet geldig. Controleer het op tikfouten.",

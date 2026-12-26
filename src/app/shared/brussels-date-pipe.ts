@@ -26,9 +26,10 @@ function brusselsFormat(locale: string, format: BrusselsDateFormat): Intl.DateTi
   pure: false,
 })
 export class BrusselsDatePipe implements PipeTransform {
-  private readonly locale = inject(CurrentLanguage).locale;
+  private readonly current = inject(CurrentLanguage);
 
   transform(value: string, format: BrusselsDateFormat = 'dateTime'): string {
-    return brusselsFormat(this.locale(), format).format(new Date(value));
+    const date = brusselsFormat(this.current.locale(), format).format(new Date(value));
+    return this.current.language() === 'fr' ? date.replace(/^1\b/, '1er') : date;
   }
 }
