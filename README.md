@@ -124,3 +124,7 @@ The app runs on http://localhost:4200.
 | Build the demo version                       | `npm run build:demo`      |
 | Regenerate the API types from the pinned tag | `npm run api:types`       |
 | Regenerate them from the backend next door   | `npm run api:types:local` |
+
+## Licence
+
+[MIT](LICENSE). PrimeNG keeps its own licence: you need a key of your own to run the app without its banner. The Community licence is free for individuals.
