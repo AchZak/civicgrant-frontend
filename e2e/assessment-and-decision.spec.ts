@@ -50,6 +50,42 @@ async function openAsAssessor(page: Page, application: Application): Promise<voi
   await page.goto(`/applications/${application.id}`);
 }
 
+async function openAsDecisionMaker(
+  page: Page,
+  application: Application,
+  assessment: Assessment,
+): Promise<void> {
+  let decision: Decision | undefined;
+  await mockApi(page, {
+    ...signedInAs('DECISION_MAKER'),
+    ...referenceData(),
+    'GET /api/v1/applications': listOf(() => [application]),
+    [`GET /api/v1/applications/${application.id}`]: (route) => route.fulfill({ json: application }),
+    [`GET /api/v1/applications/${application.id}/assessment`]: json(assessment),
+    [`GET /api/v1/applications/${application.id}/decision`]: (route) =>
+      decision ? route.fulfill({ json: decision }) : problem(route, notFound),
+    [`POST /api/v1/applications/${application.id}/decision`]: (route) => {
+      const recorded: Decision = {
+        ...route.request().postDataJSON(),
+        decidedAt: '2026-11-24T16:00:00Z',
+      };
+      decision = recorded;
+      application = { ...application, status: recorded.outcome };
+      return route.fulfill({ status: 201, json: recorded });
+    },
+  });
+  await page.goto(`/applications/${application.id}`);
+}
+
+async function recordDecision(page: Page, motivation: string): Promise<void> {
+  await page.getByLabel('Motivering').fill(motivation);
+  await page.getByRole('button', { name: 'Beslissing registreren' }).click();
+  await page
+    .getByRole('alertdialog')
+    .getByRole('button', { name: 'Beslissing registreren' })
+    .click();
+}
+
 function conditionGroup(page: Page, condition: FundingCall['conditions'][number]): Locator {
   return page.getByRole('group', { name: condition.text.nl, exact: true });
 }
@@ -174,33 +210,13 @@ test('a decision maker approves with a motivation and the list shows it approved
   page,
 }) => {
   // given
-  let application: Application = aSubmittedApplicationOfSomeoneElse({ status: 'ASSESSED' });
-  let decision: Decision | undefined;
-  await mockApi(page, {
-    ...signedInAs('DECISION_MAKER'),
-    ...referenceData(),
-    'GET /api/v1/applications': listOf(() => [application]),
-    [`GET /api/v1/applications/${application.id}`]: (route) => route.fulfill({ json: application }),
-    [`GET /api/v1/applications/${application.id}/assessment`]: json(anApprovalAssessment()),
-    [`GET /api/v1/applications/${application.id}/decision`]: (route) =>
-      decision ? route.fulfill({ json: decision }) : problem(route, notFound),
-    [`POST /api/v1/applications/${application.id}/decision`]: (route) => {
-      decision = { ...route.request().postDataJSON(), decidedAt: '2026-11-24T16:00:00Z' };
-      application = { ...application, status: 'APPROVED' };
-      return route.fulfill({ status: 201, json: decision });
-    },
-  });
-  await page.goto(`/applications/${application.id}`);
+  const application = aSubmittedApplicationOfSomeoneElse({ status: 'ASSESSED' });
+  await openAsDecisionMaker(page, application, anApprovalAssessment());
 
   // when
   await page.getByRole('group', { name: 'Uw beslissing' }).getByLabel('Goedkeuren').check();
   await expect(page.getByLabel('Toegekend bedrag')).toHaveValue(/7\.500,00/);
-  await page.getByLabel('Motivering').fill('Het project versterkt de buurt.');
-  await page.getByRole('button', { name: 'Beslissing registreren' }).click();
-  await page
-    .getByRole('alertdialog')
-    .getByRole('button', { name: 'Beslissing registreren' })
-    .click();
+  await recordDecision(page, 'Het project versterkt de buurt.');
   await expect(page.getByText('Het project versterkt de buurt.')).toBeVisible();
   await page.getByRole('link', { name: 'Aanvragen', exact: true }).click();
   await page.getByRole('combobox', { name: 'Status' }).click();
@@ -208,4 +224,24 @@ test('a decision maker approves with a motivation and the list shows it approved
 
   // then
   await expect(page.getByRole('row', { name: application.reference })).toContainText('Goedgekeurd');
+});
+
+test('a decision maker can only reject an application that is not eligible', async ({ page }) => {
+  // given
+  await openAsDecisionMaker(page, aSubmittedApplicationOfSomeoneElse({ status: 'ASSESSED' }), {
+    ...anApprovalAssessment(),
+    eligible: false,
+    recommendation: 'REJECT',
+    proposedAmount: undefined,
+  });
+  await expect(page.getByText('ze kan alleen afgewezen worden', { exact: false })).toBeVisible();
+  await expect(page.getByLabel('Goedkeuren')).toBeHidden();
+
+  // when
+  await recordDecision(page, 'Het project valt buiten de oproep.');
+
+  // then
+  await expect(page.getByText('Afgewezen', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('De aanvraag komt niet in aanmerking')).toBeVisible();
+  await expect(page.getByText('Het project valt buiten de oproep.')).toBeVisible();
 });

@@ -1,23 +1,27 @@
 <ng-container *transloco="let t">
   <form [formRoot]="decisionForm" class="flex max-w-3xl flex-col gap-6">
-    <fieldset aria-describedby="outcome-errors">
-      <legend class="mb-2 text-sm font-semibold text-surface-900">
-        {{ t('applications.decision.fields.outcome') }}
-      </legend>
-      <div class="flex flex-wrap gap-3">
-        @for (outcome of outcomes; track outcome) {
-          <label app-choice [for]="'outcome-' + outcome">
-            <p-radiobutton
-              [inputId]="'outcome-' + outcome"
-              [value]="outcome"
-              [formField]="decisionForm.outcome"
-            />
-            {{ t(outcomeKey(outcome)) }}
-          </label>
-        }
-      </div>
-      <app-field-errors id="outcome-errors" [errors]="decisionForm.outcome().errors()" />
-    </fieldset>
+    @if (eligible()) {
+      <fieldset aria-describedby="outcome-errors">
+        <legend class="mb-2 text-sm font-semibold text-surface-900">
+          {{ t('applications.decision.fields.outcome') }}
+        </legend>
+        <div class="flex flex-wrap gap-3">
+          @for (outcome of outcomes; track outcome) {
+            <label app-choice [for]="'outcome-' + outcome">
+              <p-radiobutton
+                [inputId]="'outcome-' + outcome"
+                [value]="outcome"
+                [formField]="decisionForm.outcome"
+              />
+              {{ t(outcomeKey(outcome)) }}
+            </label>
+          }
+        </div>
+        <app-field-errors id="outcome-errors" [errors]="decisionForm.outcome().errors()" />
+      </fieldset>
+    } @else {
+      <app-notice>{{ t('problems.code.ineligibleApplicationCannotBeApproved') }}</app-notice>
+    }
 
     @if (decisionForm.outcome().value() === 'APPROVED') {
       <app-form-row

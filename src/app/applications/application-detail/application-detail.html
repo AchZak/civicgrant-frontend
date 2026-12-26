@@ -232,6 +232,7 @@
             >
               <app-decision-form
                 [application]="current"
+                [eligible]="eligible()"
                 [proposedAmount]="proposedAmount()"
                 [remainingBudget]="remainingBudget()"
                 (changed)="onDecided()"

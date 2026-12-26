@@ -204,6 +204,9 @@ export class ApplicationDetail {
   protected readonly remainingBudget = computed(() =>
     this.fundingCall.hasValue() ? this.fundingCall.value().remainingBudget : undefined,
   );
+  protected readonly eligible = computed(
+    () => this.assessment.hasValue() && this.assessment.value().eligible,
+  );
   protected readonly proposedAmount = computed(() =>
     this.assessment.hasValue() ? this.assessment.value().proposedAmount : undefined,
   );

@@ -20,6 +20,7 @@ import { FieldErrors } from '../../shared/field-errors/field-errors';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { FormRow } from '../../shared/form-row/form-row';
 import { MoneyPipe } from '../../shared/money-pipe';
+import { Notice } from '../../shared/notice/notice';
 import { resubmittable, serverErrors } from '../../shared/server-errors';
 import { warnIfUnsaved } from '../../shared/unsaved-changes';
 import { Application, ApplicationsApi } from '../applications-api';
@@ -54,6 +55,7 @@ import { rejectionGroundKey, rejectionGrounds } from '../rejection-ground';
     FormErrors,
     FormRow,
     MoneyPipe,
+    Notice,
   ],
   providers: [ConfirmationService],
   selector: 'app-decision-form',
@@ -61,6 +63,7 @@ import { rejectionGroundKey, rejectionGrounds } from '../rejection-ground';
 })
 export class DecisionForm {
   readonly application = input.required<Application>();
+  readonly eligible = input.required<boolean>();
   readonly proposedAmount = input<number>();
   readonly remainingBudget = input<number>();
   readonly changed = output();
@@ -77,7 +80,7 @@ export class DecisionForm {
   protected readonly recording = signal(false);
 
   protected readonly decisionForm = form(
-    linkedSignal(() => emptyDecision(this.proposedAmount())),
+    linkedSignal(() => emptyDecision(this.eligible(), this.proposedAmount())),
     decisionSchema(() => this.application().proposal.requestedAmount),
     {
       submission: resubmittable({
