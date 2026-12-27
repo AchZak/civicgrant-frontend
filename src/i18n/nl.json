@@ -355,6 +355,7 @@
     },
     "detail": {
       "title": "Aanvraag",
+      "callClosed": "De projectoproep is afgesloten. U kunt dit concept nog lezen, maar niet meer wijzigen of indienen.",
       "budgetUsedUp": "Het budget van de projectoproep is uitgeput. U kunt dit concept nog lezen, maar niet meer wijzigen of indienen.",
       "submitted": "Uw aanvraag is ingediend. U vindt hier haar status en later de beslissing.",
       "saved": "Uw wijzigingen zijn opgeslagen.",
@@ -471,6 +472,7 @@
         "met": "Voldaan",
         "notMet": "Niet voldaan"
       },
+      "onlyUnfavourable": "De aanvraag voldoet niet aan alle voorwaarden, dus het advies is ongunstig.",
       "validation": {
         "conditionCheckRequired": "Geef aan of de aanvraag aan deze voorwaarde voldoet.",
         "recommendationRequired": "Kies een advies.",

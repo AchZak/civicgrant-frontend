@@ -10,7 +10,7 @@ import { Skeleton } from 'primeng/skeleton';
 import { problemFrom } from '../../api/http-problem';
 import { CurrentUser } from '../../auth/current-user';
 import { fundingCallResource } from '../../funding-calls/funding-calls-api';
-import { acceptsApplications, fundingCallState } from '../../funding-calls/submission-period';
+import { fundingCallState } from '../../funding-calls/submission-period';
 import { CurrentLanguage } from '../../language/current-language';
 import { formatEnterpriseNumber } from '../../organisations/enterprise-number';
 import { legalFormKey } from '../../organisations/legal-form';
@@ -210,15 +210,14 @@ export class ApplicationDetail {
   protected readonly proposedAmount = computed(() =>
     this.assessment.hasValue() ? this.assessment.value().proposedAmount : undefined,
   );
-  protected readonly callOpen = computed(
-    () => !this.fundingCall.hasValue() || acceptsApplications(this.fundingCall.value()),
+  private readonly callState = computed(() =>
+    this.fundingCall.hasValue() ? fundingCallState(this.fundingCall.value()) : undefined,
   );
-  protected readonly budgetUsedUp = computed(
-    () =>
-      this.fundingCall.hasValue() &&
-      fundingCallState(this.fundingCall.value()) === 'BUDGET_USED_UP',
+  protected readonly callClosed = computed(() => this.callState() === 'CLOSED');
+  protected readonly budgetUsedUp = computed(() => this.callState() === 'BUDGET_USED_UP');
+  protected readonly editable = computed(
+    () => this.isDraft() && !this.callClosed() && !this.budgetUsedUp(),
   );
-  protected readonly editable = computed(() => this.isDraft() && !this.budgetUsedUp());
   protected readonly saved = signal(false);
   protected readonly concurrentUpdate = signal(false);
   protected readonly justSubmitted = signal(false);

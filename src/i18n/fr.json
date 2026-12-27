@@ -355,6 +355,7 @@
     },
     "detail": {
       "title": "Demande",
+      "callClosed": "L'appel à projets est clôturé. Vous pouvez encore lire ce brouillon, mais vous ne pouvez plus le modifier ni l'introduire.",
       "budgetUsedUp": "Le budget de l'appel à projets est épuisé. Vous pouvez encore lire ce brouillon, mais vous ne pouvez plus le modifier ni l'introduire.",
       "submitted": "Votre demande est introduite. Vous trouverez ici son statut et, plus tard, la décision.",
       "saved": "Vos modifications sont enregistrées.",
@@ -471,6 +472,7 @@
         "met": "Remplie",
         "notMet": "Non remplie"
       },
+      "onlyUnfavourable": "La demande ne remplit pas toutes les conditions : l'avis est donc défavorable.",
       "validation": {
         "conditionCheckRequired": "Indiquez si la demande remplit cette condition.",
         "recommendationRequired": "Choisissez un avis.",

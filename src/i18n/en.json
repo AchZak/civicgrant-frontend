@@ -355,6 +355,7 @@
     },
     "detail": {
       "title": "Application",
+      "callClosed": "The funding call is closed. You can still read this draft, but you can no longer change or submit it.",
       "budgetUsedUp": "The funding call's budget is used up. You can still read this draft, but you can no longer change or submit it.",
       "submitted": "Your application is submitted. You'll find its status and the decision here.",
       "saved": "Your changes are saved.",
@@ -471,6 +472,7 @@
         "met": "Met",
         "notMet": "Not met"
       },
+      "onlyUnfavourable": "The application doesn't meet every condition, so the recommendation is unfavourable.",
       "validation": {
         "conditionCheckRequired": "Say whether the application meets this condition.",
         "recommendationRequired": "Choose a recommendation.",

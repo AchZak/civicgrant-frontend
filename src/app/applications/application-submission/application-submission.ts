@@ -28,7 +28,6 @@ import { Application, ApplicationsApi } from '../applications-api';
 export class ApplicationSubmission {
   readonly application = input.required<Application>();
   readonly unsavedChanges = input(false);
-  readonly callOpen = input(true);
   readonly submitted = output();
 
   private readonly api = inject(ApplicationsApi);
@@ -40,9 +39,6 @@ export class ApplicationSubmission {
 
   // Hints only: the backend checks all of this again when the application is submitted.
   protected readonly obstacleKey = computed(() => {
-    if (!this.callOpen()) {
-      return codeKey('fundingCallClosed');
-    }
     if (this.application().documents.length === 0) {
       return codeKey('supportingDocumentRequired');
     }

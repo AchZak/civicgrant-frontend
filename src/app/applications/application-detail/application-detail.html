@@ -26,7 +26,9 @@
         <app-notice class="mb-6">{{ t('problems.code.conflictOfInterest') }}</app-notice>
       }
 
-      @if (isDraft() && budgetUsedUp()) {
+      @if (isDraft() && callClosed()) {
+        <app-notice class="mb-6">{{ t('applications.detail.callClosed') }}</app-notice>
+      } @else if (isDraft() && budgetUsedUp()) {
         <app-notice class="mb-6">{{ t('applications.detail.budgetUsedUp') }}</app-notice>
       }
 
@@ -187,7 +189,6 @@
               <app-application-submission
                 [application]="current"
                 [unsavedChanges]="proposalForm().dirty()"
-                [callOpen]="callOpen()"
                 (submitted)="onSubmitted()"
               />
             </app-panel>
