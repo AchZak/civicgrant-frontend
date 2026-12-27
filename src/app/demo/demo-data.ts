@@ -107,7 +107,7 @@ export const demoData: DemoState = {
         },
       ],
       opensAt: '2026-04-30T22:00:00Z',
-      closesAt: '2027-03-31T22:00:00Z',
+      closesAt: '2028-03-31T22:00:00Z',
       totalBudget: 75000,
       committedBudget: 75000,
       remainingBudget: 0,
@@ -117,8 +117,8 @@ export const demoData: DemoState = {
       id: 'c0000000-0000-4000-8000-000000000003',
       reference: 'ENE-2026',
       title: {
-        nl: 'Energiezuinige gebouwen voor verenigingen 2026-2027',
-        fr: 'Des bâtiments associatifs économes en énergie 2026-2027',
+        nl: 'Energiezuinige gebouwen voor verenigingen 2026-2028',
+        fr: 'Des bâtiments associatifs économes en énergie 2026-2028',
       },
       purpose: {
         nl: 'Veel verenigingen werken in oude gebouwen met hoge energiekosten. Deze oproep helpt hen om minder energie te verbruiken, zodat er meer geld overblijft voor hun werking.\n\nDe subsidie betaalt onder meer isolatie, hoogrendementsglas, warmtepompen, ventilatie, zonnepanelen en ledverlichting.',
@@ -162,7 +162,7 @@ export const demoData: DemoState = {
         },
       ],
       opensAt: '2026-08-31T22:00:00Z',
-      closesAt: '2027-06-30T22:00:00Z',
+      closesAt: '2028-12-31T23:00:00Z',
       totalBudget: 500000,
       committedBudget: 45000,
       remainingBudget: 455000,
@@ -225,10 +225,10 @@ export const demoData: DemoState = {
     },
     {
       id: 'c0000000-0000-4000-8000-000000000005',
-      reference: 'JWZ-2027',
+      reference: 'JWZ-2028',
       title: {
-        nl: 'Mentaal welzijn van jongeren 2027',
-        fr: 'Bien-être mental des jeunes 2027',
+        nl: 'Mentaal welzijn van jongeren 2028',
+        fr: 'Bien-être mental des jeunes 2028',
       },
       purpose: {
         nl: 'Jongeren die het moeilijk hebben, zoeken niet altijd de weg naar professionele hulp. Deze oproep steunt plekken waar ze met hun verhaal terechtkunnen, dicht bij huis en zonder wachtlijst.\n\nDe subsidie betaalt onder meer inloopmomenten, groepsgesprekken, een chatlijn en de opleiding van jeugdwerkers.',
@@ -271,8 +271,8 @@ export const demoData: DemoState = {
           },
         },
       ],
-      opensAt: '2027-02-28T23:00:00Z',
-      closesAt: '2027-10-31T23:00:00Z',
+      opensAt: '2028-02-29T23:00:00Z',
+      closesAt: '2028-10-31T23:00:00Z',
       totalBudget: 300000,
       committedBudget: 0,
       remainingBudget: 300000,
@@ -1325,7 +1325,7 @@ export const demoData: DemoState = {
         outcome: 'REJECTED',
         rejectionGround: 'INCOMPLETE',
         motivation:
-          "L'appel demande un audit énergétique ou un devis. Ce document manquait à la demande et n'a pas été transmis avant le 17 novembre 2026, malgré notre question du 3 novembre. L'économie attendue ne peut donc pas être vérifiée. L'appel reste ouvert jusqu'au 30 juin 2027 : une nouvelle demande complète peut encore être introduite.",
+          "L'appel demande un audit énergétique ou un devis. Ce document manquait à la demande et n'a pas été transmis avant le 17 novembre 2026, malgré notre question du 3 novembre. L'économie attendue ne peut donc pas être vérifiée. L'appel reste ouvert jusqu'au 31 décembre 2028 : une nouvelle demande complète peut encore être introduite.",
         decidedAt: '2026-12-08T13:15:00Z',
       },
       history: [
