@@ -31,7 +31,8 @@
         "required_status_checks": [
           { "context": "Verify", "integration_id": 15368 },
           { "context": "End-to-end tests", "integration_id": 15368 },
-          { "context": "Source branch", "integration_id": 15368 }
+          { "context": "Source branch", "integration_id": 15368 },
+          { "context": "SonarCloud Code Analysis", "integration_id": 12526 }
         ]
       }
     }
