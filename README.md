@@ -93,7 +93,7 @@ A push to `develop` deploys the build that passed the checks to a test site on A
 
 The site sends a Content Security Policy: scripts only come from the site itself, and the page only talks to the site, Microsoft's sign-in and the API. Styles may be inline, because PrimeNG writes its theme into the page and a static host can't give each response its own nonce.
 
-Static Web Apps aren't offered in Belgium or France Central, and West Europe refused the subscription. So the sites' metadata lives in East US 2, while the API and all data stay in France Central.
+Static Web Apps aren't offered in Belgium or France Central, and West Europe refused the subscription. So the sites are in East US 2. The region only decides where managed Functions run, and the sites have none: their files are served worldwide, while the API and its data are in France Central.
 
 ### Tests
 
