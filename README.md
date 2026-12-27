@@ -89,7 +89,7 @@ MSAL signs the user in with Microsoft Entra ID before Angular starts. The roles 
 
 One build runs in every environment. What differs (the Entra registration, the API's address and PrimeNG's licence key) comes from `/config.json`, which the deployment writes.
 
-A push to `develop` deploys the build that passed the checks to a test site on Azure Static Web Apps. GitHub signs in to Azure with OIDC, so no credential is stored for it. Merging `develop` into `main` releases to production after a manual approval. That isn't a new build: it takes the files that ran on test, and refuses a commit test never ran. The sites and the identities that deploy to them are defined in the backend repository's Bicep.
+A push to `develop` deploys the build that passed the checks to a test site on Azure Static Web Apps. GitHub signs in to Azure with OIDC, so no credential is stored for it. Merging `develop` into `main` releases to production after a manual approval. That isn't a new build: it takes the files that ran on test, and refuses a commit test never ran. A failed SonarQube Cloud quality gate blocks the merge, and an open high or critical CodeQL alert blocks the release. The sites and the identities that deploy to them are defined in the backend repository's Bicep.
 
 The site sends a Content Security Policy: scripts only come from the site itself, and the page only talks to the site, Microsoft's sign-in and the API. Styles may be inline, because PrimeNG writes its theme into the page and a static host can't give each response its own nonce.
 
