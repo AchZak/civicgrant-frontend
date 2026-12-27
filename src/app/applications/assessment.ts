@@ -42,9 +42,19 @@ export function emptyAssessment(conditions: readonly EligibilityCondition[]): As
   };
 }
 
+export function missesCondition(model: AssessmentModel): boolean {
+  return model.conditionChecks.some(({ met }) => met === false);
+}
+
+// Only an eligible application can get a favourable recommendation, whatever was chosen before.
+export function recommendationOf(model: AssessmentModel): Recommendation | null {
+  return missesCondition(model) ? 'REJECT' : model.recommendation;
+}
+
 // The schema's required rules make sure the nulls are gone before this runs.
 export function assessmentRequestOf(model: AssessmentModel): AssessmentRequest | undefined {
-  const { recommendation, proposedAmount, comment } = model;
+  const { proposedAmount, comment } = model;
+  const recommendation = recommendationOf(model);
   const conditionChecks = model.conditionChecks.flatMap(({ conditionId, met }) =>
     met === null ? [] : [{ conditionId, met }],
   );
@@ -70,13 +80,19 @@ export function assessmentSchema(requestedAmount: () => number) {
           : undefined,
       );
     });
-    required(path.recommendation, {
-      when: onceTouched,
-      message: 'applications.assessment.validation.recommendationRequired',
-    });
     applyWhen(
       path,
-      ({ valueOf }) => valueOf(path.recommendation) === 'APPROVE',
+      ({ value }) => !missesCondition(value()),
+      (eligible) => {
+        required(eligible.recommendation, {
+          when: onceTouched,
+          message: 'applications.assessment.validation.recommendationRequired',
+        });
+      },
+    );
+    applyWhen(
+      path,
+      ({ value }) => recommendationOf(value()) === 'APPROVE',
       (approval) => {
         required(approval.proposedAmount, {
           when: onceTouched,

@@ -119,13 +119,15 @@ test('an assessor records that an application misses a condition and is not elig
   const [first, second] = fundingCall.conditions;
   await conditionGroup(page, first).getByLabel('Niet voldaan').check();
   await conditionGroup(page, second).getByLabel('Voldaan', { exact: true }).check();
-  await page.getByRole('group', { name: 'Advies' }).getByLabel('Ongunstig').check();
+  await expect(page.getByText('dus het advies is ongunstig', { exact: false })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Advies' })).toBeHidden();
   await page.getByLabel('Toelichting').fill('Het project valt buiten de oproep.');
   await page.getByRole('button', { name: 'Beoordeling registreren' }).click();
 
   // then
   await expect(page.getByRole('button', { name: 'Beoordeling registreren' })).toBeHidden();
   await expect(page.getByText('Nee', { exact: true })).toBeVisible();
+  await expect(page.getByText('Ongunstig', { exact: true })).toBeVisible();
   await expect(page.getByText('Het project valt buiten de oproep.')).toBeVisible();
 });
 

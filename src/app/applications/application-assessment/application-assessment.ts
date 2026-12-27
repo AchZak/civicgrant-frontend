@@ -24,6 +24,7 @@ import { FormRow } from '../../shared/form-row/form-row';
 import { LoadError } from '../../shared/load-error/load-error';
 import { LocalizedPipe } from '../../shared/localized-pipe';
 import { MoneyPipe } from '../../shared/money-pipe';
+import { Notice } from '../../shared/notice/notice';
 import { resubmittable, serverErrors } from '../../shared/server-errors';
 import { warnIfUnsaved } from '../../shared/unsaved-changes';
 import { Application, ApplicationsApi, Assessment } from '../applications-api';
@@ -33,7 +34,9 @@ import {
   assessmentRequestOf,
   assessmentSchema,
   emptyAssessment,
+  missesCondition,
   recommendationKey,
+  recommendationOf,
   recommendations,
 } from '../assessment';
 import { isReadyToAssess } from '../information-request';
@@ -68,6 +71,7 @@ const answers = [
     LoadError,
     LocalizedPipe,
     MoneyPipe,
+    Notice,
   ],
   selector: 'app-application-assessment',
   templateUrl: './application-assessment.html',
@@ -124,6 +128,10 @@ export class ApplicationAssessment {
         },
       }),
     },
+  );
+  protected readonly notEligible = computed(() => missesCondition(this.assessmentForm().value()));
+  protected readonly recommendation = computed(() =>
+    recommendationOf(this.assessmentForm().value()),
   );
 
   constructor() {

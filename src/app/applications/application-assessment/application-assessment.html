@@ -86,29 +86,33 @@
         </div>
       </fieldset>
 
-      <fieldset aria-describedby="recommendation-errors">
-        <legend class="mb-2 text-sm font-semibold text-surface-900">
-          {{ t('applications.assessment.fields.recommendation') }}
-        </legend>
-        <div class="flex flex-wrap gap-3">
-          @for (recommendation of recommendations; track recommendation) {
-            <label app-choice [for]="'recommendation-' + recommendation">
-              <p-radiobutton
-                [inputId]="'recommendation-' + recommendation"
-                [value]="recommendation"
-                [formField]="assessmentForm.recommendation"
-              />
-              {{ t(recommendationKey(recommendation)) }}
-            </label>
-          }
-        </div>
-        <app-field-errors
-          id="recommendation-errors"
-          [errors]="assessmentForm.recommendation().errors()"
-        />
-      </fieldset>
+      @if (notEligible()) {
+        <app-notice>{{ t('applications.assessment.onlyUnfavourable') }}</app-notice>
+      } @else {
+        <fieldset aria-describedby="recommendation-errors">
+          <legend class="mb-2 text-sm font-semibold text-surface-900">
+            {{ t('applications.assessment.fields.recommendation') }}
+          </legend>
+          <div class="flex flex-wrap gap-3">
+            @for (choice of recommendations; track choice) {
+              <label app-choice [for]="'recommendation-' + choice">
+                <p-radiobutton
+                  [inputId]="'recommendation-' + choice"
+                  [value]="choice"
+                  [formField]="assessmentForm.recommendation"
+                />
+                {{ t(recommendationKey(choice)) }}
+              </label>
+            }
+          </div>
+          <app-field-errors
+            id="recommendation-errors"
+            [errors]="assessmentForm.recommendation().errors()"
+          />
+        </fieldset>
+      }
 
-      @if (assessmentForm.recommendation().value() === 'APPROVE') {
+      @if (recommendation() === 'APPROVE') {
         <app-form-row
           [label]="t('applications.assessment.fields.proposedAmount')"
           controlId="proposed-amount"
