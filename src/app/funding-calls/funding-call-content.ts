@@ -31,7 +31,7 @@ export interface FundingCallContentModel {
   maxAmountPerApplication: number | null;
 }
 
-export interface FundingCallOpeningModel {
+export interface FundingCallLaunchModel {
   reference: string;
   content: FundingCallContentModel;
 }
@@ -76,7 +76,7 @@ export function fundingCallContentOf(call: FundingCall): FundingCallContentModel
 }
 
 export function launchFundingCallRequestOf(
-  model: FundingCallOpeningModel,
+  model: FundingCallLaunchModel,
 ): LaunchFundingCallRequest | undefined {
   const content = correctFundingCallRequestOf(model.content);
   return content && { reference: model.reference, ...content };

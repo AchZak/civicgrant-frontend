@@ -138,7 +138,7 @@
       "maxPerApplication": "Max. per application",
       "ofTotalBudget": "of {{ total }}",
       "actions": {
-        "openCall": "Launch a funding call"
+        "launchCall": "Launch a funding call"
       }
     },
     "detail": {
@@ -199,7 +199,7 @@
       "heading": "Launch a funding call",
       "intro": "The call accepts applications from its first to its last day, Brussels time. You can still edit it until its first day.",
       "actions": {
-        "open": "Launch the funding call"
+        "launch": "Launch the funding call"
       }
     },
     "edit": {

@@ -17,7 +17,7 @@ import {
   fundingCallContentFields,
   fundingCallContentSchema,
   fundingCallFieldOfCode,
-  FundingCallOpeningModel,
+  FundingCallLaunchModel,
   fundingCallReferenceSchema,
   launchFundingCallRequestOf,
 } from '../funding-call-content';
@@ -47,8 +47,8 @@ export class NewFundingCall {
   private readonly api = inject(FundingCallsApi);
   private readonly router = inject(Router);
 
-  protected readonly openingForm = form(
-    signal<FundingCallOpeningModel>({ reference: '', content: emptyFundingCallContent() }),
+  protected readonly launchForm = form(
+    signal<FundingCallLaunchModel>({ reference: '', content: emptyFundingCallContent() }),
     (path) => {
       apply(path.reference, fundingCallReferenceSchema);
       apply(path.content, fundingCallContentSchema);
@@ -61,7 +61,7 @@ export class NewFundingCall {
             return undefined;
           }
           try {
-            const fundingCall = await this.api.open(request);
+            const fundingCall = await this.api.launch(request);
             await this.router.navigate(['/funding-calls', fundingCall.id]);
             return undefined;
           } catch (error) {
@@ -77,6 +77,6 @@ export class NewFundingCall {
   );
 
   constructor() {
-    warnIfUnsaved(this.openingForm);
+    warnIfUnsaved(this.launchForm);
   }
 }

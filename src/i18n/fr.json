@@ -138,7 +138,7 @@
       "maxPerApplication": "Max. par demande",
       "ofTotalBudget": "sur {{ total }}",
       "actions": {
-        "openCall": "Lancer un appel à projets"
+        "launchCall": "Lancer un appel à projets"
       }
     },
     "detail": {
@@ -199,7 +199,7 @@
       "heading": "Lancer un appel à projets",
       "intro": "L'appel accepte des demandes du premier au dernier jour, heure de Bruxelles. Vous pouvez encore le modifier jusqu'à son premier jour.",
       "actions": {
-        "open": "Lancer l'appel à projets"
+        "launch": "Lancer l'appel à projets"
       }
     },
     "edit": {

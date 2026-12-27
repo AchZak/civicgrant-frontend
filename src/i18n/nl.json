@@ -138,7 +138,7 @@
       "maxPerApplication": "Max. per aanvraag",
       "ofTotalBudget": "van {{ total }}",
       "actions": {
-        "openCall": "Projectoproep lanceren"
+        "launchCall": "Projectoproep lanceren"
       }
     },
     "detail": {
@@ -199,7 +199,7 @@
       "heading": "Projectoproep lanceren",
       "intro": "De oproep aanvaardt aanvragen van de eerste tot de laatste dag, Brusselse tijd. Tot de eerste dag kunt u ze nog wijzigen.",
       "actions": {
-        "open": "Projectoproep lanceren"
+        "launch": "Projectoproep lanceren"
       }
     },
     "edit": {

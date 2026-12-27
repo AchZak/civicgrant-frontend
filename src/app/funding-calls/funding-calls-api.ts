@@ -44,7 +44,7 @@ export function fundingCallResource(fundingCallId: () => string | undefined) {
 export class FundingCallsApi {
   private readonly http = inject(HttpClient);
 
-  open(request: LaunchFundingCallRequest): Promise<FundingCall> {
+  launch(request: LaunchFundingCallRequest): Promise<FundingCall> {
     return firstValueFrom(this.http.post<FundingCall>(fundingCallsUrl, request));
   }
 
