@@ -4,7 +4,7 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Refresh } from '@primeicons/angular/refresh';
 import { Stamp } from '@primeicons/angular/stamp';
 import { ConfirmationService } from 'primeng/api';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { ConfirmDialog } from 'primeng/confirmdialog';
 import { InputNumber } from 'primeng/inputnumber';
 import { RadioButton } from 'primeng/radiobutton';
@@ -43,7 +43,6 @@ import { rejectionGroundKey, rejectionGrounds } from '../rejection-ground';
     Refresh,
     Stamp,
     ButtonDirective,
-    ButtonLabel,
     ConfirmDialog,
     InputNumber,
     RadioButton,

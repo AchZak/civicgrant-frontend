@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Refresh } from '@primeicons/angular/refresh';
 import { ConfirmationService } from 'primeng/api';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { Select } from 'primeng/select';
 import { Role } from '../../auth/current-user';
 import { translatedOptions } from '../../language/translated-options';
@@ -28,7 +28,7 @@ const hintKeys: Readonly<Record<Role, string>> = {
 };
 
 @Component({
-  imports: [FormField, TranslocoDirective, Refresh, ButtonDirective, ButtonLabel, Select],
+  imports: [FormField, TranslocoDirective, Refresh, ButtonDirective, Select],
   selector: 'app-demo-bar',
   templateUrl: './demo-bar.html',
 })

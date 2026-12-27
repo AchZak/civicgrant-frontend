@@ -4,7 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ArrowRightArrowLeft } from '@primeicons/angular/arrow-right-arrow-left';
 import { Save } from '@primeicons/angular/save';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { Skeleton } from 'primeng/skeleton';
 import { FundingCallConditions } from '../../funding-calls/funding-call-conditions/funding-call-conditions';
 import { FundingCallPicker } from '../../funding-calls/funding-call-picker/funding-call-picker';
@@ -43,7 +43,6 @@ import { ProposalForm } from '../proposal-form/proposal-form';
     ArrowRightArrowLeft,
     Save,
     ButtonDirective,
-    ButtonLabel,
     Skeleton,
     FundingCallConditions,
     FundingCallPicker,

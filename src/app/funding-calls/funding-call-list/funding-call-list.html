@@ -3,7 +3,7 @@
     @if (user.isProgrammeManager()) {
       <a pButton routerLink="new">
         <svg data-p-icon="plus" [size]="14"></svg>
-        <span pButtonLabel>{{ t('fundingCalls.list.actions.launchCall') }}</span>
+        {{ t('fundingCalls.list.actions.launchCall') }}
       </a>
     }
   </app-page-header>

@@ -4,7 +4,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { ArrowRightArrowLeft } from '@primeicons/angular/arrow-right-arrow-left';
 import { Plus } from '@primeicons/angular/plus';
 import { Search } from '@primeicons/angular/search';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
 import { Select } from 'primeng/select';
 import { codeKey } from '../../api/problem-messages';
@@ -32,7 +32,6 @@ const enterpriseNumberCodes = {
     Plus,
     Search,
     ButtonDirective,
-    ButtonLabel,
     InputText,
     Notice,
     Select,

@@ -5,7 +5,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Refresh } from '@primeicons/angular/refresh';
 import { Save } from '@primeicons/angular/save';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { Skeleton } from 'primeng/skeleton';
 import { problemFrom } from '../../api/http-problem';
 import { CurrentUser } from '../../auth/current-user';
@@ -75,7 +75,6 @@ const statusesStaffWorkOn: readonly ApplicationStatus[] = [
     Refresh,
     Save,
     ButtonDirective,
-    ButtonLabel,
     Notice,
     Skeleton,
     BusyIcon,

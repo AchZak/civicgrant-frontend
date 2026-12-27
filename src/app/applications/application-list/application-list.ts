@@ -4,7 +4,7 @@ import { form, FormField } from '@angular/forms/signals';
 import { Params, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, translateSignal } from '@jsverse/transloco';
 import { Plus } from '@primeicons/angular/plus';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { Select } from 'primeng/select';
 import { TableModule } from 'primeng/table';
 import { CurrentUser } from '../../auth/current-user';
@@ -48,7 +48,6 @@ const all = 'ALL';
     RouterLink,
     TranslocoDirective,
     ButtonDirective,
-    ButtonLabel,
     Plus,
     Select,
     TableModule,

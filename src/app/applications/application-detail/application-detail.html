@@ -133,8 +133,8 @@
                 @if (concurrentUpdate()) {
                   <div>
                     <button pButton type="button" outlined (click)="reload()">
-                      <svg data-p-icon="refresh" [size]="14"></svg
-                      ><span pButtonLabel>{{ t('applications.detail.actions.reload') }}</span>
+                      <svg data-p-icon="refresh" [size]="14"></svg>
+                      {{ t('applications.detail.actions.reload') }}
                     </button>
                   </div>
                 }
@@ -150,7 +150,7 @@
                     } @else {
                       <svg data-p-icon="save" [size]="14"></svg>
                     }
-                    <span pButtonLabel>{{ t('applications.detail.actions.save') }}</span>
+                    {{ t('applications.detail.actions.save') }}
                   </button>
                   <span role="status" class="text-sm text-muted-color">
                     @if (saved() && !proposalForm().dirty()) {

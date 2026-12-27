@@ -109,7 +109,7 @@
                 (click)="removeCondition($index); addButton.focus()"
               >
                 <svg data-p-icon="trash" [size]="14"></svg>
-                <span pButtonLabel class="hidden sm:inline">{{
+                <span class="hidden sm:inline">{{
                   t('fundingCalls.form.actions.removeCondition')
                 }}</span>
               </button>
@@ -167,7 +167,7 @@
       (click)="addCondition()"
     >
       <svg data-p-icon="plus" [size]="14"></svg>
-      <span pButtonLabel>{{ t('fundingCalls.form.actions.addCondition') }}</span>
+      {{ t('fundingCalls.form.actions.addCondition') }}
     </button>
   </app-panel>
 

@@ -3,7 +3,7 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { FilePdf } from '@primeicons/angular/file-pdf';
 import { Trash } from '@primeicons/angular/trash';
 import { ConfirmationService } from 'primeng/api';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { ConfirmDialog } from 'primeng/confirmdialog';
 import { FileUpload, FileUploadHandlerEvent } from 'primeng/fileupload';
 import { ProgressBar } from 'primeng/progressbar';
@@ -25,7 +25,6 @@ const tenMegabytes = 10 * 1024 * 1024;
     FilePdf,
     Trash,
     ButtonDirective,
-    ButtonLabel,
     ConfirmDialog,
     FileUpload,
     Notice,

@@ -3,7 +3,7 @@ import { FieldTree, FormField } from '@angular/forms/signals';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Plus } from '@primeicons/angular/plus';
 import { Trash } from '@primeicons/angular/trash';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { DatePicker } from 'primeng/datepicker';
 import { InputNumber } from 'primeng/inputnumber';
 import { InputText } from 'primeng/inputtext';
@@ -32,7 +32,6 @@ const conditionExample = {
     Plus,
     Trash,
     ButtonDirective,
-    ButtonLabel,
     DatePicker,
     InputNumber,
     InputText,

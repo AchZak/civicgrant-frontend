@@ -5,7 +5,7 @@ import { FilePlus } from '@primeicons/angular/file-plus';
 import { Language } from '@primeicons/angular/language';
 import { List } from '@primeicons/angular/list';
 import { Pencil } from '@primeicons/angular/pencil';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { CurrentUser } from '../../auth/current-user';
 import { CurrentLanguage } from '../../language/current-language';
 import { BrusselsDatePipe } from '../../shared/brussels-date-pipe';
@@ -41,7 +41,6 @@ const steps = [
     List,
     Pencil,
     ButtonDirective,
-    ButtonLabel,
     Notice,
     BrusselsDatePipe,
     Detail,

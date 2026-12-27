@@ -10,7 +10,7 @@
         </div>
         <button pButton type="button" text (click)="chooseAnother()">
           <svg data-p-icon="arrow-right-arrow-left" [size]="14"></svg>
-          <span pButtonLabel>{{ t('organisations.picker.actions.chooseAnother') }}</span>
+          {{ t('organisations.picker.actions.chooseAnother') }}
         </button>
       </div>
     </div>
@@ -37,7 +37,7 @@
             } @else {
               <svg data-p-icon="search" [size]="14"></svg>
             }
-            <span pButtonLabel>{{ t('organisations.picker.actions.lookUp') }}</span>
+            {{ t('organisations.picker.actions.lookUp') }}
           </button>
         </div>
       </app-form-row>
@@ -86,7 +86,7 @@
             } @else {
               <svg data-p-icon="plus" [size]="14"></svg>
             }
-            <span pButtonLabel>{{ t('organisations.picker.actions.register') }}</span>
+            {{ t('organisations.picker.actions.register') }}
           </button>
         </div>
       </form>

@@ -12,13 +12,13 @@
       @if (canApply()) {
         <button pButton type="button" (click)="apply(fundingCall.id)">
           <svg data-p-icon="file-plus" [size]="14"></svg>
-          <span pButtonLabel>{{ t('fundingCalls.detail.actions.apply') }}</span>
+          {{ t('fundingCalls.detail.actions.apply') }}
         </button>
       }
       @if (user.isProgrammeManager() && state === 'UPCOMING') {
         <a pButton outlined routerLink="edit">
           <svg data-p-icon="pencil" [size]="14"></svg>
-          <span pButtonLabel>{{ t('fundingCalls.detail.actions.edit') }}</span>
+          {{ t('fundingCalls.detail.actions.edit') }}
         </a>
       }
       <div slot="below" class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">

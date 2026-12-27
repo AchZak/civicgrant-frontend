@@ -2,7 +2,7 @@ import { Component, computed, inject, input, output, signal } from '@angular/cor
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Send } from '@primeicons/angular/send';
 import { ConfirmationService } from 'primeng/api';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { ConfirmDialog } from 'primeng/confirmdialog';
 import { problemFrom } from '../../api/http-problem';
 import { codeKey, problemKey } from '../../api/problem-messages';
@@ -12,15 +12,7 @@ import { Notice } from '../../shared/notice/notice';
 import { Application, ApplicationsApi } from '../applications-api';
 
 @Component({
-  imports: [
-    TranslocoDirective,
-    ButtonDirective,
-    ButtonLabel,
-    ConfirmDialog,
-    Notice,
-    Send,
-    BusyIcon,
-  ],
+  imports: [TranslocoDirective, ButtonDirective, ConfirmDialog, Notice, Send, BusyIcon],
   providers: [ConfirmationService],
   selector: 'app-application-submission',
   templateUrl: './application-submission.html',

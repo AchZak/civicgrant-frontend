@@ -4,7 +4,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { ChevronDown } from '@primeicons/angular/chevron-down';
 import { ChevronUp } from '@primeicons/angular/chevron-up';
 import { Send } from '@primeicons/angular/send';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { DatePicker } from 'primeng/datepicker';
 import { Textarea } from 'primeng/textarea';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
@@ -32,7 +32,6 @@ import {
     ChevronUp,
     Send,
     ButtonDirective,
-    ButtonLabel,
     DatePicker,
     Textarea,
     BusyIcon,

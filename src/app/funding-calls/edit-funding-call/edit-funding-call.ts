@@ -3,7 +3,7 @@ import { form, FormRoot } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Save } from '@primeicons/angular/save';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { FormErrors } from '../../shared/form-errors/form-errors';
 import { LoadError } from '../../shared/load-error/load-error';
@@ -31,7 +31,6 @@ import { fundingCallStatus } from '../submission-period';
     TranslocoDirective,
     Save,
     ButtonDirective,
-    ButtonLabel,
     Notice,
     BusyIcon,
     FormErrors,

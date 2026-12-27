@@ -15,7 +15,7 @@
     } @else {
       <svg data-p-icon="send" [size]="14"></svg>
     }
-    <span pButtonLabel>{{ t('applications.submission.actions.submit') }}</span>
+    {{ t('applications.submission.actions.submit') }}
   </button>
   @if (problemKey(); as key) {
     <app-notice severity="error" class="mt-4">{{ t(key) }}</app-notice>

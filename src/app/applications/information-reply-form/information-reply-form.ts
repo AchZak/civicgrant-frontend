@@ -2,7 +2,7 @@ import { Component, computed, inject, input, output, signal } from '@angular/cor
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Reply } from '@primeicons/angular/reply';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { Textarea } from 'primeng/textarea';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { FormErrors } from '../../shared/form-errors/form-errors';
@@ -25,7 +25,6 @@ import {
     TranslocoDirective,
     Reply,
     ButtonDirective,
-    ButtonLabel,
     Textarea,
     BusyIcon,
     FormErrors,

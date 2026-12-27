@@ -6,7 +6,7 @@ import { Check } from '@primeicons/angular/check';
 import { Clipboard } from '@primeicons/angular/clipboard';
 import { Refresh } from '@primeicons/angular/refresh';
 import { Times } from '@primeicons/angular/times';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { InputNumber } from 'primeng/inputnumber';
 import { RadioButton } from 'primeng/radiobutton';
 import { Textarea } from 'primeng/textarea';
@@ -57,7 +57,6 @@ const answers = [
     Refresh,
     Times,
     ButtonDirective,
-    ButtonLabel,
     InputNumber,
     RadioButton,
     Textarea,

@@ -1,7 +1,7 @@
 import { Component, computed, input, ResourceRef } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Refresh } from '@primeicons/angular/refresh';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { problemFrom } from '../../api/http-problem';
 import { problemKey } from '../../api/problem-messages';
 import { NotFound } from '../../layout/not-found/not-found';
@@ -9,7 +9,7 @@ import { BusyIcon } from '../busy-icon/busy-icon';
 import { Notice } from '../notice/notice';
 
 @Component({
-  imports: [TranslocoDirective, Refresh, ButtonDirective, ButtonLabel, BusyIcon, Notice, NotFound],
+  imports: [TranslocoDirective, Refresh, ButtonDirective, BusyIcon, Notice, NotFound],
   selector: 'app-load-error',
   templateUrl: './load-error.html',
 })

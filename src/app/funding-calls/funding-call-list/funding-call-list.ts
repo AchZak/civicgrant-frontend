@@ -2,7 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Plus } from '@primeicons/angular/plus';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { CurrentUser } from '../../auth/current-user';
 import { PageBody } from '../../shared/page-body/page-body';
 import { PageHeader } from '../../shared/page-header/page-header';
@@ -33,7 +33,6 @@ const managerTexts = {
     RouterLink,
     TranslocoDirective,
     ButtonDirective,
-    ButtonLabel,
     Plus,
     PageBody,
     PageHeader,

@@ -3,7 +3,7 @@ import { apply, form, FormField, FormRoot } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Megaphone } from '@primeicons/angular/megaphone';
-import { ButtonDirective, ButtonLabel } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
 import { BusyIcon } from '../../shared/busy-icon/busy-icon';
 import { FormErrors } from '../../shared/form-errors/form-errors';
@@ -31,7 +31,6 @@ import { FundingCallsApi } from '../funding-calls-api';
     TranslocoDirective,
     Megaphone,
     ButtonDirective,
-    ButtonLabel,
     InputText,
     BusyIcon,
     FormErrors,

@@ -156,8 +156,8 @@
       @if (conflict()) {
         <div>
           <button pButton type="button" outlined (click)="reload()">
-            <svg data-p-icon="refresh" [size]="14"></svg
-            ><span pButtonLabel>{{ t('applications.detail.actions.reload') }}</span>
+            <svg data-p-icon="refresh" [size]="14"></svg>
+            {{ t('applications.detail.actions.reload') }}
           </button>
         </div>
       }
@@ -168,7 +168,7 @@
           } @else {
             <svg data-p-icon="clipboard" [size]="14"></svg>
           }
-          <span pButtonLabel>{{ t('applications.assessment.actions.record') }}</span>
+          {{ t('applications.assessment.actions.record') }}
         </button>
       </div>
     </form>
